@@ -291,20 +291,16 @@ header {
 
     <div class="container">
 
-        <!-- تسجيل بداية ونهاية دوام الإداري -->
+        <!-- تسجيل حضور وغياب الإداري -->
         <div class="card">
-            <h3><i class="fa-solid fa-fingerprint"></i> تسجيل دوام الإداري</h3>
+            <h3><i class="fa-solid fa-fingerprint"></i> تسجيل حضور وغياب الإداري (الأحد - الأربعاء)</h3>
             <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
-                <button type="button" id="admin-start-btn" class="btn" onclick="markAdminShift('start')">
-                    <i class="fa-solid fa-clock"></i> بداية دوام
+                <button type="button" id="admin-present-btn" class="btn" onclick="markAdminAttendance('present')">
+                    <i class="fa-solid fa-user-check"></i> تسجيل حضور
                 </button>
-                <span id="admin-start-time" style="font-weight: 700; color: var(--secondary);"></span>
-
-                <button type="button" id="admin-end-btn" class="btn btn-warning" onclick="markAdminShift('end')">
-                    <i class="fa-solid fa-flag-checkered"></i> نهاية الدوام
+                <button type="button" id="admin-absent-btn" class="btn btn-danger" onclick="markAdminAttendance('absent')">
+                    <i class="fa-solid fa-user-xmark"></i> تسجيل غياب
                 </button>
-                <span id="admin-end-time" style="font-weight: 700; color: var(--danger);"></span>
-
                 <span id="admin-attendance-status" style="font-weight: 700; color: var(--secondary);"></span>
             </div>
         </div>
@@ -359,6 +355,10 @@ header {
 
             <div class="grid-2">
                 <div class="form-group">
+                    <label>الجنسية</label>
+                    <input type="text" id="new-student-nationality" class="form-control" placeholder="اكتب الجنسية يدوياً">
+                </div>
+                <div class="form-group">
                     <label>حالة الطالب</label>
                     <select id="new-student-status" class="form-control">
                         <option value="أخضر" selected>أخضر</option>
@@ -380,12 +380,13 @@ header {
 
             <div class="excel-hint">
                 <strong>ترتيب أعمدة ملف الإكسل المطلوب:</strong>
-                <strong>A</strong>: اسم الطالب |
-                <strong>B</strong>: الحلقة |
+                <strong>A</strong>: الهوية |
+                <strong>B</strong>: اسم الطالب |
                 <strong>C</strong>: رقم ولي الأمر |
                 <strong>D</strong>: المرحلة الدراسية |
-                <strong>E</strong>: (غير مستخدم) |
-                <strong>F</strong>: تاريخ الميلاد
+                <strong>E</strong>: تاريخ الميلاد |
+                <strong>F</strong>: الجنسية |
+                <strong>G</strong>: الحلقة
             </div>
         </div>
 
@@ -443,13 +444,14 @@ header {
                             <th>رقم ولي الأمر</th>
                             <th>المرحلة الدراسية</th>
                             <th>تاريخ الميلاد</th>
+                            <th>الجنسية</th>
                             <th>الحالة</th>
                             <th>حالة السداد</th>
                             <th>الإجراءات</th>
                         </tr>
                     </thead>
                     <tbody id="students-management-body">
-                        <tr><td colspan="8" style="text-align: center; color: var(--gray);">يرجى اختيار الحلقة لعرض بيانات الطلاب.</td></tr>
+                        <tr><td colspan="9" style="text-align: center; color: var(--gray);">يرجى اختيار الحلقة لعرض بيانات الطلاب.</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -492,6 +494,10 @@ header {
                         <input type="date" id="edit-student-birth" class="form-control">
                     </div>
                     <div class="form-group">
+                        <label>الجنسية</label>
+                        <input type="text" id="edit-student-nationality" class="form-control" placeholder="اكتب الجنسية يدوياً">
+                    </div>
+                    <div class="form-group">
                         <label>حالة الطالب</label>
                         <select id="edit-student-status" class="form-control">
                             <option value="أخضر">أخضر</option>
@@ -499,6 +505,8 @@ header {
                             <option value="أحمر">أحمر</option>
                         </select>
                     </div>
+                </div>
+                <div class="grid-2">
                     <div class="form-group">
                         <label>حالة السداد</label>
                         <select id="edit-student-paid" class="form-control">
@@ -627,49 +635,10 @@ header {
             return `${year}-${month}-${day}`;
         }
 
-        function isWeekendOffDay(dateObj = new Date()) {
+        // حصر أيام العمل على الأحد (0)، الاثنين (1)، الثلاثاء (2)، والأربعاء (3)
+        function isAdminWorkingDay(dateObj = new Date()) {
             const day = dateObj.getDay();
-            return day === 4 || day === 5 || day === 6;
-        }
-
-        function appendStaffAttendanceLog(personName, roleLabel, statusAr, dateKey, timeStr) {
-            const targetKey = statusAr === 'غائب' ? 'mamma_employees_absence' : 'mamma_employees_attendance';
-            const logs = JSON.parse(localStorage.getItem(targetKey) || '[]');
-            const exists = logs.some(item => item.name === personName && item.date === dateKey && item.status === statusAr);
-            if (!exists) {
-                logs.unshift({
-                    name: personName,
-                    role: roleLabel,
-                    status: statusAr,
-                    date: dateKey,
-                    time: timeStr
-                });
-                localStorage.setItem(targetKey, JSON.stringify(logs.slice(0, 1000)));
-            }
-        }
-
-        async function settlePreviousDayAbsenceIfNeeded(personName, roleLabel, todayKey) {
-            const lastCheckedKey = `last_shift_checked_date_${personName}`;
-            const prevChecked = localStorage.getItem(lastCheckedKey);
-            if (prevChecked && prevChecked !== todayKey) {
-                const prevDateObj = new Date(`${prevChecked}T12:00:00`);
-                if (!Number.isNaN(prevDateObj.getTime()) && !isWeekendOffDay(prevDateObj)) {
-                    const prevStart = localStorage.getItem(`shift_start_${personName}_${prevChecked}`);
-                    const prevAbsenceRecorded = localStorage.getItem(`shift_absent_recorded_${personName}_${prevChecked}`);
-                    if (!prevStart && !prevAbsenceRecorded) {
-                        localStorage.setItem(`shift_absent_recorded_${personName}_${prevChecked}`, '1');
-                        appendStaffAttendanceLog(personName, roleLabel, 'غائب', prevChecked, '23:59:59');
-                        if (cloudStorage) {
-                            try {
-                                await cloudStorage.recordOwnStaffAttendance('absent', prevChecked);
-                            } catch (err) {
-                                console.warn('تعذر تسجيل الغياب في السحابة:', err);
-                            }
-                        }
-                    }
-                }
-            }
-            localStorage.setItem(lastCheckedKey, todayKey);
+            return day === 0 || day === 1 || day === 2 || day === 3;
         }
 
         function generateUniqueStudentId() {
@@ -785,7 +754,7 @@ header {
             try {
                 const [{ data: halaqatRows, error: hErr }, { data: studentsRows, error: sErr }] = await Promise.all([
                     cloudClient.from('halaqat').select('id, name').order('name', { ascending: true }),
-                    cloudClient.from('students').select('id, full_name, halaqa_id, guardian_phone, academic_stage, birth_date, points, status_color')
+                    cloudClient.from('students').select('id, full_name, halaqa_id, guardian_phone, academic_stage, birth_date, nationality, points, status_color')
                 ]);
                 if (hErr) throw hErr;
                 if (sErr) throw sErr;
@@ -815,6 +784,7 @@ header {
                                 parentPhone: s.guardian_phone || prevSt.parentPhone || '',
                                 grade: s.academic_stage || prevSt.grade || '',
                                 birthDate: s.birth_date || prevSt.birthDate || '',
+                                nationality: s.nationality || prevSt.nationality || '',
                                 attendanceStatus: prevSt.attendanceStatus || 'حاضر',
                                 presentDays: Number(prevSt.presentDays || 0),
                                 absentDays: Number(prevSt.absentDays || 0),
@@ -843,78 +813,63 @@ header {
 
         async function checkAdminAttendanceState() {
             const name = getActiveAdminName();
-            const now = new Date();
             const todayKey = getLocalDateKey();
-            await settlePreviousDayAbsenceIfNeeded(name, 'إداري', todayKey);
+            const storageKey = `admin_attendance_${name}_${todayKey}`;
+            const el = document.getElementById('admin-attendance-status');
+            let saved = localStorage.getItem(storageKey);
 
-            const startBtn = document.getElementById('admin-start-btn');
-            const endBtn = document.getElementById('admin-end-btn');
-            const startTimeEl = document.getElementById('admin-start-time');
-            const endTimeEl = document.getElementById('admin-end-time');
-            const statusEl = document.getElementById('admin-attendance-status');
+            if (!saved && isAdminWorkingDay(new Date())) {
+                const nowTime = new Date().toLocaleTimeString('ar-SA');
+                saved = `غائب (${nowTime})`;
+                localStorage.setItem(storageKey, saved);
 
-            const isOff = isWeekendOffDay(now);
-            const savedStart = localStorage.getItem(`shift_start_${name}_${todayKey}`);
-            const savedEnd = localStorage.getItem(`shift_end_${name}_${todayKey}`);
+                if (cloudStorage) {
+                    try {
+                        await cloudStorage.recordOwnStaffAttendance('absent', todayKey);
+                    } catch (err) {
+                        console.warn('تعذر تسجيل الغياب التلقائي في السحابة:', err);
+                    }
+                }
+            }
 
-            if (startBtn) startBtn.disabled = isOff || Boolean(savedStart);
-            if (endBtn) endBtn.disabled = isOff || Boolean(savedEnd);
-            if (startTimeEl) startTimeEl.textContent = savedStart ? `بداية الدوام: ${savedStart}` : '';
-            if (endTimeEl) endTimeEl.textContent = savedEnd ? `نهاية الدوام: ${savedEnd}` : '';
-
-            if (statusEl) {
-                if (isOff) {
-                    statusEl.textContent = '';
-                } else if (savedEnd) {
-                    statusEl.textContent = 'تم تسجيل بداية ونهاية الدوام';
-                } else if (savedStart) {
-                    statusEl.textContent = 'تم تسجيل بداية الدوام';
+            if (el) {
+                if (saved) {
+                    el.textContent = `حالة اليوم: ${saved}`;
                 } else {
-                    statusEl.textContent = '';
+                    el.textContent = 'اليوم خارج أيام العمل (الأحد - الأربعاء) ولم يتم التسجيل بعد.';
                 }
             }
         }
 
-        async function markAdminShift(type) {
-            const now = new Date();
-            if (isWeekendOffDay(now)) return;
-
+        async function markAdminAttendance(mode) {
             const name = getActiveAdminName();
             const todayKey = getLocalDateKey();
-            const nowTime = now.toLocaleTimeString('ar-SA');
+            const nowTime = new Date().toLocaleTimeString('ar-SA');
+            const label = mode === 'absent' ? 'غائب' : 'حاضر';
 
-            if (type === 'start') {
-                localStorage.setItem(`shift_start_${name}_${todayKey}`, nowTime);
-                appendStaffAttendanceLog(name, 'إداري', 'حاضر', todayKey, nowTime);
-                if (cloudStorage) {
-                    try {
-                        await cloudStorage.recordOwnStaffAttendance('present', todayKey);
-                    } catch (err) {
-                        alert(err?.message || 'تعذر تسجيل بداية الدوام في السحابة.');
-                        return;
-                    }
-                }
-                if (typeof syncToCloud === 'function') {
-                    syncToCloud(
-                        'بداية دوام إداري',
-                        name,
-                        `التاريخ: ${todayKey} | الوقت: ${nowTime}`,
-                        { sheet: typeof SHEETS_12 !== 'undefined' ? SHEETS_12.STAFF_ATTENDANCE : undefined }
-                    );
-                }
-            } else if (type === 'end') {
-                localStorage.setItem(`shift_end_${name}_${todayKey}`, nowTime);
-                if (typeof syncToCloud === 'function') {
-                    syncToCloud(
-                        'نهاية دوام إداري',
-                        name,
-                        `التاريخ: ${todayKey} | الوقت: ${nowTime}`,
-                        { sheet: typeof SHEETS_12 !== 'undefined' ? SHEETS_12.STAFF_ATTENDANCE : undefined }
-                    );
+            if (cloudStorage) {
+                try {
+                    await cloudStorage.recordOwnStaffAttendance(mode === 'absent' ? 'absent' : 'present', todayKey);
+                } catch (err) {
+                    alert(err?.message || 'تعذر تسجيل الحضور في السحابة.');
+                    return;
                 }
             }
 
-            await checkAdminAttendanceState();
+            localStorage.setItem(`admin_attendance_${name}_${todayKey}`, `${label} (${nowTime})`);
+            const el = document.getElementById('admin-attendance-status');
+            if (el) el.textContent = `حالة اليوم: ${label} (${nowTime})`;
+
+            if (typeof syncToCloud === 'function') {
+                syncToCloud(
+                    `تسجيل ${label} إداري`,
+                    name,
+                    `التاريخ: ${todayKey} | الوقت: ${nowTime}`,
+                    { sheet: typeof SHEETS_12 !== 'undefined' ? SHEETS_12.STAFF_ATTENDANCE : undefined }
+                );
+            }
+
+            alert(`تم تسجيل (${label}) بنجاح.`);
         }
 
         window.onload = async function() {
@@ -954,7 +909,6 @@ header {
             await syncRingsAndStudentsFromCloud();
             populateRingDropdowns();
             await checkAdminAttendanceState();
-            setInterval(checkAdminAttendanceState, 60000);
             await loadAdminInboxMessages();
         };
 
@@ -994,11 +948,12 @@ header {
             }
         }
 
-        async function insertStudentToCloud({ studentId, name, halaqaId, phone, grade, birthDate, status }) {
+        async function insertStudentToCloud({ studentId, name, halaqaId, phone, grade, birthDate, nationality, status }) {
             const cleanId = String(studentId || '').trim();
             const cleanBirth = formatBirthDateValue(birthDate) || null;
             const cleanPhone = phone || null;
             const cleanGrade = grade || null;
+            const cleanNationality = nationality || null;
             const statusColor = statusToCloudColor(status);
 
             if (cloudClient) {
@@ -1022,6 +977,7 @@ header {
                     guardian_phone: cleanPhone,
                     academic_stage: cleanGrade,
                     birth_date: cleanBirth,
+                    nationality: cleanNationality,
                     points: 0,
                     status_color: statusColor
                 };
@@ -1058,7 +1014,7 @@ header {
             return cleanId;
         }
 
-        async function createSingleStudentRecord({ studentId, name, ringName, phone, grade, birthDate, status }) {
+        async function createSingleStudentRecord({ studentId, name, ringName, phone, grade, birthDate, nationality, status }) {
             const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
             const cleanRingName = String(ringName || '').trim();
             const ring = rings.find(r =>
@@ -1076,6 +1032,7 @@ header {
             }
 
             const cleanBirth = formatBirthDateValue(birthDate) || null;
+            const cleanNationality = String(nationality || '').trim();
             const normalizedStatus = normalizeStudentStatus(status);
             let createdId = finalId;
 
@@ -1087,6 +1044,7 @@ header {
                     phone,
                     grade,
                     birthDate: cleanBirth,
+                    nationality: cleanNationality,
                     status: normalizedStatus
                 });
             }
@@ -1098,6 +1056,7 @@ header {
                 parentPhone: phone || '',
                 grade: grade || '',
                 birthDate: cleanBirth || '',
+                nationality: cleanNationality,
                 attendanceStatus: 'حاضر',
                 presentDays: 0,
                 absentDays: 0,
@@ -1113,7 +1072,7 @@ header {
                 syncToCloud(
                     'إضافة طالب',
                     getActiveAdminName(),
-                    `الهوية: ${createdId} | الطالب: ${name} | الحلقة: ${ring.name} | الحالة: ${normalizedStatus} | الجوال: ${phone || '-'} | المرحلة: ${grade || '-'} | الميلاد: ${cleanBirth || '-'}`,
+                    `الهوية: ${createdId} | الطالب: ${name} | الحلقة: ${ring.name} | الحالة: ${normalizedStatus} | الجوال: ${phone || '-'} | المرحلة: ${grade || '-'} | الميلاد: ${cleanBirth || '-'} | الجنسية: ${cleanNationality || '-'}`,
                     { sheet: typeof SHEETS_12 !== 'undefined' ? SHEETS_12.STUDENTS : undefined }
                 );
             }
@@ -1128,6 +1087,7 @@ header {
             const phone = document.getElementById('new-student-phone').value.trim();
             const grade = document.getElementById('new-student-grade').value.trim();
             const birthDate = document.getElementById('new-student-birth').value.trim();
+            const nationality = document.getElementById('new-student-nationality').value.trim();
             const status = document.getElementById('new-student-status').value;
 
             if (!studentId || !name || !ringName) {
@@ -1143,6 +1103,7 @@ header {
                     phone,
                     grade,
                     birthDate,
+                    nationality,
                     status
                 });
 
@@ -1151,6 +1112,7 @@ header {
                 document.getElementById('new-student-phone').value = '';
                 document.getElementById('new-student-grade').value = '';
                 document.getElementById('new-student-birth').value = '';
+                document.getElementById('new-student-nationality').value = '';
                 document.getElementById('new-student-status').value = 'أخضر';
 
                 refreshActiveViewsForRing(res.ringName);
@@ -1170,9 +1132,11 @@ header {
         function isHeaderRow(row) {
             const a = String(row?.[0] ?? '').trim().toLowerCase();
             const b = String(row?.[1] ?? '').trim().toLowerCase();
+            const g = String(row?.[6] ?? '').trim().toLowerCase();
             return (
-                a.includes('اسم') || a === 'name' || a === 'student' ||
-                b.includes('حلقة') || b === 'ring' || b === 'halaqa'
+                a.includes('هوية') || a === 'id' ||
+                b.includes('اسم') || b === 'name' || b === 'student' ||
+                g.includes('حلقة') || g === 'ring' || g === 'halaqa'
             );
         }
 
@@ -1206,33 +1170,36 @@ header {
                     const row = rows[i];
                     if (!Array.isArray(row)) continue;
 
-                    const colA = String(row[0] ?? '').trim();
-                    const colB = String(row[1] ?? '').trim();
-                    const colC = String(row[2] ?? '').trim();
-                    const colD = String(row[3] ?? '').trim();
-                    const colF = row[5];
+                    const colA = String(row[0] ?? '').trim(); // A: الهوية
+                    const colB = String(row[1] ?? '').trim(); // B: اسم الطالب
+                    const colC = String(row[2] ?? '').trim(); // C: رقم ولي الأمر
+                    const colD = String(row[3] ?? '').trim(); // D: المرحلة الدراسية
+                    const colE = row[4];                        // E: تاريخ الميلاد
+                    const colF = String(row[5] ?? '').trim(); // F: الجنسية
+                    const colG = String(row[6] ?? '').trim(); // G: الحلقة
 
-                    if (!colA && !colB && !colC && !colD && !colF) continue;
+                    if (!colA && !colB && !colC && !colD && !colE && !colF && !colG) continue;
                     if (i === 0 && isHeaderRow(row)) continue;
 
-                    if (!colA || !colB) {
+                    if (!colB || !colG) {
                         skippedReasons.push(`صف ${i + 1}: نقص اسم الطالب أو اسم الحلقة.`);
                         continue;
                     }
 
                     try {
                         await createSingleStudentRecord({
-                            studentId: generateUniqueStudentId(),
-                            name: colA,
-                            ringName: colB,
+                            studentId: colA || generateUniqueStudentId(),
+                            name: colB,
+                            ringName: colG,
                             phone: colC,
                             grade: colD,
-                            birthDate: colF,
+                            birthDate: colE,
+                            nationality: colF,
                             status: 'أخضر'
                         });
                         addedCount++;
                     } catch (rowErr) {
-                        skippedReasons.push(`صف ${i + 1} (${colA}): ${rowErr?.message || 'خطأ في الإضافة'}`);
+                        skippedReasons.push(`صف ${i + 1} (${colB}): ${rowErr?.message || 'خطأ في الإضافة'}`);
                     }
                 }
 
@@ -1359,7 +1326,7 @@ header {
             cancelStudentEdit();
 
             if (!ringName) {
-                tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; color: var(--gray);">يرجى اختيار الحلقة لعرض بيانات الطلاب.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="9" style="text-align: center; color: var(--gray);">يرجى اختيار الحلقة لعرض بيانات الطلاب.</td></tr>`;
                 return;
             }
 
@@ -1368,7 +1335,7 @@ header {
             const students = (ring && Array.isArray(ring.studentsData)) ? ring.studentsData : [];
 
             if (students.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; color: var(--gray);">لا يوجد طلاب في هذه الحلقة.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="9" style="text-align: center; color: var(--gray);">لا يوجد طلاب في هذه الحلقة.</td></tr>`;
                 return;
             }
 
@@ -1386,6 +1353,7 @@ header {
                     <td>${escapeHtml(st.parentPhone || '-')}</td>
                     <td>${escapeHtml(st.grade || '-')}</td>
                     <td>${escapeHtml(st.birthDate || '-')}</td>
+                    <td>${escapeHtml(st.nationality || '-')}</td>
                     <td>${escapeHtml(statusLabel)}</td>
                     <td>
                         <select class="form-control" style="min-width: 135px;" onchange="updateStudentPaymentStatus('${encodedRing}', '${encodedId}', ${idx}, this.value)">
@@ -1453,6 +1421,7 @@ header {
             document.getElementById('edit-student-phone').value = st.parentPhone || '';
             document.getElementById('edit-student-grade').value = st.grade || '';
             document.getElementById('edit-student-birth').value = formatBirthDateValue(st.birthDate || '');
+            document.getElementById('edit-student-nationality').value = st.nationality || '';
             document.getElementById('edit-student-status').value = normalizeStudentStatus(st.status);
             document.getElementById('edit-student-paid').value = st.paid ? 'paid' : 'unpaid';
             document.getElementById('edit-student-panel').dataset.ringName = ringName;
@@ -1475,6 +1444,7 @@ header {
             const phone = document.getElementById('edit-student-phone').value.trim();
             const grade = document.getElementById('edit-student-grade').value.trim();
             const birthDate = formatBirthDateValue(document.getElementById('edit-student-birth').value.trim()) || null;
+            const nationality = document.getElementById('edit-student-nationality').value.trim();
             const status = normalizeStudentStatus(document.getElementById('edit-student-status').value);
             const paid = document.getElementById('edit-student-paid').value === 'paid';
 
@@ -1495,6 +1465,7 @@ header {
                         guardian_phone: phone || null,
                         academic_stage: grade || null,
                         birth_date: birthDate,
+                        nationality: nationality || null,
                         status_color: statusToCloudColor(status)
                     })
                     .eq('id', String(entry.student.id));
@@ -1509,6 +1480,7 @@ header {
             entry.student.parentPhone = phone;
             entry.student.grade = grade;
             entry.student.birthDate = birthDate || '';
+            entry.student.nationality = nationality;
             entry.student.status = status;
             entry.student.paid = paid;
 
@@ -1793,6 +1765,7 @@ header {
                         'رقم ولي الأمر': st.parentPhone || '',
                         'المرحلة الدراسية': st.grade || '',
                         'تاريخ الميلاد': st.birthDate || '',
+                        'الجنسية': st.nationality || '',
                         'حالة الطالب': normalizeStudentStatus(st.status),
                         'النقاط': Number(st.points || 0),
                         'أيام الحضور': Number(st.presentDays || 0),
@@ -1810,6 +1783,7 @@ header {
                 'رقم ولي الأمر': '',
                 'المرحلة الدراسية': '',
                 'تاريخ الميلاد': '',
+                'الجنسية': '',
                 'حالة الطالب': '',
                 'النقاط': 0,
                 'أيام الحضور': 0,
