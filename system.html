@@ -112,11 +112,29 @@
             font-weight: 700;
             font-size: 1.05rem;
             margin-bottom: 15px;
+            max-width: 100%;
+            word-break: break-word;
+            overflow-wrap: anywhere;
+            line-height: 1.6;
         }
 
-        .data-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-        .data-table th, .data-table td { padding: 12px; text-align: right; border-bottom: 1px solid #dee2e6; font-size: 0.9rem; }
-        .data-table th { background-color: #f1f3f5; color: var(--primary); }
+        .table-wrap {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .data-table { width: 100%; border-collapse: collapse; margin-top: 10px; min-width: 650px; }
+        .data-table th, .data-table td { padding: 12px; text-align: right; border-bottom: 1px solid #dee2e6; font-size: 0.9rem; vertical-align: middle; }
+        .data-table th { background-color: #f1f3f5; color: var(--primary); white-space: nowrap; }
+
+        .actions-group {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
 
         .badge { padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; display: inline-block; }
         .badge-yellow { background-color: var(--warning); color: #000; }
@@ -126,68 +144,89 @@
 
         .view-section { display: none; }
         html, body {
-    max-width: 100%;
-    overflow-x: hidden;
-}
+            max-width: 100%;
+            overflow-x: hidden;
+        }
 
-header {
-    box-sizing: border-box;
-    max-width: 100%;
-}
+        header {
+            box-sizing: border-box;
+            max-width: 100%;
+        }
 
-.logo-area,
-.user-panel,
-.container {
-    box-sizing: border-box;
-    max-width: 100%;
-}
+        .logo-area,
+        .user-panel,
+        .container,
+        .card {
+            box-sizing: border-box;
+            max-width: 100%;
+        }
 
-@media (max-width: 768px) {
-    header {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        padding: 12px 14px;
-    }
+        @media (max-width: 768px) {
+            header {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                gap: 10px;
+                padding: 12px 14px;
+            }
 
-    .logo-area {
-        width: 100%;
-    }
+            .logo-area {
+                width: 100%;
+            }
 
-    .logo-area h1 {
-        font-size: 1rem;
-        line-height: 1.45;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        flex-wrap: wrap;
-        word-break: break-word;
-    }
+            .logo-area h1 {
+                font-size: 1rem;
+                line-height: 1.45;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                flex-wrap: wrap;
+                word-break: break-word;
+            }
 
-    .header-logo-img {
-        width: 34px;
-        height: 34px;
-        flex-shrink: 0;
-        object-fit: contain;
-    }
+            .header-logo-img {
+                width: 34px;
+                height: 34px;
+                flex-shrink: 0;
+                object-fit: contain;
+            }
 
-    .user-panel {
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        flex-wrap: wrap;
-    }
+            .user-panel {
+                width: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 8px;
+                flex-wrap: wrap;
+            }
 
-    .container {
-        width: 100%;
-        max-width: 100%;
-        padding: 12px;
-    }
-}
+            .container {
+                width: 100%;
+                max-width: 100%;
+                padding: 12px;
+                margin: 12px auto;
+            }
+
+            .card {
+                padding: 15px;
+                border-radius: 12px;
+            }
+
+            .stats-box {
+                font-size: 0.92rem;
+                padding: 12px;
+            }
+
+            .data-table {
+                min-width: 580px;
+            }
+
+            .data-table th, .data-table td {
+                padding: 9px 8px;
+                font-size: 0.82rem;
+            }
+        }
     </style>
 
 <!-- تحميل مكتبة Supabase والملف السحابي -->
@@ -240,38 +279,42 @@ header {
                         <i class="fa-solid fa-calendar-plus"></i> بداية شهر جديد
                     </button>
                 </div>
-                <table class="data-table">
-                    <thead>
-                        <tr>
-                            <th>اسم الموظف / المعلم</th>
-                            <th>الدور</th>
-                            <th>عدد مرات الحضور</th>
-                            <th>عدد مرات الغياب</th>
-                            <th>نسبة الحضور</th>
-                        </tr>
-                    </thead>
-                    <tbody id="employees-attendance-counts-body">
-                        <tr><td colspan="5" style="text-align: center; color: var(--gray);">لا توجد بيانات حضور أو غياب حالياً.</td></tr>
-                    </tbody>
-                </table>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>اسم الموظف / المعلم</th>
+                                <th>الدور</th>
+                                <th>عدد مرات الحضور</th>
+                                <th>عدد مرات الغياب</th>
+                                <th>نسبة الحضور</th>
+                            </tr>
+                        </thead>
+                        <tbody id="employees-attendance-counts-body">
+                            <tr><td colspan="5" style="text-align: center; color: var(--gray);">لا توجد بيانات حضور أو غياب حالياً.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
 
             <!-- الرسائل المرسلة من المعلمين واعتمادها -->
             <div class="card">
                 <h3><i class="fa-solid fa-envelope-open-text"></i> الرسائل المرسلة من المعلمين</h3>
-                <table class="data-table">
-                    <thead>
-                        <tr>
-                            <th>اسم المعلم</th>
-                            <th>نص الرسالة</th>
-                            <th>الوقت / التاريخ</th>
-                            <th>اعتماد الرسالة</th>
-                        </tr>
-                    </thead>
-                    <tbody id="teachers-messages-manager-body">
-                        <tr><td colspan="4" style="text-align: center; color: var(--gray);">لا توجد رسائل مرسلة من المعلمين حالياً.</td></tr>
-                    </tbody>
-                </table>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>اسم المعلم</th>
+                                <th>نص الرسالة</th>
+                                <th>الوقت / التاريخ</th>
+                                <th>اعتماد الرسالة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teachers-messages-manager-body">
+                            <tr><td colspan="4" style="text-align: center; color: var(--gray);">لا توجد رسائل مرسلة من المعلمين حالياً.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
 
             <!-- جدول إدارة الموظفين والمعلمين وتعديل بياناتهم -->
@@ -307,18 +350,20 @@ header {
                 <hr style="margin: 20px 0; border: 0; border-top: 1px solid #dee2e6;">
 
                 <h4 style="color: var(--primary); margin-bottom: 10px; font-size: 1rem;">قائمة الموظفين المسجلين في النظام:</h4>
-                <table class="data-table">
-                    <thead>
-                        <tr>
-                            <th>الاسم الشخصي</th>
-                            <th>اسم المستخدم</th>
-                            <th>كلمة المرور</th>
-                            <th>الحالة / الدور</th>
-                            <th>الإجراءات</th>
-                        </tr>
-                    </thead>
-                    <tbody id="employees-table-body"></tbody>
-                </table>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>الاسم الشخصي</th>
+                                <th>اسم المستخدم</th>
+                                <th>كلمة المرور</th>
+                                <th>الحالة / الدور</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="employees-table-body"></tbody>
+                    </table>
+                </div>
             </div>
 
             <!-- إدارة حلقات المجمع وإضافة وتعديل بياناتها وربطها بالشيخ -->
@@ -340,16 +385,18 @@ header {
                 <hr style="margin: 20px 0; border: 0; border-top: 1px solid #dee2e6;">
 
                 <h4 style="color: var(--primary); margin-bottom: 10px; font-size: 1rem;">قائمة الحلقات في المجمع:</h4>
-                <table class="data-table">
-                    <thead>
-                        <tr>
-                            <th>اسم الحلقة</th>
-                            <th>المعلم المسؤول</th>
-                            <th>الخيارات والإجراءات</th>
-                        </tr>
-                    </thead>
-                    <tbody id="rings-table-body"></tbody>
-                </table>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>اسم الحلقة</th>
+                                <th>المعلم المسؤول</th>
+                                <th>الخيارات والإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rings-table-body"></tbody>
+                    </table>
+                </div>
             </div>
         </div>
 
@@ -987,10 +1034,12 @@ header {
                     </td>
                     <td><span class="badge badge-yellow">${escapeHtml(emp.role)}</span> ${statusBadge}</td>
                     <td>
-                        <button type="button" class="btn" style="padding: 4px 8px; font-size: 0.75rem;" onclick="editEmployee(${index})"><i class="fa-solid fa-pen-to-square"></i> تعديل</button>
-                        <button type="button" class="btn btn-info" style="padding: 4px 8px; font-size: 0.75rem;" onclick="changeEmpRole(${index})">الصلاحية</button>
-                        <button type="button" class="btn btn-warning" style="padding: 4px 8px; font-size: 0.75rem;" onclick="toggleFreezeEmp(${index})">${emp.status === 'مجمد' ? 'تنشيط' : 'تجميد'}</button>
-                        <button type="button" class="btn btn-danger" style="padding: 4px 8px; font-size: 0.75rem;" onclick="deleteEmp(${index})">حذف</button>
+                        <div class="actions-group">
+                            <button type="button" class="btn" style="padding: 4px 8px; font-size: 0.75rem;" onclick="editEmployee(${index})"><i class="fa-solid fa-pen-to-square"></i> تعديل</button>
+                            <button type="button" class="btn btn-info" style="padding: 4px 8px; font-size: 0.75rem;" onclick="changeEmpRole(${index})">الصلاحية</button>
+                            <button type="button" class="btn btn-warning" style="padding: 4px 8px; font-size: 0.75rem;" onclick="toggleFreezeEmp(${index})">${emp.status === 'مجمد' ? 'تنشيط' : 'تجميد'}</button>
+                            <button type="button" class="btn btn-danger" style="padding: 4px 8px; font-size: 0.75rem;" onclick="deleteEmp(${index})">حذف</button>
+                        </div>
                     </td>
                 `;
                 tbody.appendChild(tr);
@@ -1249,10 +1298,12 @@ header {
                     <td><strong>${escapeHtml(ring.name)}</strong></td>
                     <td>${escapeHtml(ring.teacher)}</td>
                     <td>
-                        <button type="button" class="btn" style="padding: 5px 10px; font-size: 0.8rem;" onclick="editRing(${index})"><i class="fa-solid fa-pen-to-square"></i> تعديل</button>
-                        <button type="button" class="btn btn-info" style="padding: 5px 10px; font-size: 0.8rem;" onclick="showRingDetails(${index})"><i class="fa-solid fa-circle-info"></i> بيانات الحلقة</button>
-                        <button type="button" class="btn btn-danger" style="padding: 5px 10px; font-size: 0.8rem;" onclick="deleteRing(${index})"><i class="fa-solid fa-trash"></i> حذف</button>
-                        <button type="button" class="btn btn-success" style="padding: 5px 10px; font-size: 0.8rem;" onclick="exportRingToSheet(${index})"><i class="fa-solid fa-file-excel"></i> تصدير لجوجل شيت</button>
+                        <div class="actions-group">
+                            <button type="button" class="btn" style="padding: 5px 10px; font-size: 0.8rem;" onclick="editRing(${index})"><i class="fa-solid fa-pen-to-square"></i> تعديل</button>
+                            <button type="button" class="btn btn-info" style="padding: 5px 10px; font-size: 0.8rem;" onclick="showRingDetails(${index})"><i class="fa-solid fa-circle-info"></i> بيانات الحلقة</button>
+                            <button type="button" class="btn btn-danger" style="padding: 5px 10px; font-size: 0.8rem;" onclick="deleteRing(${index})"><i class="fa-solid fa-trash"></i> حذف</button>
+                            <button type="button" class="btn btn-success" style="padding: 5px 10px; font-size: 0.8rem;" onclick="exportRingToSheet(${index})"><i class="fa-solid fa-file-excel"></i> تصدير لجوجل شيت</button>
+                        </div>
                     </td>
                 `;
                 tbody.appendChild(tr);
