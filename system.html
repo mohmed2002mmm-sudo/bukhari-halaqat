@@ -419,17 +419,22 @@ header {
                 .replace(/'/g, '&#39;');
         }
 
-        function getLocalDateKey() {
-            const now = new Date();
-            const year = now.getFullYear();
-            const month = String(now.getMonth() + 1).padStart(2, '0');
-            const day = String(now.getDate()).padStart(2, '0');
+        function getLocalDateKey(dateObj = new Date()) {
+            const year = dateObj.getFullYear();
+            const month = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const day = String(dateObj.getDate()).padStart(2, '0');
             return `${year}-${month}-${day}`;
         }
 
         function isWeekendOffDay(dateObj = new Date()) {
             const day = dateObj.getDay();
-            return day === 4 || day === 5 || day === 6;
+            return day === 4 || day === 5 || day === 6; // الخميس، الجمعة، السبت
+        }
+
+        function getCurrentMonthKey(dateObj = new Date()) {
+            const year = dateObj.getFullYear();
+            const month = String(dateObj.getMonth() + 1).padStart(2, '0');
+            return `${year}-${month}`;
         }
 
         function appendStaffAttendanceLog(personName, roleLabel, statusAr, dateKey, timeStr) {
@@ -442,42 +447,95 @@ header {
                     role: roleLabel,
                     status: statusAr,
                     date: dateKey,
-                    month: getCurrentMonthKey(),
+                    month: dateKey.slice(0, 7) || getCurrentMonthKey(),
                     time: timeStr
                 });
                 localStorage.setItem(targetKey, JSON.stringify(logs.slice(0, 1000)));
             }
         }
 
-        async function settlePreviousDayAbsenceIfNeeded(personName, roleLabel, todayKey) {
-            const lastCheckedKey = `last_shift_checked_date_${personName}`;
-            const prevChecked = localStorage.getItem(lastCheckedKey);
-            if (prevChecked && prevChecked !== todayKey) {
-                const prevDateObj = new Date(`${prevChecked}T12:00:00`);
-                if (!Number.isNaN(prevDateObj.getTime()) && !isWeekendOffDay(prevDateObj)) {
-                    const prevStart = localStorage.getItem(`shift_start_${personName}_${prevChecked}`);
-                    const prevAbsenceRecorded = localStorage.getItem(`shift_absent_recorded_${personName}_${prevChecked}`);
-                    if (!prevStart && !prevAbsenceRecorded) {
-                        localStorage.setItem(`shift_absent_recorded_${personName}_${prevChecked}`, '1');
-                        appendStaffAttendanceLog(personName, roleLabel, 'غائب', prevChecked, '23:59:59');
-                        if (cloudStorage) {
-                            try {
-                                await cloudStorage.recordOwnStaffAttendance('absent', prevChecked);
-                            } catch (err) {
-                                console.warn('تعذر تسجيل الغياب في السحابة:', err);
+        async function settleAllStaffAbsencesForPastWorkdays() {
+            const now = new Date();
+            const todayKey = getLocalDateKey(now);
+            const activeMonthKey = localStorage.getItem('mamma_current_month_key') || getCurrentMonthKey(now);
+
+            const emps = getEmployees();
+            const staffList = emps.map(e => ({
+                name: String(e.fullname || e.name || e.username || '').trim(),
+                role: String(e.role || 'موظف').trim()
+            })).filter(s => s.name);
+
+            const managerName = getActiveManagerName();
+            if (managerName && !staffList.some(s => s.name === managerName)) {
+                staffList.push({ name: managerName, role: 'مدير عام' });
+            }
+
+            if (staffList.length === 0) return;
+
+            const attendanceLogs = JSON.parse(localStorage.getItem('mamma_employees_attendance') || localStorage.getItem('mamma_staff_attendance') || '[]');
+            const absenceLogs = JSON.parse(localStorage.getItem('mamma_employees_absence') || localStorage.getItem('mamma_staff_absence') || '[]');
+
+            const lastSweepKey = 'mamma_last_absence_sweep_date';
+            const prevSweepDate = localStorage.getItem(lastSweepKey);
+
+            // تحديد نطاق الأيام السابقة لفحصها ضمن الشهر الحالي
+            const startCandidate = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 7);
+            const monthStart = new Date(`${activeMonthKey}-01T00:00:00`);
+            const loopStart = startCandidate < monthStart ? monthStart : startCandidate;
+
+            if (prevSweepDate && prevSweepDate !== todayKey) {
+                const parsedPrev = new Date(`${prevSweepDate}T00:00:00`);
+                if (!Number.isNaN(parsedPrev.getTime()) && parsedPrev >= monthStart && parsedPrev < loopStart) {
+                    loopStart.setTime(parsedPrev.getTime());
+                }
+            }
+
+            const cursor = new Date(loopStart.getFullYear(), loopStart.getMonth(), loopStart.getDate());
+            const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+            while (cursor < todayMidnight) {
+                if (!isWeekendOffDay(cursor)) {
+                    const dayKey = getLocalDateKey(cursor);
+                    for (const member of staffList) {
+                        const hasLocalStart = Boolean(localStorage.getItem(`shift_start_${member.name}_${dayKey}`));
+                        const hasPresentLog = attendanceLogs.some(l => {
+                            const lName = String(l.name || l.fullname || l.employee || l.teacher || '').trim();
+                            const lStatus = String(l.status || l.state || 'حاضر').trim();
+                            return lName === member.name && String(l.date || '') === dayKey && lStatus !== 'غائب' && lStatus !== 'غياب';
+                        });
+                        const alreadyAbsent = Boolean(localStorage.getItem(`shift_absent_recorded_${member.name}_${dayKey}`)) ||
+                            absenceLogs.some(a => {
+                                const aName = String(a.name || a.fullname || a.employee || a.teacher || '').trim();
+                                return aName === member.name && String(a.date || '') === dayKey;
+                            });
+
+                        if (!hasLocalStart && !hasPresentLog && !alreadyAbsent) {
+                            localStorage.setItem(`shift_absent_recorded_${member.name}_${dayKey}`, '1');
+                            appendStaffAttendanceLog(member.name, member.role, 'غائب', dayKey, '23:59:59');
+                            absenceLogs.unshift({
+                                name: member.name,
+                                role: member.role,
+                                status: 'غائب',
+                                date: dayKey,
+                                month: dayKey.slice(0, 7),
+                                time: '23:59:59'
+                            });
+
+                            if (typeof syncToCloud === 'function') {
+                                syncToCloud(
+                                    'غياب تلقائي لعدم تسجيل بداية دوام',
+                                    member.name,
+                                    `الدور: ${member.role} | التاريخ: ${dayKey}`,
+                                    { sheet: typeof SHEETS_12 !== 'undefined' ? SHEETS_12.STAFF_ATTENDANCE : undefined }
+                                );
                             }
                         }
                     }
                 }
+                cursor.setDate(cursor.getDate() + 1);
             }
-            localStorage.setItem(lastCheckedKey, todayKey);
-        }
 
-        function getCurrentMonthKey() {
-            const now = new Date();
-            const year = now.getFullYear();
-            const month = String(now.getMonth() + 1).padStart(2, '0');
-            return `${year}-${month}`;
+            localStorage.setItem(lastSweepKey, todayKey);
         }
 
         function getActiveManagerName() {
@@ -574,9 +632,11 @@ header {
 
             await syncAdminDataFromCloud();
             populateTeachersDatalist();
+            await settleAllStaffAbsencesForPastWorkdays();
             await refreshManagerView();
 
             setInterval(async () => {
+                await settleAllStaffAbsencesForPastWorkdays();
                 await checkManagerShift();
                 updateEmployeesAttendanceStatsAndTable();
             }, 60000);
@@ -595,8 +655,7 @@ header {
         async function checkManagerShift() {
             const managerName = getActiveManagerName();
             const now = new Date();
-            const todayKey = getLocalDateKey();
-            await settlePreviousDayAbsenceIfNeeded(managerName, 'مدير عام', todayKey);
+            const todayKey = getLocalDateKey(now);
 
             const startBtn = document.getElementById('manager-start-btn');
             const endBtn = document.getElementById('manager-end-btn');
@@ -624,7 +683,7 @@ header {
             if (isWeekendOffDay(now)) return;
 
             const nowTime = now.toLocaleTimeString('ar-SA');
-            const todayKey = getLocalDateKey();
+            const todayKey = getLocalDateKey(now);
             const managerName = getActiveManagerName();
 
             if (type === 'start') {
@@ -672,6 +731,7 @@ header {
             localStorage.setItem('mamma_staff_attendance', JSON.stringify([]));
             localStorage.setItem('mamma_staff_absence', JSON.stringify([]));
             localStorage.setItem('mamma_current_month_key', monthKey);
+            localStorage.setItem('mamma_last_absence_sweep_date', getLocalDateKey());
 
             const keysToRemove = [];
             for (let i = 0; i < localStorage.length; i++) {
