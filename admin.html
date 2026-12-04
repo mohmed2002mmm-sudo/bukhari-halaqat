@@ -134,76 +134,10 @@ body::before {
             margin-bottom: 15px;
         }
 
-        .table-wrap { width: 100%; overflow-x: auto; }
+        .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
         .data-table { width: 100%; border-collapse: collapse; margin-top: 10px; min-width: 760px; }
         .data-table th, .data-table td { padding: 12px; text-align: right; border-bottom: 1px solid #dee2e6; font-size: 0.9rem; vertical-align: middle; }
         .data-table th { background-color: #f1f3f5; color: var(--primary); }
-
-        .inbox-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            margin-top: 10px;
-        }
-        .inbox-item {
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 14px;
-            background: #f9fbfa;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-        .inbox-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 8px;
-            border-bottom: 1px solid #e9ecef;
-            padding-bottom: 8px;
-        }
-        .inbox-sender {
-            font-weight: 800;
-            color: var(--primary);
-            font-size: 0.95rem;
-        }
-        .inbox-subject {
-            background: var(--accent);
-            color: var(--primary);
-            font-weight: 700;
-            font-size: 0.82rem;
-            padding: 3px 10px;
-            border-radius: 20px;
-        }
-        .inbox-body {
-            color: var(--dark);
-            font-size: 0.92rem;
-            line-height: 1.65;
-            white-space: pre-wrap;
-            word-break: break-word;
-            background: #ffffff;
-            border: 1px solid #edf2f7;
-            border-radius: 8px;
-            padding: 10px 12px;
-        }
-        .inbox-reply-box {
-            background: #edf7ed;
-            border-right: 3px solid var(--secondary);
-            border-radius: 6px;
-            padding: 8px 12px;
-            font-size: 0.86rem;
-            color: #1b4332;
-            line-height: 1.55;
-            white-space: pre-wrap;
-            word-break: break-word;
-        }
-        .inbox-actions {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            align-items: center;
-        }
 
         .actions-cell { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 
@@ -331,6 +265,29 @@ header {
         width: 100%;
         max-width: 100%;
         padding: 12px;
+    }
+
+    .card {
+        padding: 14px;
+        border-radius: 12px;
+    }
+
+    .data-table {
+        min-width: 560px;
+    }
+
+    .data-table th,
+    .data-table td {
+        padding: 8px 6px;
+        font-size: 0.8rem;
+        white-space: nowrap;
+    }
+
+    .data-table td strong {
+        white-space: normal;
+        display: inline-block;
+        max-width: 130px;
+        line-height: 1.4;
     }
 }
     </style>
@@ -611,8 +568,20 @@ header {
 
         <div class="card">
             <h3><i class="fa-solid fa-envelope"></i> رسائل المعلمين والمشرفين والرد عليها</h3>
-            <div id="admin-inbox-body" class="inbox-list">
-                <div style="text-align: center; color: var(--gray); padding: 12px;">لا توجد رسائل واردة حالياً.</div>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>المرسل</th>
+                            <th>العنوان / الحلقة</th>
+                            <th>نص الرسالة</th>
+                            <th>الرد والاعتماد</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-inbox-body">
+                        <tr><td colspan="4" style="text-align: center; color: var(--gray);">لا توجد رسائل واردة حالياً.</td></tr>
+                    </tbody>
+                </table>
             </div>
         </div>
 
@@ -1960,131 +1929,63 @@ header {
             alert('تم حفظ التحضير ومزامنته بنجاح.');
         }
 
-        function renderInboxCard({ id, sender, subject, body, reply, onReplyAction, replyLabel }) {
-            const card = document.createElement('div');
-            card.className = 'inbox-item';
-
-            const meta = document.createElement('div');
-            meta.className = 'inbox-meta';
-
-            const senderEl = document.createElement('span');
-            senderEl.className = 'inbox-sender';
-            senderEl.textContent = sender || 'موظف';
-
-            const subjectEl = document.createElement('span');
-            subjectEl.className = 'inbox-subject';
-            subjectEl.textContent = subject || '-';
-
-            meta.appendChild(senderEl);
-            meta.appendChild(subjectEl);
-            card.appendChild(meta);
-
-            const bodyEl = document.createElement('div');
-            bodyEl.className = 'inbox-body';
-            bodyEl.textContent = body || '';
-            card.appendChild(bodyEl);
-
-            if (reply) {
-                const replyEl = document.createElement('div');
-                replyEl.className = 'inbox-reply-box';
-                replyEl.textContent = `الرد: ${reply}`;
-                card.appendChild(replyEl);
-            }
-
-            const actions = document.createElement('div');
-            actions.className = 'inbox-actions';
-
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'btn btn-success btn-sm';
-            btn.dataset.msgId = String(id ?? '');
-            btn.innerHTML = `<i class="fa-solid fa-reply"></i> ${replyLabel || 'رد / اعتماد'}`;
-            btn.addEventListener('click', onReplyAction);
-
-            actions.appendChild(btn);
-            card.appendChild(actions);
-
-            return card;
-        }
-
         async function loadAdminInboxMessages() {
-            const container = document.getElementById('admin-inbox-body');
-            if (!container) return;
+            const tbody = document.getElementById('admin-inbox-body');
+            if (!tbody) return;
 
             if (cloudStorage) {
                 try {
-                    const msgs = typeof cloudStorage.supervisorListStaffMessages === 'function'
-                        ? await cloudStorage.supervisorListStaffMessages()
-                        : await cloudStorage.supervisorListInboxMessages();
-
-                    if (Array.isArray(msgs) && msgs.length > 0) {
-                        container.innerHTML = '';
-                        msgs.forEach(m => {
-                            const card = renderInboxCard({
-                                id: m.id,
-                                sender: m.sender_name || m.sender_role || 'موظف',
-                                subject: m.subject || '-',
-                                body: m.message_body || '',
-                                reply: m.reply_body || '',
-                                replyLabel: 'رد / اعتماد',
-                                onReplyAction: () => replyToCloudMessage(m.id, m.reply_body || '')
-                            });
-                            container.appendChild(card);
-                        });
+                    const msgs = await cloudStorage.supervisorListInboxMessages();
+                    if (msgs && msgs.length > 0) {
+                        tbody.innerHTML = msgs.map(m => `
+                            <tr>
+                                <td><strong>${escapeHtml(m.sender_name || 'موظف')}</strong></td>
+                                <td>${escapeHtml(m.subject || '-')}</td>
+                                <td>${escapeHtml(m.message_body || '')}</td>
+                                <td>
+                                    <button type="button" class="btn btn-success" style="padding: 5px 10px; font-size: 0.8rem;" onclick="replyToCloudMessage('${escapeHtml(m.id)}')">
+                                        <i class="fa-solid fa-reply"></i> رد / اعتماد
+                                    </button>
+                                </td>
+                            </tr>
+                        `).join('');
                         return;
                     }
-                } catch {
-                }
+                } catch {}
             }
 
             const localMsgs = JSON.parse(localStorage.getItem('teachers_messages') || '[]');
             if (localMsgs.length === 0) {
-                container.innerHTML = `<div style="text-align: center; color: var(--gray); padding: 12px;">لا توجد رسائل واردة حالياً.</div>`;
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: var(--gray);">لا توجد رسائل واردة حالياً.</td></tr>`;
                 return;
             }
 
-            container.innerHTML = '';
-            localMsgs.forEach((m, i) => {
-                const card = renderInboxCard({
-                    id: i,
-                    sender: m.teacher || 'معلم',
-                    subject: m.date || m.time || '-',
-                    body: m.text || '',
-                    reply: m.reply || '',
-                    replyLabel: 'رد / اعتماد',
-                    onReplyAction: () => replyToLocalMessage(i)
-                });
-                container.appendChild(card);
-            });
+            tbody.innerHTML = localMsgs.map((m, i) => `
+                <tr>
+                    <td><strong>${escapeHtml(m.teacher || 'معلم')}</strong></td>
+                    <td>${escapeHtml(m.date || m.time || '-')}</td>
+                    <td>${escapeHtml(m.text || '')}</td>
+                    <td>
+                        <button type="button" class="btn btn-success" style="padding: 5px 10px; font-size: 0.8rem;" onclick="acknowledgeLocalMessage(${i})">
+                            <i class="fa-solid fa-check"></i> اعتماد
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
         }
 
-        async function replyToCloudMessage(messageId, existingReply = '') {
-            const replyText = prompt('اكتب رد الإدارة أو ملاحظة الاعتماد:', existingReply);
+        async function replyToCloudMessage(messageId) {
+            const replyText = prompt('اكتب رد الإدارة أو ملاحظة الاعتماد:');
             if (replyText === null || !replyText.trim()) return;
             if (!cloudStorage) return;
 
             try {
-                if (typeof cloudStorage.supervisorReplyToMessage === 'function') {
-                    await cloudStorage.supervisorReplyToMessage(messageId, replyText.trim());
-                } else if (typeof cloudStorage.supervisorReplyAndApproveMessage === 'function') {
-                    await cloudStorage.supervisorReplyAndApproveMessage(messageId, replyText.trim());
-                }
+                await cloudStorage.supervisorReplyAndApproveMessage(messageId, replyText.trim());
                 alert('تم إرسال الرد واعتماد الرسالة بنجاح.');
                 await loadAdminInboxMessages();
             } catch (err) {
                 alert(err?.message || 'تعذر الرد على الرسالة.');
             }
-        }
-
-        function replyToLocalMessage(index) {
-            const msgs = JSON.parse(localStorage.getItem('teachers_messages') || '[]');
-            if (!msgs[index]) return;
-            const replyText = prompt('اكتب رد الإدارة أو ملاحظة الاعتماد:', msgs[index].reply || '');
-            if (replyText === null || !replyText.trim()) return;
-            msgs[index].reply = replyText.trim();
-            localStorage.setItem('teachers_messages', JSON.stringify(msgs));
-            loadAdminInboxMessages();
-            alert('تم حفظ الرد على الرسالة.');
         }
 
         function acknowledgeLocalMessage(index) {
@@ -2100,8 +2001,7 @@ header {
             if (cloudStorage) {
                 try {
                     await cloudStorage.logout();
-                } catch {
-                }
+                } catch {}
             }
             sessionStorage.removeItem('current_user_role');
             sessionStorage.removeItem('current_user_name');
@@ -2112,4 +2012,4 @@ header {
     </script>
 </body>
 </html>
-```[cite: 5, 6, 7]
+```[cite: 9]
