@@ -735,16 +735,72 @@ header {
             return 'present';
         }
 
+        function codeToArAttendance(code) {
+            const val = String(code || '').trim().toLowerCase();
+            if (val === 'absent' || val === 'غائب') return 'غائب';
+            if (val === 'late' || val === 'متأخر') return 'متأخر';
+            if (val === 'excused' || val === 'غائب بعذر') return 'غائب بعذر';
+            return 'حاضر';
+        }
+
         function getActiveAdminName() {
             return sessionStorage.getItem('current_user_name') || localStorage.getItem('current_user_name') || 'الإداري';
+        }
+
+        async function fetchCloudAttendanceCountsByStudent() {
+            const countsById = {};
+            if (!cloudClient) return countsById;
+
+            try {
+                const { data, error } = await cloudClient
+                    .from('attendance')
+                    .select('person_id, status, record_date')
+                    .eq('person_type', 'student')
+                    .order('record_date', { ascending: false });
+
+                if (error) throw error;
+
+                (data || []).forEach(row => {
+                    const pid = String(row.person_id || '').trim();
+                    if (!pid) return;
+
+                    if (!countsById[pid]) {
+                        countsById[pid] = {
+                            absentDays: 0,
+                            lateDays: 0,
+                            excusedDays: 0,
+                            presentDays: 0,
+                            latestStatus: '',
+                            latestDate: ''
+                        };
+                    }
+
+                    const stCode = String(row.status || '').trim().toLowerCase();
+                    if (stCode === 'absent' || stCode === 'غائب') countsById[pid].absentDays += 1;
+                    else if (stCode === 'late' || stCode === 'متأخر') countsById[pid].lateDays += 1;
+                    else if (stCode === 'excused' || stCode === 'غائب بعذر') countsById[pid].excusedDays += 1;
+                    else if (stCode === 'present' || stCode === 'حاضر') countsById[pid].presentDays += 1;
+
+                    const rDate = String(row.record_date || '');
+                    if (!countsById[pid].latestDate || rDate >= countsById[pid].latestDate) {
+                        countsById[pid].latestDate = rDate;
+                        countsById[pid].latestStatus = codeToArAttendance(row.status);
+                    }
+                });
+            } catch (err) {
+                console.warn('تعذر جلب إحصائيات التحضير من جدول attendance:', err);
+            }
+
+            return countsById;
         }
 
         async function syncRingsAndStudentsFromCloud() {
             if (!cloudStorage || !cloudClient) return false;
             try {
-                const [{ data: halaqatRows, error: hErr }, { data: studentsRows, error: sErr }] = await Promise.all([
+                const [{ data: halaqatRows, error: hErr }, { data: studentsRows, error: sErr }, attCountsById] = await Promise.all([
                     cloudClient.from('halaqat').select('id, name').order('name', { ascending: true }),
-                    cloudClient.from('students').select('id, full_name, halaqa_id, guardian_phone, academic_stage, birth_date, nationality, points, status_color')
+                    cloudClient.from('students').select('id, full_name, halaqa_id, guardian_phone, academic_stage, birth_date, nationality, points, status_color, is_paid'),
+                    fetchCloudAttendanceCountsByStudent()
                 ]);
                 if (hErr) throw hErr;
                 if (sErr) throw sErr;
@@ -768,20 +824,23 @@ header {
                         .filter(s => String(s.halaqa_id || '') === String(h.id))
                         .map(s => {
                             const prevSt = prevStById[String(s.id)] || prevStByName[String(s.full_name)] || {};
+                            const cloudAtt = attCountsById[String(s.id)];
+                            const hasCloudAtt = Boolean(cloudAtt);
+
                             return {
                                 id: s.id,
                                 name: s.full_name,
                                 parentPhone: s.guardian_phone || prevSt.parentPhone || '',
                                 grade: s.academic_stage || prevSt.grade || '',
                                 birthDate: s.birth_date || prevSt.birthDate || '',
-                                nationality: s.nationality || prevSt.nationality || '',
-                                attendanceStatus: prevSt.attendanceStatus || 'حاضر',
-                                presentDays: Number(prevSt.presentDays || 0),
-                                absentDays: Number(prevSt.absentDays || 0),
-                                lateDays: Number(prevSt.lateDays || 0),
-                                excusedDays: Number(prevSt.excusedDays || 0),
-                                lastAttendanceDate: prevSt.lastAttendanceDate || '',
-                                paid: Boolean(prevSt.paid),
+                                nationality: s.nationality ?? prevSt.nationality ?? '',
+                                attendanceStatus: hasCloudAtt && cloudAtt.latestStatus ? cloudAtt.latestStatus : (prevSt.attendanceStatus || 'حاضر'),
+                                presentDays: hasCloudAtt ? cloudAtt.presentDays : Number(prevSt.presentDays || 0),
+                                absentDays: hasCloudAtt ? cloudAtt.absentDays : Number(prevSt.absentDays || 0),
+                                lateDays: hasCloudAtt ? cloudAtt.lateDays : Number(prevSt.lateDays || 0),
+                                excusedDays: hasCloudAtt ? cloudAtt.excusedDays : Number(prevSt.excusedDays || 0),
+                                lastAttendanceDate: hasCloudAtt && cloudAtt.latestDate ? cloudAtt.latestDate : (prevSt.lastAttendanceDate || ''),
+                                paid: typeof s.is_paid === 'boolean' ? s.is_paid : Boolean(prevSt.paid),
                                 points: Number(s.points ?? prevSt.points ?? 0),
                                 status: s.status_color ? cloudColorToArStatus(s.status_color) : (prevSt.status || 'أخضر')
                             };
@@ -971,7 +1030,8 @@ header {
                     birth_date: cleanBirth,
                     nationality: cleanNationality,
                     points: 0,
-                    status_color: statusColor
+                    status_color: statusColor,
+                    is_paid: false
                 };
 
                 const { data, error } = await cloudClient
@@ -1294,7 +1354,7 @@ header {
             });
         }
 
-        function loadStudentsManagementTable() {
+        async function loadStudentsManagementTable() {
             const ringName = document.getElementById('students-data-ring-select').value;
             const tbody = document.getElementById('students-management-body');
             cancelStudentEdit();
@@ -1302,6 +1362,28 @@ header {
             if (!ringName) {
                 tbody.innerHTML = `<tr><td colspan="12" style="text-align: center; color: var(--gray);">يرجى اختيار الحلقة لعرض بيانات الطلاب.</td></tr>`;
                 return;
+            }
+
+            if (cloudClient) {
+                const countsById = await fetchCloudAttendanceCountsByStudent();
+                const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
+                const ring = rings.find(r => r.name === ringName);
+                if (ring && Array.isArray(ring.studentsData)) {
+                    let changed = false;
+                    ring.studentsData.forEach(st => {
+                        const pid = String(st.id || '').trim();
+                        if (pid && countsById[pid]) {
+                            st.absentDays = countsById[pid].absentDays;
+                            st.lateDays = countsById[pid].lateDays;
+                            st.excusedDays = countsById[pid].excusedDays;
+                            st.presentDays = countsById[pid].presentDays;
+                            changed = true;
+                        }
+                    });
+                    if (changed) {
+                        localStorage.setItem('mamma_rings', JSON.stringify(rings));
+                    }
+                }
             }
 
             const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
@@ -1375,15 +1457,27 @@ header {
             return { ring, student: ring.studentsData[studentIdx], studentIdx };
         }
 
-        function updateStudentPaymentStatus(encodedRing, encodedId, idx, nextVal) {
+        async function updateStudentPaymentStatus(encodedRing, encodedId, idx, nextVal) {
             const ringName = decodeURIComponent(encodedRing);
             const studentId = decodeURIComponent(encodedId);
             const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
             const entry = findStudentEntry(rings, ringName, studentId, idx);
             if (!entry) return;
 
-            entry.student.paid = (nextVal === 'paid');
+            const isPaid = (nextVal === 'paid');
+            entry.student.paid = isPaid;
             localStorage.setItem('mamma_rings', JSON.stringify(rings));
+
+            if (cloudClient && entry.student.id) {
+                try {
+                    await cloudClient
+                        .from('students')
+                        .update({ is_paid: isPaid })
+                        .eq('id', String(entry.student.id));
+                } catch (err) {
+                    console.warn('تعذر تحديث حالة السداد في السحابة:', err);
+                }
+            }
         }
 
         function openEditStudentForm(encodedRing, encodedId, idx) {
@@ -1445,7 +1539,8 @@ header {
                         academic_stage: grade || null,
                         birth_date: birthDate,
                         nationality: nationality || null,
-                        status_color: statusToCloudColor(status)
+                        status_color: statusToCloudColor(status),
+                        is_paid: paid
                     })
                     .eq('id', String(entry.student.id));
 
@@ -1817,11 +1912,11 @@ header {
                     const uniqueIds = [...new Set(studentIds)];
                     const { error } = await cloudClient
                         .from('students')
-                        .update({ points: 0 })
+                        .update({ points: 0, is_paid: false })
                         .in('id', uniqueIds);
 
                     if (error) {
-                        console.warn('تعذر تصفير نقاط الطلاب في السحابة:', error);
+                        console.warn('تعذر تصفير بيانات الطلاب في السحابة:', error);
                     }
                 }
 
