@@ -152,10 +152,11 @@
             excused: 'غائب بعذر',
         };
 
-        let activeDayKey = getSaudiTodayStr();
-        let isSavingAttendance = false;
+        let currentUiDay = getLocalDateStr();
+        let isSavingSheet = false;
 
-        function getSaudiTodayStr() {
+        // دالة التاريخ الخاصة بصفحة التحضير فقط (توقيت الرياض +03:00)
+        function getLocalDateStr() {
             const parts = new Intl.DateTimeFormat('en-CA', {
                 timeZone: 'Asia/Riyadh',
                 year: 'numeric',
@@ -170,7 +171,7 @@
         }
 
         function getTodayStr() {
-            return getSaudiTodayStr();
+            return getLocalDateStr();
         }
 
         function escapeHtml(text) {
@@ -182,29 +183,29 @@
                 .replace(/'/g, '&#39;');
         }
 
-        // إعادة القوائم في واجهة الموقع فقط إلى "حاضر" عند دخول 12:00 منتصف الليل دون لمس السحابة
-        function resetUiAttendanceToPresentOnly() {
-            activeDayKey = getSaudiTodayStr();
+        // إعادة القوائم في واجهة الموقع فقط إلى "حاضر" عند دخول الساعة 12 منتصف الليل دون مساس بالسحابة
+        function resetSelectsToPresentInUi() {
+            currentUiDay = getLocalDateStr();
             document.querySelectorAll('#att-students-body select.att-status-select').forEach((sel) => {
                 sel.value = 'حاضر';
             });
         }
 
-        function startMidnightUiWatcher() {
+        function watchMidnightReset() {
             setInterval(() => {
-                const currentDay = getSaudiTodayStr();
-                if (currentDay !== activeDayKey) {
-                    resetUiAttendanceToPresentOnly();
+                const nowDay = getLocalDateStr();
+                if (nowDay !== currentUiDay) {
+                    resetSelectsToPresentInUi();
                 }
             }, 15000);
         }
 
         window.onload = function() {
-            activeDayKey = getSaudiTodayStr();
+            currentUiDay = getLocalDateStr();
             const savedName = localStorage.getItem('current_user_name') || 'التحضير';
             document.getElementById('header-user-name').innerText = savedName;
             loadAttendanceRings();
-            startMidnightUiWatcher();
+            watchMidnightReset();
         };
 
         function loadAttendanceRings() {
@@ -222,7 +223,7 @@
         }
 
         async function renderAttendanceStudents() {
-            activeDayKey = getSaudiTodayStr();
+            currentUiDay = getLocalDateStr();
             const ringName = document.getElementById('att-ring-select').value;
             const tbody = document.getElementById('att-students-body');
             const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
@@ -233,32 +234,34 @@
                 return;
             }
 
-            tbody.innerHTML = `<tr><td colspan="3" style="text-align: center; color: var(--gray);">جاري تحميل تحضير اليوم...</td></tr>`;
-
-            let cloudStatusMap = {};
-            if (window.bukhariStorage && typeof window.bukhariStorage.getHalaqaStudentsAttendanceForDate === 'function') {
+            // قراءة سجلات اليوم الحالي فقط من السحابة إن وُجد عميل Supabase جاهز
+            const todayMap = {};
+            if (window.supabaseClient && typeof window.supabaseClient.from === 'function') {
                 try {
-                    const studentIds = ring.studentsData.map((st) => st.id || st.student_id || st.person_id || st.name);
-                    const res = await window.bukhariStorage.getHalaqaStudentsAttendanceForDate({
-                        halaqaId: ring.id || null,
-                        studentIds,
-                        recordDate: activeDayKey,
-                    });
-                    cloudStatusMap = res?.statusByStudentId || {};
-                } catch (err) {
-                    console.error('تعذر جلب تحضير اليوم من السحابة:', err);
+                    const { data, error } = await window.supabaseClient
+                        .from('attendance')
+                        .select('person_id, status')
+                        .eq('person_type', 'student')
+                        .eq('record_date', currentUiDay);
+
+                    if (!error && Array.isArray(data)) {
+                        data.forEach((row) => {
+                            if (row && row.person_id) {
+                                todayMap[String(row.person_id)] = row.status;
+                            }
+                        });
+                    }
+                } catch (e) {
+                    console.error('تعذر قراءة تحضير اليوم من السحابة:', e);
                 }
             }
 
             tbody.innerHTML = '';
             ring.studentsData.forEach((st, idx) => {
-                const lookupKey = String(st.id || st.student_id || st.person_id || st.name);
-                const cloudEnStatus = cloudStatusMap[lookupKey];
-
-                // من ليس له سجل حضور/غياب/تأخير/عذر لليوم في السحابة يظهر "حاضر" في الموقع فقط
-                const currentVal = cloudEnStatus
-                    ? (STATUS_EN_TO_AR[cloudEnStatus] || 'حاضر')
-                    : 'حاضر';
+                const studentKey = String(st.id || st.student_id || st.person_id || st.name);
+                // أي طالب ليس له سجل حضور/غياب/تأخير/عذر اليوم في السحابة يكون "حاضر" في الموقع فقط
+                const statusEn = todayMap[studentKey];
+                const currentVal = statusEn ? (STATUS_EN_TO_AR[statusEn] || 'حاضر') : 'حاضر';
 
                 const tr = document.createElement('tr');
                 tr.dataset.idx = idx;
@@ -279,7 +282,7 @@
         }
 
         async function saveAttendanceSheet() {
-            if (isSavingAttendance) return;
+            if (isSavingSheet) return;
 
             const ringName = document.getElementById('att-ring-select').value;
             if (!ringName) {
@@ -294,18 +297,18 @@
                 return;
             }
 
-            const saveBtn = document.getElementById('save-att-btn');
-            const originalBtnHtml = saveBtn ? saveBtn.innerHTML : '';
+            const btn = document.getElementById('save-att-btn');
+            const oldHtml = btn ? btn.innerHTML : '';
 
             try {
-                isSavingAttendance = true;
-                if (saveBtn) {
-                    saveBtn.disabled = true;
-                    saveBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري الحفظ...';
+                isSavingSheet = true;
+                if (btn) {
+                    btn.disabled = true;
+                    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري الحفظ...';
                 }
 
-                const today = getSaudiTodayStr();
-                activeDayKey = today;
+                const today = getLocalDateStr();
+                currentUiDay = today;
                 const logs = JSON.parse(localStorage.getItem('mamma_student_attendance') || '[]');
                 const rows = document.querySelectorAll('#att-students-body tr[data-idx]');
                 const batchRecords = [];
@@ -355,13 +358,15 @@
                 localStorage.setItem('mamma_rings', JSON.stringify(rings));
                 localStorage.setItem('mamma_student_attendance', JSON.stringify(logs.slice(0, 1000)));
 
-                if (window.bukhariStorage && typeof window.bukhariStorage.supervisorMarkHalaqaAttendanceBatch === 'function') {
-                    await window.bukhariStorage.supervisorMarkHalaqaAttendanceBatch({
+                if (window.bukhariStorage && typeof window.bukhariStorage.saveHalaqaAttendanceBatch === 'function') {
+                    await window.bukhariStorage.saveHalaqaAttendanceBatch({
                         halaqaId: ring.id || null,
                         records: batchRecords,
                         recordDate: today,
                     });
-                } else if (typeof syncToCloud === 'function') {
+                }
+
+                if (typeof syncToCloud === 'function') {
                     const actor = localStorage.getItem('current_user_name') || 'التحضير';
                     await syncToCloud(
                         'تحضير غياب طلاب',
@@ -376,10 +381,10 @@
                 console.error('خطأ أثناء حفظ التحضير:', err);
                 alert(err?.message || 'حدث خطأ أثناء حفظ التحضير.');
             } finally {
-                isSavingAttendance = false;
-                if (saveBtn) {
-                    saveBtn.disabled = false;
-                    saveBtn.innerHTML = originalBtnHtml;
+                isSavingSheet = false;
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = oldHtml;
                 }
             }
         }
