@@ -134,7 +134,7 @@ body::before {
             margin-bottom: 15px;
         }
 
-        .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        .table-wrap { width: 100%; overflow-x: auto; }
         .data-table { width: 100%; border-collapse: collapse; margin-top: 10px; min-width: 760px; }
         .data-table th, .data-table td { padding: 12px; text-align: right; border-bottom: 1px solid #dee2e6; font-size: 0.9rem; vertical-align: middle; }
         .data-table th { background-color: #f1f3f5; color: var(--primary); }
@@ -266,32 +266,10 @@ header {
         max-width: 100%;
         padding: 12px;
     }
-
-    .card {
-        padding: 14px;
-        border-radius: 12px;
-    }
-
-    .data-table {
-        min-width: 560px;
-    }
-
-    .data-table th,
-    .data-table td {
-        padding: 8px 6px;
-        font-size: 0.8rem;
-        white-space: nowrap;
-    }
-
-    .data-table td strong {
-        white-space: normal;
-        display: inline-block;
-        max-width: 130px;
-        line-height: 1.4;
-    }
 }
     </style>
 
+<!-- تحميل مكتبة SheetJS لقراءة ملفات Excel ومكتبة Supabase والملف السحابي -->
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
@@ -313,6 +291,7 @@ header {
 
     <div class="container">
 
+        <!-- تسجيل حضور وغياب الإداري -->
         <div class="card">
             <h3><i class="fa-solid fa-fingerprint"></i> تسجيل حضور وغياب الإداري (الأحد - الأربعاء)</h3>
             <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
@@ -326,6 +305,7 @@ header {
             </div>
         </div>
 
+        <!-- إضافة طالب جديد وربطه بالحلقة + استيراد من Excel -->
         <div class="card">
             <h3><i class="fa-solid fa-user-plus"></i> إضافة طالب وربطه بالحلقة</h3>
             <div class="grid-3">
@@ -405,6 +385,7 @@ header {
             </div>
         </div>
 
+        <!-- التحضير وإشعارات الواتساب -->
         <div class="card">
             <h3><i class="fa-solid fa-clipboard-check"></i> تحضير الطلاب وإشعارات الواتساب</h3>
             <div class="form-group">
@@ -439,6 +420,7 @@ header {
             </div>
         </div>
 
+        <!-- بيانات الطلاب: تعديل، حذف، نقل لحلقة أخرى، وحالة السداد -->
         <div class="card">
             <h3><i class="fa-solid fa-users-gear"></i> بيانات الطلاب</h3>
             <div class="form-group">
@@ -468,6 +450,7 @@ header {
                 </table>
             </div>
 
+            <!-- نموذج تعديل بيانات طالب محدد -->
             <div id="edit-student-panel" class="edit-box" style="display: none;">
                 <h4><i class="fa-solid fa-pen-to-square"></i> تعديل بيانات الطالب: <span id="edit-student-id-label"></span></h4>
                 <input type="hidden" id="edit-student-original-id">
@@ -531,6 +514,7 @@ header {
             </div>
         </div>
 
+        <!-- النقاط: إضافة نقاط يدوية، خصم نقاط يدوي، مجموع النقاط، حفظ، وتصفير النقاط -->
         <div class="card">
             <h3><i class="fa-solid fa-star"></i> النقاط</h3>
             <div class="form-group">
@@ -566,25 +550,25 @@ header {
             </div>
         </div>
 
+        <!-- رسائل المعلمين والمشرفين والرد عليها -->
         <div class="card">
             <h3><i class="fa-solid fa-envelope"></i> رسائل المعلمين والمشرفين والرد عليها</h3>
-            <div class="table-wrap">
-                <table class="data-table">
-                    <thead>
-                        <tr>
-                            <th>المرسل</th>
-                            <th>العنوان / الحلقة</th>
-                            <th>نص الرسالة</th>
-                            <th>الرد والاعتماد</th>
-                        </tr>
-                    </thead>
-                    <tbody id="admin-inbox-body">
-                        <tr><td colspan="4" style="text-align: center; color: var(--gray);">لا توجد رسائل واردة حالياً.</td></tr>
-                    </tbody>
-                </table>
-            </div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>المرسل</th>
+                        <th>العنوان / الحلقة</th>
+                        <th>نص الرسالة</th>
+                        <th>الرد والاعتماد</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-inbox-body">
+                    <tr><td colspan="4" style="text-align: center; color: var(--gray);">لا توجد رسائل واردة حالياً.</td></tr>
+                </tbody>
+            </table>
         </div>
 
+        <!-- بداية ترم جديد -->
         <div class="card">
             <h3><i class="fa-solid fa-calendar-plus"></i> بداية ترم جديد</h3>
             <p class="term-reset-note">
@@ -625,7 +609,7 @@ header {
                     cloudStorage = createBukhariStorage(sb);
                     return cloudStorage;
                 } catch (e) {
-                    console.warn(e);
+                    console.warn('تعذر تهيئة التخزين السحابي:', e);
                 }
             }
             return null;
@@ -639,6 +623,7 @@ header {
             return `${year}-${month}-${day}`;
         }
 
+        // حصر أيام العمل على الأحد (0)، الاثنين (1)، الثلاثاء (2)، والأربعاء (3)
         function isAdminWorkingDay(dateObj = new Date()) {
             const day = dateObj.getDay();
             return day === 0 || day === 1 || day === 2 || day === 3;
@@ -808,7 +793,7 @@ header {
                 localStorage.setItem('mamma_rings', JSON.stringify(mappedRings));
                 return true;
             } catch (e) {
-                console.warn(e);
+                console.warn('تعذر مزامنة الحلقات والطلاب من السحابة:', e);
                 return false;
             }
         }
@@ -829,7 +814,7 @@ header {
                     try {
                         await cloudStorage.recordOwnStaffAttendance('absent', todayKey);
                     } catch (err) {
-                        console.warn(err);
+                        console.warn('تعذر تسجيل الغياب التلقائي في السحابة:', err);
                     }
                 }
             }
@@ -901,6 +886,7 @@ header {
                     localStorage.setItem('current_user_name', profile.full_name);
                     localStorage.setItem('current_user_role', profile.role);
                 } catch {
+                    // السماح بالاستمرار في وضع التوافق المحلي عند عدم توفر جلسة سحابية مفعّلة
                 }
             }
 
@@ -1161,11 +1147,12 @@ header {
                     const row = rows[i];
                     if (!Array.isArray(row)) continue;
 
-                    const colA = String(row[0] ?? '').trim();
-                    const colB = String(row[1] ?? '').trim();
-                    const colC = String(row[2] ?? '').trim();
-                    const colD = String(row[3] ?? '').trim();
-                    const colF = row[5];
+                    const colA = String(row[0] ?? '').trim(); // A: اسم الطالب
+                    const colB = String(row[1] ?? '').trim(); // B: الحلقة
+                    const colC = String(row[2] ?? '').trim(); // C: رقم ولي الأمر
+                    const colD = String(row[3] ?? '').trim(); // D: المرحلة الدراسية
+                    // العمود E (row[4]) متروك حسب التحديد
+                    const colF = row[5];                        // F: تاريخ الميلاد
 
                     if (!colA && !colB && !colC && !colD && !colF) continue;
                     if (i === 0 && isHeaderRow(row)) continue;
@@ -1711,7 +1698,7 @@ header {
                         .update({ points: finalPoints })
                         .eq('id', String(st.id));
                     if (error) {
-                        console.warn(error);
+                        console.warn('تعذر تحديث نقاط الطالب في السحابة:', error);
                     }
                 }
             }
@@ -1818,7 +1805,7 @@ header {
                         .in('id', uniqueIds);
 
                     if (error) {
-                        console.warn(error);
+                        console.warn('تعذر تصفير نقاط الطلاب في السحابة:', error);
                     }
                 }
 
@@ -1901,7 +1888,7 @@ header {
                             recordDate: today
                         });
                     } catch (err) {
-                        console.warn(err);
+                        console.warn('تعذر حفظ التحضير السحابي للطالب:', err);
                     }
                 }
 
@@ -2012,4 +1999,3 @@ header {
     </script>
 </body>
 </html>
-```[cite: 9]
