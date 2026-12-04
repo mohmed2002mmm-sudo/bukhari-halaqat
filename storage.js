@@ -1,8 +1,3 @@
-// =========================================================
-// ملف التخزين السحابي - مشروع حلقات البخاري (storage.js)
-// ملاحظة: يتم تمرير كائن supabase المهيأ مسبقاً من ملف التهيئة
-// =========================================================
-
 const COLOR_MAP = {
   green: { code: 'green', hex: '#16a34a' },
   yellow: { code: 'yellow', hex: '#eab308' },
@@ -38,9 +33,6 @@ function createBukhariStorage(supabaseClient) {
     throw new Error('عميل Supabase غير مهيأ بشكل صحيح');
   }
 
-  // -------------------------------------------------------
-  // 1. المصادقة وملف الموظف الحالي
-  // -------------------------------------------------------
   async function loginWithStaffId(staffId, password) {
     const cleanStaffId = cleanId(staffId);
     const cleanPassword = typeof password === 'string' ? password : '';
@@ -102,9 +94,6 @@ function createBukhariStorage(supabaseClient) {
     return profile;
   }
 
-  // -------------------------------------------------------
-  // 2. دوال الأدمن (الموظفين، الحلقات وربطها بالشيخ، الإحصائيات)
-  // -------------------------------------------------------
   async function adminListStaff() {
     await requireRole(['admin']);
     const { data, error } = await supabaseClient
@@ -253,7 +242,6 @@ function createBukhariStorage(supabaseClient) {
     return true;
   }
 
-  // قراءة نسب الغياب (للطلاب والموظفين) وعدد غياب الموظفين ونسبة السداد فقط
   async function adminGetSummaryStats() {
     await requireRole(['admin']);
 
@@ -292,9 +280,6 @@ function createBukhariStorage(supabaseClient) {
     };
   }
 
-  // -------------------------------------------------------
-  // 3. دوال الإداري (الطلاب، النقاط، الاختيارات، التحضير، الرسائل، التصفير)
-  // -------------------------------------------------------
   async function supervisorListStudents() {
     await requireRole(['supervisor']);
     const { data, error } = await supabaseClient
@@ -472,7 +457,6 @@ function createBukhariStorage(supabaseClient) {
     return { attendance: attRecord, guardianMessage: messageRecord };
   }
 
-  // إضافة بسيطة للسرعة فقط: حفظ دفعة تحضير الطلاب دفعة واحدة بدون رسائل تلقائية
   async function saveHalaqaAttendanceBatch({ halaqaId = null, records = [], recordDate = null }) {
     const profile = await requireRole(['supervisor', 'admin']);
     if (!Array.isArray(records) || records.length === 0) {
@@ -541,7 +525,6 @@ function createBukhariStorage(supabaseClient) {
     return data;
   }
 
-  // نسب الحضور والغياب وتقدم النقاط للطلاب فقط
   async function supervisorGetStudentProgressStats() {
     await requireRole(['supervisor']);
 
@@ -570,7 +553,6 @@ function createBukhariStorage(supabaseClient) {
     };
   }
 
-  // تصفير شامل عند تصفير النقاط (النقاط + حضور/غياب/تأخير الطلاب + السداد يرجع لم يسدد)
   async function supervisorResetCycleWithPoints() {
     await requireRole(['supervisor', 'admin']);
     const { error } = await supabaseClient.rpc('reset_cycle_with_points');
@@ -578,9 +560,6 @@ function createBukhariStorage(supabaseClient) {
     return true;
   }
 
-  // -------------------------------------------------------
-  // 4. دوال المشرف (monitor)
-  // -------------------------------------------------------
   async function monitorListHalaqat() {
     await requireRole(['monitor', 'supervisor']);
     const { data, error } = await supabaseClient
@@ -592,7 +571,6 @@ function createBukhariStorage(supabaseClient) {
     return data || [];
   }
 
-  // يعرض الاسم، النقاط، واللون فقط (بدون أي نصوص تشخيصية)
   async function monitorGetHalaqaStudents(halaqaId) {
     await requireRole(['monitor', 'supervisor']);
     if (!halaqaId) throw new Error('يرجى اختيار حلقة أولاً');
@@ -614,10 +592,6 @@ function createBukhariStorage(supabaseClient) {
     });
   }
 
-  // -------------------------------------------------------
-  // 5. دوال المعلم (teacher)
-  // -------------------------------------------------------
-  // يعرض اسم الحلقة وتحتها الطلاب: الاسم، رقم ولي الأمر، واللون فقط
   async function teacherGetMyHalaqaAndStudents() {
     await requireRole(['teacher']);
 
@@ -652,9 +626,6 @@ function createBukhariStorage(supabaseClient) {
     };
   }
 
-  // -------------------------------------------------------
-  // 6. دوال مشتركة لحضور الموظف ورسائله للإدارة (مشرف / معلم / إداري)
-  // -------------------------------------------------------
   async function recordOwnStaffAttendance(status, recordDate = null) {
     const profile = await getCurrentStaffProfile();
     if (!isValidAttendanceStatus(status)) {
@@ -755,3 +726,4 @@ function createBukhariStorage(supabaseClient) {
 if (typeof window !== 'undefined') {
   window.createBukhariStorage = createBukhariStorage;
 }
+```[cite: 3, 4]
