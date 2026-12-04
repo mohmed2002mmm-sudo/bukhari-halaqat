@@ -269,7 +269,6 @@ header {
 }
     </style>
 
-<!-- تحميل مكتبة SheetJS لقراءة ملفات Excel ومكتبة Supabase والملف السحابي -->
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
@@ -291,7 +290,6 @@ header {
 
     <div class="container">
 
-        <!-- تسجيل حضور وغياب الإداري -->
         <div class="card">
             <h3><i class="fa-solid fa-fingerprint"></i> تسجيل حضور وغياب الإداري (الأحد - الأربعاء)</h3>
             <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
@@ -305,7 +303,6 @@ header {
             </div>
         </div>
 
-        <!-- إضافة طالب جديد وربطه بالحلقة + استيراد من Excel -->
         <div class="card">
             <h3><i class="fa-solid fa-user-plus"></i> إضافة طالب وربطه بالحلقة</h3>
             <div class="grid-3">
@@ -385,7 +382,6 @@ header {
             </div>
         </div>
 
-        <!-- التحضير وإشعارات الواتساب -->
         <div class="card">
             <h3><i class="fa-solid fa-clipboard-check"></i> تحضير الطلاب وإشعارات الواتساب</h3>
             <div class="form-group">
@@ -420,7 +416,6 @@ header {
             </div>
         </div>
 
-        <!-- بيانات الطلاب: تعديل، حذف، نقل لحلقة أخرى، وحالة السداد -->
         <div class="card">
             <h3><i class="fa-solid fa-users-gear"></i> بيانات الطلاب</h3>
             <div class="form-group">
@@ -450,7 +445,6 @@ header {
                 </table>
             </div>
 
-            <!-- نموذج تعديل بيانات طالب محدد -->
             <div id="edit-student-panel" class="edit-box" style="display: none;">
                 <h4><i class="fa-solid fa-pen-to-square"></i> تعديل بيانات الطالب: <span id="edit-student-id-label"></span></h4>
                 <input type="hidden" id="edit-student-original-id">
@@ -514,7 +508,6 @@ header {
             </div>
         </div>
 
-        <!-- النقاط: إضافة نقاط يدوية، خصم نقاط يدوي، مجموع النقاط، حفظ، وتصفير النقاط -->
         <div class="card">
             <h3><i class="fa-solid fa-star"></i> النقاط</h3>
             <div class="form-group">
@@ -550,7 +543,6 @@ header {
             </div>
         </div>
 
-        <!-- رسائل المعلمين والمشرفين والرد عليها -->
         <div class="card">
             <h3><i class="fa-solid fa-envelope"></i> رسائل المعلمين والمشرفين والرد عليها</h3>
             <table class="data-table">
@@ -568,7 +560,6 @@ header {
             </table>
         </div>
 
-        <!-- بداية ترم جديد -->
         <div class="card">
             <h3><i class="fa-solid fa-calendar-plus"></i> بداية ترم جديد</h3>
             <p class="term-reset-note">
@@ -623,7 +614,6 @@ header {
             return `${year}-${month}-${day}`;
         }
 
-        // حصر أيام العمل على الأحد (0)، الاثنين (1)، الثلاثاء (2)، والأربعاء (3)
         function isAdminWorkingDay(dateObj = new Date()) {
             const day = dateObj.getDay();
             return day === 0 || day === 1 || day === 2 || day === 3;
@@ -886,7 +876,6 @@ header {
                     localStorage.setItem('current_user_name', profile.full_name);
                     localStorage.setItem('current_user_role', profile.role);
                 } catch {
-                    // السماح بالاستمرار في وضع التوافق المحلي عند عدم توفر جلسة سحابية مفعّلة
                 }
             }
 
@@ -1147,12 +1136,11 @@ header {
                     const row = rows[i];
                     if (!Array.isArray(row)) continue;
 
-                    const colA = String(row[0] ?? '').trim(); // A: اسم الطالب
-                    const colB = String(row[1] ?? '').trim(); // B: الحلقة
-                    const colC = String(row[2] ?? '').trim(); // C: رقم ولي الأمر
-                    const colD = String(row[3] ?? '').trim(); // D: المرحلة الدراسية
-                    // العمود E (row[4]) متروك حسب التحديد
-                    const colF = row[5];                        // F: تاريخ الميلاد
+                    const colA = String(row[0] ?? '').trim();
+                    const colB = String(row[1] ?? '').trim();
+                    const colC = String(row[2] ?? '').trim();
+                    const colD = String(row[3] ?? '').trim();
+                    const colF = row[5];
 
                     if (!colA && !colB && !colC && !colD && !colF) continue;
                     if (i === 0 && isHeaderRow(row)) continue;
@@ -1922,11 +1910,11 @@ header {
 
             if (cloudStorage) {
                 try {
-                    const msgs = await cloudStorage.supervisorListInboxMessages();
+                    const msgs = await cloudStorage.supervisorListStaffMessages();
                     if (msgs && msgs.length > 0) {
                         tbody.innerHTML = msgs.map(m => `
                             <tr>
-                                <td><strong>${escapeHtml(m.sender_name || 'موظف')}</strong></td>
+                                <td><strong>${escapeHtml(m.sender_role || 'موظف')}</strong></td>
                                 <td>${escapeHtml(m.subject || '-')}</td>
                                 <td>${escapeHtml(m.message_body || '')}</td>
                                 <td>
@@ -1967,7 +1955,7 @@ header {
             if (!cloudStorage) return;
 
             try {
-                await cloudStorage.supervisorReplyAndApproveMessage(messageId, replyText.trim());
+                await cloudStorage.supervisorReplyToMessage(messageId, replyText.trim());
                 alert('تم إرسال الرد واعتماد الرسالة بنجاح.');
                 await loadAdminInboxMessages();
             } catch (err) {
