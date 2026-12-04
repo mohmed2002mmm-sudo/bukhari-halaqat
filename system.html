@@ -114,8 +114,9 @@
             margin-bottom: 15px;
         }
 
+        .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
         .data-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-        .data-table th, .data-table td { padding: 12px; text-align: right; border-bottom: 1px solid #dee2e6; font-size: 0.9rem; }
+        .data-table th, .data-table td { padding: 12px; text-align: right; border-bottom: 1px solid #dee2e6; font-size: 0.9rem; vertical-align: middle; }
         .data-table th { background-color: #f1f3f5; color: var(--primary); }
 
         .badge { padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; display: inline-block; }
@@ -187,10 +188,37 @@ header {
         max-width: 100%;
         padding: 12px;
     }
+
+    .card {
+        padding: 14px;
+        border-radius: 12px;
+    }
+
+    .data-table {
+        min-width: 560px;
+    }
+
+    .data-table th,
+    .data-table td {
+        padding: 8px 6px;
+        font-size: 0.8rem;
+        white-space: nowrap;
+    }
+
+    .data-table td strong {
+        white-space: normal;
+        display: inline-block;
+        max-width: 130px;
+        line-height: 1.4;
+    }
+
+    .badge {
+        padding: 3px 7px;
+        font-size: 0.72rem;
+    }
 }
     </style>
 
-<!-- تحميل مكتبة Supabase والملف السحابي -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script src="storage.js"></script>
@@ -210,13 +238,11 @@ header {
     <div class="container">
 
         <div id="section-manager" class="view-section">
-            <!-- نسب الحضور والغياب للطلاب والمعلمين والموظفين -->
             <div class="grid-2">
                 <div class="stats-box" id="students-attendance-box">نسبة حضور الطلاب: 0% | نسبة غياب الطلاب: 0%</div>
                 <div class="stats-box" id="employees-attendance-box">نسبة حضور المعلمين والموظفين: 0% | حضور: 0 | غياب: 0</div>
             </div>
 
-            <!-- تسجيل الحضور والانصراف للمدير العام / الأدمن -->
             <div class="card">
                 <h3><i class="fa-solid fa-fingerprint"></i> تسجيل الحضور والانصراف للمدير العام</h3>
                 <div style="display: flex; gap: 15px; align-items: center; flex-wrap: wrap;">
@@ -232,7 +258,6 @@ header {
                 </div>
             </div>
 
-            <!-- عدد مرات حضور وغياب الموظفين والمعلمين ونسبتهم -->
             <div class="card">
                 <div class="card-header-flex">
                     <h3><i class="fa-solid fa-user-check"></i> عدد حضور وغياب الموظفين والمعلمين ونسبتهم</h3>
@@ -240,41 +265,43 @@ header {
                         <i class="fa-solid fa-calendar-plus"></i> بداية شهر جديد
                     </button>
                 </div>
-                <table class="data-table">
-                    <thead>
-                        <tr>
-                            <th>اسم الموظف / المعلم</th>
-                            <th>الدور</th>
-                            <th>عدد مرات الحضور</th>
-                            <th>عدد مرات الغياب</th>
-                            <th>نسبة الحضور</th>
-                        </tr>
-                    </thead>
-                    <tbody id="employees-attendance-counts-body">
-                        <tr><td colspan="5" style="text-align: center; color: var(--gray);">لا توجد بيانات حضور أو غياب حالياً.</td></tr>
-                    </tbody>
-                </table>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>اسم الموظف / المعلم</th>
+                                <th>الدور</th>
+                                <th>عدد مرات الحضور</th>
+                                <th>عدد مرات الغياب</th>
+                                <th>نسبة الحضور</th>
+                            </tr>
+                        </thead>
+                        <tbody id="employees-attendance-counts-body">
+                            <tr><td colspan="5" style="text-align: center; color: var(--gray);">لا توجد بيانات حضور أو غياب حالياً.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
 
-            <!-- الرسائل المرسلة من المعلمين واعتمادها -->
             <div class="card">
                 <h3><i class="fa-solid fa-envelope-open-text"></i> الرسائل المرسلة من المعلمين</h3>
-                <table class="data-table">
-                    <thead>
-                        <tr>
-                            <th>اسم المعلم</th>
-                            <th>نص الرسالة</th>
-                            <th>الوقت / التاريخ</th>
-                            <th>اعتماد الرسالة</th>
-                        </tr>
-                    </thead>
-                    <tbody id="teachers-messages-manager-body">
-                        <tr><td colspan="4" style="text-align: center; color: var(--gray);">لا توجد رسائل مرسلة من المعلمين حالياً.</td></tr>
-                    </tbody>
-                </table>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>اسم المعلم</th>
+                                <th>نص الرسالة</th>
+                                <th>الوقت / التاريخ</th>
+                                <th>اعتماد الرسالة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teachers-messages-manager-body">
+                            <tr><td colspan="4" style="text-align: center; color: var(--gray);">لا توجد رسائل مرسلة من المعلمين حالياً.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
 
-            <!-- جدول إدارة الموظفين والمعلمين وتعديل بياناتهم -->
             <div class="card">
                 <h3><i class="fa-solid fa-users-gear"></i> إدارة الموظفين والمعلمين (إضافة وتعديل)</h3>
                 <div class="grid-2">
@@ -307,21 +334,22 @@ header {
                 <hr style="margin: 20px 0; border: 0; border-top: 1px solid #dee2e6;">
 
                 <h4 style="color: var(--primary); margin-bottom: 10px; font-size: 1rem;">قائمة الموظفين المسجلين في النظام:</h4>
-                <table class="data-table">
-                    <thead>
-                        <tr>
-                            <th>الاسم الشخصي</th>
-                            <th>اسم المستخدم</th>
-                            <th>كلمة المرور</th>
-                            <th>الحالة / الدور</th>
-                            <th>الإجراءات</th>
-                        </tr>
-                    </thead>
-                    <tbody id="employees-table-body"></tbody>
-                </table>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>الاسم الشخصي</th>
+                                <th>اسم المستخدم</th>
+                                <th>كلمة المرور</th>
+                                <th>الحالة / الدور</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="employees-table-body"></tbody>
+                    </table>
+                </div>
             </div>
 
-            <!-- إدارة حلقات المجمع وإضافة وتعديل بياناتها وربطها بالشيخ -->
             <div class="card">
                 <h3><i class="fa-solid fa-building-columns"></i> إدارة حلقات المجمع (إضافة وتعديل وربط بالشيخ)</h3>
                 <div class="grid-2">
@@ -340,16 +368,18 @@ header {
                 <hr style="margin: 20px 0; border: 0; border-top: 1px solid #dee2e6;">
 
                 <h4 style="color: var(--primary); margin-bottom: 10px; font-size: 1rem;">قائمة الحلقات في المجمع:</h4>
-                <table class="data-table">
-                    <thead>
-                        <tr>
-                            <th>اسم الحلقة</th>
-                            <th>المعلم المسؤول</th>
-                            <th>الخيارات والإجراءات</th>
-                        </tr>
-                    </thead>
-                    <tbody id="rings-table-body"></tbody>
-                </table>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>اسم الحلقة</th>
+                                <th>المعلم المسؤول</th>
+                                <th>الخيارات والإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rings-table-body"></tbody>
+                    </table>
+                </div>
             </div>
         </div>
 
@@ -382,7 +412,7 @@ header {
                     cloudStorage = createBukhariStorage(sb);
                     return cloudStorage;
                 } catch (e) {
-                    console.warn('تعذر تهيئة التخزين السحابي:', e);
+                    console.warn(e);
                 }
             }
             return null;
@@ -419,128 +449,33 @@ header {
                 .replace(/'/g, '&#39;');
         }
 
-        function getLocalDateKey(dateObj = new Date()) {
-            const year = dateObj.getFullYear();
-            const month = String(dateObj.getMonth() + 1).padStart(2, '0');
-            const day = String(dateObj.getDate()).padStart(2, '0');
+        function getLocalDateKey() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
             return `${year}-${month}-${day}`;
         }
 
-        function isWeekendOffDay(dateObj = new Date()) {
-            const day = dateObj.getDay();
-            return day === 4 || day === 5 || day === 6; // الخميس، الجمعة، السبت
-        }
-
-        function getCurrentMonthKey(dateObj = new Date()) {
-            const year = dateObj.getFullYear();
-            const month = String(dateObj.getMonth() + 1).padStart(2, '0');
-            return `${year}-${month}`;
-        }
-
-        function appendStaffAttendanceLog(personName, roleLabel, statusAr, dateKey, timeStr) {
-            const targetKey = statusAr === 'غائب' ? 'mamma_employees_absence' : 'mamma_employees_attendance';
-            const logs = JSON.parse(localStorage.getItem(targetKey) || '[]');
-            const exists = logs.some(item => item.name === personName && item.date === dateKey && item.status === statusAr);
-            if (!exists) {
-                logs.unshift({
-                    name: personName,
-                    role: roleLabel,
-                    status: statusAr,
-                    date: dateKey,
-                    month: dateKey.slice(0, 7) || getCurrentMonthKey(),
-                    time: timeStr
-                });
-                localStorage.setItem(targetKey, JSON.stringify(logs.slice(0, 1000)));
-            }
-        }
-
-        async function settleAllStaffAbsencesForPastWorkdays() {
+        function getCurrentMonthKey() {
             const now = new Date();
-            const todayKey = getLocalDateKey(now);
-            const activeMonthKey = localStorage.getItem('mamma_current_month_key') || getCurrentMonthKey(now);
-
-            const emps = getEmployees();
-            const staffList = emps.map(e => ({
-                name: String(e.fullname || e.name || e.username || '').trim(),
-                role: String(e.role || 'موظف').trim()
-            })).filter(s => s.name);
-
-            const managerName = getActiveManagerName();
-            if (managerName && !staffList.some(s => s.name === managerName)) {
-                staffList.push({ name: managerName, role: 'مدير عام' });
-            }
-
-            if (staffList.length === 0) return;
-
-            const attendanceLogs = JSON.parse(localStorage.getItem('mamma_employees_attendance') || localStorage.getItem('mamma_staff_attendance') || '[]');
-            const absenceLogs = JSON.parse(localStorage.getItem('mamma_employees_absence') || localStorage.getItem('mamma_staff_absence') || '[]');
-
-            const lastSweepKey = 'mamma_last_absence_sweep_date';
-            const prevSweepDate = localStorage.getItem(lastSweepKey);
-
-            // تحديد نطاق الأيام السابقة لفحصها ضمن الشهر الحالي
-            const startCandidate = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 7);
-            const monthStart = new Date(`${activeMonthKey}-01T00:00:00`);
-            const loopStart = startCandidate < monthStart ? monthStart : startCandidate;
-
-            if (prevSweepDate && prevSweepDate !== todayKey) {
-                const parsedPrev = new Date(`${prevSweepDate}T00:00:00`);
-                if (!Number.isNaN(parsedPrev.getTime()) && parsedPrev >= monthStart && parsedPrev < loopStart) {
-                    loopStart.setTime(parsedPrev.getTime());
-                }
-            }
-
-            const cursor = new Date(loopStart.getFullYear(), loopStart.getMonth(), loopStart.getDate());
-            const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-
-            while (cursor < todayMidnight) {
-                if (!isWeekendOffDay(cursor)) {
-                    const dayKey = getLocalDateKey(cursor);
-                    for (const member of staffList) {
-                        const hasLocalStart = Boolean(localStorage.getItem(`shift_start_${member.name}_${dayKey}`));
-                        const hasPresentLog = attendanceLogs.some(l => {
-                            const lName = String(l.name || l.fullname || l.employee || l.teacher || '').trim();
-                            const lStatus = String(l.status || l.state || 'حاضر').trim();
-                            return lName === member.name && String(l.date || '') === dayKey && lStatus !== 'غائب' && lStatus !== 'غياب';
-                        });
-                        const alreadyAbsent = Boolean(localStorage.getItem(`shift_absent_recorded_${member.name}_${dayKey}`)) ||
-                            absenceLogs.some(a => {
-                                const aName = String(a.name || a.fullname || a.employee || a.teacher || '').trim();
-                                return aName === member.name && String(a.date || '') === dayKey;
-                            });
-
-                        if (!hasLocalStart && !hasPresentLog && !alreadyAbsent) {
-                            localStorage.setItem(`shift_absent_recorded_${member.name}_${dayKey}`, '1');
-                            appendStaffAttendanceLog(member.name, member.role, 'غائب', dayKey, '23:59:59');
-                            absenceLogs.unshift({
-                                name: member.name,
-                                role: member.role,
-                                status: 'غائب',
-                                date: dayKey,
-                                month: dayKey.slice(0, 7),
-                                time: '23:59:59'
-                            });
-
-                            if (typeof syncToCloud === 'function') {
-                                syncToCloud(
-                                    'غياب تلقائي لعدم تسجيل بداية دوام',
-                                    member.name,
-                                    `الدور: ${member.role} | التاريخ: ${dayKey}`,
-                                    { sheet: typeof SHEETS_12 !== 'undefined' ? SHEETS_12.STAFF_ATTENDANCE : undefined }
-                                );
-                            }
-                        }
-                    }
-                }
-                cursor.setDate(cursor.getDate() + 1);
-            }
-
-            localStorage.setItem(lastSweepKey, todayKey);
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            return `${year}-${month}`;
         }
 
         function getActiveManagerName() {
             const headerName = document.getElementById('header-user-name').innerText.trim();
             return sessionStorage.getItem('current_user_name') || localStorage.getItem('current_user_name') || headerName || 'المدير العام';
+        }
+
+        function getManagerShiftKeys() {
+            const managerName = getActiveManagerName();
+            const todayKey = getLocalDateKey();
+            return {
+                startKey: `manager_start_time_${managerName}_${todayKey}`,
+                endKey: `manager_end_time_${managerName}_${todayKey}`
+            };
         }
 
         async function syncAdminDataFromCloud() {
@@ -593,7 +528,7 @@ header {
                 });
                 localStorage.setItem('mamma_rings', JSON.stringify(mappedRings));
             } catch (err) {
-                console.warn('تعذر مزامنة بيانات الأدمن من السحابة:', err);
+                console.warn(err);
             }
         }
 
@@ -622,7 +557,6 @@ header {
                     localStorage.setItem('current_user_name', profile.full_name);
                     localStorage.setItem('current_user_role', profile.role);
                 } catch {
-                    // السماح بالاستمرار في وضع التوافق المحلي عند عدم توفر جلسة سحابية مفعّلة
                 }
             }
 
@@ -632,19 +566,14 @@ header {
 
             await syncAdminDataFromCloud();
             populateTeachersDatalist();
-            await settleAllStaffAbsencesForPastWorkdays();
-            await refreshManagerView();
+            refreshManagerView();
 
-            setInterval(async () => {
-                await settleAllStaffAbsencesForPastWorkdays();
-                await checkManagerShift();
-                updateEmployeesAttendanceStatsAndTable();
-            }, 60000);
+            setInterval(checkManagerShift, 60000);
         };
 
-        async function refreshManagerView() {
+        function refreshManagerView() {
             populateTeachersDatalist();
-            await checkManagerShift();
+            checkManagerShift();
             loadEmployeesTable();
             loadRingsTable();
             updateStudentsAttendanceStats();
@@ -652,75 +581,101 @@ header {
             loadTeachersMessagesForManager();
         }
 
-        async function checkManagerShift() {
-            const managerName = getActiveManagerName();
-            const now = new Date();
-            const todayKey = getLocalDateKey(now);
+        function checkManagerShift() {
+            const { startKey, endKey } = getManagerShiftKeys();
 
             const startBtn = document.getElementById('manager-start-btn');
             const endBtn = document.getElementById('manager-end-btn');
             const startTimeEl = document.getElementById('manager-start-time');
             const endTimeEl = document.getElementById('manager-end-time');
 
-            const isOff = isWeekendOffDay(now);
-            const savedStart = localStorage.getItem(`shift_start_${managerName}_${todayKey}`);
-            const savedEnd = localStorage.getItem(`shift_end_${managerName}_${todayKey}`);
+            startBtn.classList.remove('btn-disabled');
+            startBtn.disabled = false;
+            startTimeEl.innerText = '';
 
-            if (startBtn) {
-                startBtn.classList.remove('btn-disabled');
-                startBtn.disabled = isOff || Boolean(savedStart);
+            endBtn.classList.remove('btn-disabled');
+            endBtn.disabled = false;
+            endTimeEl.innerText = '';
+
+            const savedStart = localStorage.getItem(startKey);
+            const savedEnd = localStorage.getItem(endKey);
+
+            if (savedStart) {
+                startBtn.classList.add('btn-disabled');
+                startBtn.disabled = true;
+                startTimeEl.innerText = `بداية الدوام: ${savedStart}`;
             }
-            if (endBtn) {
-                endBtn.classList.remove('btn-disabled');
-                endBtn.disabled = isOff || Boolean(savedEnd);
+
+            if (savedEnd) {
+                endBtn.classList.add('btn-disabled');
+                endBtn.disabled = true;
+                endTimeEl.innerText = `نهاية الدوام: ${savedEnd}`;
             }
-            if (startTimeEl) startTimeEl.innerText = savedStart ? `بداية الدوام: ${savedStart}` : '';
-            if (endTimeEl) endTimeEl.innerText = savedEnd ? `نهاية الدوام: ${savedEnd}` : '';
         }
 
         async function markManagerShift(type) {
-            const now = new Date();
-            if (isWeekendOffDay(now)) return;
-
-            const nowTime = now.toLocaleTimeString('ar-SA');
-            const todayKey = getLocalDateKey(now);
+            const nowTime = new Date().toLocaleTimeString('ar-SA');
+            const todayKey = getLocalDateKey();
             const managerName = getActiveManagerName();
+            const { startKey, endKey } = getManagerShiftKeys();
+
+            if (cloudStorage) {
+                try {
+                    await cloudStorage.recordOwnStaffAttendance('present', todayKey);
+                } catch (err) {
+                    console.warn(err);
+                }
+            }
 
             if (type === 'start') {
-                localStorage.setItem(`shift_start_${managerName}_${todayKey}`, nowTime);
-                appendStaffAttendanceLog(managerName, 'مدير عام', 'حاضر', todayKey, nowTime);
-                if (cloudStorage) {
-                    try {
-                        await cloudStorage.recordOwnStaffAttendance('present', todayKey);
-                    } catch (err) {
-                        console.warn('تعذر تسجيل دوام المدير في السحابة:', err);
-                    }
-                }
+                const btn = document.getElementById('manager-start-btn');
+                btn.classList.add('btn-disabled');
+                btn.disabled = true;
+                document.getElementById('manager-start-time').innerText = `بداية الدوام: ${nowTime}`;
+                localStorage.setItem(startKey, nowTime);
+
+                const logs = JSON.parse(localStorage.getItem('mamma_employees_attendance') || '[]');
+                logs.unshift({
+                    name: managerName,
+                    role: 'مدير عام',
+                    status: 'حاضر',
+                    date: todayKey,
+                    month: getCurrentMonthKey(),
+                    time: nowTime
+                });
+                localStorage.setItem('mamma_employees_attendance', JSON.stringify(logs.slice(0, 1000)));
+
                 updateEmployeesAttendanceStatsAndTable();
+
                 if (typeof syncToCloud === 'function') {
                     syncToCloud(
-                        'بداية دوام مدير عام',
+                        'تسجيل دوام مدير عام - بداية',
                         managerName,
                         `وقت الحضور: ${nowTime} | التاريخ: ${todayKey}`,
                         { sheet: typeof SHEETS_12 !== 'undefined' ? SHEETS_12.STAFF_ATTENDANCE : undefined }
                     );
                 }
-            } else if (type === 'end') {
-                localStorage.setItem(`shift_end_${managerName}_${todayKey}`, nowTime);
+                alert('تم تسجيل بداية الدوام وحفظه بنجاح.');
+            } else {
+                const btn = document.getElementById('manager-end-btn');
+                btn.classList.add('btn-disabled');
+                btn.disabled = true;
+                document.getElementById('manager-end-time').innerText = `نهاية الدوام: ${nowTime}`;
+                localStorage.setItem(endKey, nowTime);
+
                 if (typeof syncToCloud === 'function') {
                     syncToCloud(
-                        'نهاية دوام مدير عام',
+                        'تسجيل دوام مدير عام - نهاية',
                         managerName,
                         `وقت الانصراف: ${nowTime} | التاريخ: ${todayKey}`,
                         { sheet: typeof SHEETS_12 !== 'undefined' ? SHEETS_12.STAFF_ATTENDANCE : undefined }
                     );
                 }
+                alert('تم تسجيل نهاية الدوام وحفظه بنجاح.');
             }
-
-            await checkManagerShift();
         }
 
-        async function startNewMonthForStaff() {
+        function startNewMonthForStaff() {
             const monthKey = getCurrentMonthKey();
             if (!confirm(`هل أنت متأكد من إعلان (بداية شهر جديد: ${monthKey}) وتصفير سجلات حضور وغياب المعلمين والموظفين؟`)) {
                 return;
@@ -731,7 +686,6 @@ header {
             localStorage.setItem('mamma_staff_attendance', JSON.stringify([]));
             localStorage.setItem('mamma_staff_absence', JSON.stringify([]));
             localStorage.setItem('mamma_current_month_key', monthKey);
-            localStorage.setItem('mamma_last_absence_sweep_date', getLocalDateKey());
 
             const keysToRemove = [];
             for (let i = 0; i < localStorage.length; i++) {
@@ -743,17 +697,14 @@ header {
                     k.startsWith('manager_start_time_') ||
                     k.startsWith('manager_end_time_') ||
                     k.startsWith('admin_start_time_') ||
-                    k.startsWith('admin_end_time_') ||
-                    k.startsWith('shift_start_') ||
-                    k.startsWith('shift_end_') ||
-                    k.startsWith('shift_absent_recorded_')
+                    k.startsWith('admin_end_time_')
                 ) {
                     keysToRemove.push(k);
                 }
             }
             keysToRemove.forEach(k => localStorage.removeItem(k));
 
-            await checkManagerShift();
+            checkManagerShift();
             updateEmployeesAttendanceStatsAndTable();
 
             if (typeof syncToCloud === 'function') {
@@ -998,7 +949,7 @@ header {
                     document.getElementById('emp-fullname').value = '';
                     document.getElementById('emp-username').value = '';
                     document.getElementById('emp-password').value = '';
-                    await refreshManagerView();
+                    refreshManagerView();
                     return;
                 } catch (err) {
                     alert(err?.message || 'تعذر إضافة الموظف في السحابة.');
@@ -1034,7 +985,7 @@ header {
             document.getElementById('emp-fullname').value = '';
             document.getElementById('emp-username').value = '';
             document.getElementById('emp-password').value = '';
-            await refreshManagerView();
+            refreshManagerView();
         }
 
         function loadEmployeesTable() {
@@ -1126,7 +1077,7 @@ header {
                 );
             }
 
-            await refreshManagerView();
+            refreshManagerView();
             alert('تم تعديل بيانات الموظف بنجاح.');
         }
 
@@ -1178,7 +1129,7 @@ header {
                         { sheet: typeof SHEETS_12 !== 'undefined' ? SHEETS_12.EMPLOYEES : undefined }
                     );
                 }
-                await refreshManagerView();
+                refreshManagerView();
                 alert('تم تحديث الصلاحية بنجاح.');
             }
         }
@@ -1205,7 +1156,7 @@ header {
                     { sheet: typeof SHEETS_12 !== 'undefined' ? SHEETS_12.EMPLOYEES : undefined }
                 );
             }
-            await refreshManagerView();
+            refreshManagerView();
         }
 
         async function deleteEmp(index) {
@@ -1237,7 +1188,7 @@ header {
                     );
                 }
 
-                await refreshManagerView();
+                refreshManagerView();
                 alert('تم حذف الموظف بنجاح.');
             }
         }
@@ -1275,7 +1226,7 @@ header {
                     alert(`تمت إضافة الحلقة (${name}) وربطها بالشيخ بنجاح.`);
                     document.getElementById('ring-name-input').value = '';
                     document.getElementById('ring-teacher-input').value = '';
-                    await refreshManagerView();
+                    refreshManagerView();
                     return;
                 } catch (err) {
                     alert(err?.message || 'تعذر إضافة الحلقة في السحابة.');
@@ -1308,7 +1259,7 @@ header {
             alert(`تمت إضافة الحلقة (${name}) بنجاح.`);
             document.getElementById('ring-name-input').value = '';
             document.getElementById('ring-teacher-input').value = '';
-            await refreshManagerView();
+            refreshManagerView();
         }
 
         function loadRingsTable() {
@@ -1359,7 +1310,7 @@ header {
                         teacherStaffId: resolvedId
                     });
                     await syncAdminDataFromCloud();
-                    await refreshManagerView();
+                    refreshManagerView();
                     alert('تم تعديل بيانات الحلقة وربط الشيخ بنجاح.');
                     return;
                 } catch (err) {
@@ -1380,7 +1331,7 @@ header {
                 );
             }
 
-            await refreshManagerView();
+            refreshManagerView();
             alert('تم تعديل بيانات الحلقة بنجاح.');
         }
 
@@ -1421,7 +1372,7 @@ header {
                     );
                 }
 
-                await refreshManagerView();
+                refreshManagerView();
                 alert('تم حذف الحلقة بنجاح.');
             }
         }
@@ -1444,7 +1395,7 @@ header {
                 try {
                     await exportAllDataToCloud();
                 } catch (e) {
-                    console.warn('تعذر التصدير الكامل:', e);
+                    console.warn(e);
                 }
             } else if (typeof syncToCloud === 'function') {
                 syncToCloud(
@@ -1472,3 +1423,4 @@ header {
     </script>
 </body>
 </html>
+```[cite: 7]
