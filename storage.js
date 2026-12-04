@@ -33,20 +33,6 @@ function isValidSelectionType(type) {
   return ['ideal_halaqa', 'halaqat_knight', 'tajweed'].includes(type);
 }
 
-function getLocalDateKey(timeZone = 'Asia/Riyadh') {
-  const parts = new Intl.DateTimeFormat('en-CA', {
-    timeZone,
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).formatToParts(new Date());
-
-  const y = parts.find((p) => p.type === 'year')?.value;
-  const m = parts.find((p) => p.type === 'month')?.value;
-  const d = parts.find((p) => p.type === 'day')?.value;
-  return `${y}-${m}-${d}`;
-}
-
 function createBukhariStorage(supabaseClient) {
   if (!supabaseClient || !supabaseClient.auth || !supabaseClient.from || !supabaseClient.rpc) {
     throw new Error('عميل Supabase غير مهيأ بشكل صحيح');
@@ -267,6 +253,7 @@ function createBukhariStorage(supabaseClient) {
     return true;
   }
 
+  // قراءة نسب الغياب (للطلاب والموظفين) وعدد غياب الموظفين ونسبة السداد فقط
   async function adminGetSummaryStats() {
     await requireRole(['admin']);
 
@@ -408,7 +395,7 @@ function createBukhariStorage(supabaseClient) {
 
     const dateVal = periodDate && isValidDateString(periodDate)
       ? periodDate
-      : getLocalDateKey();
+      : new Date().toISOString().split('T')[0];
 
     const { data, error } = await supabaseClient
       .from('weekly_selections')
@@ -437,7 +424,7 @@ function createBukhariStorage(supabaseClient) {
 
     const dateVal = recordDate && isValidDateString(recordDate)
       ? recordDate
-      : getLocalDateKey();
+      : new Date().toISOString().split('T')[0];
 
     const { data: attRecord, error: attError } = await supabaseClient
       .from('attendance')
@@ -485,72 +472,27 @@ function createBukhariStorage(supabaseClient) {
     return { attendance: attRecord, guardianMessage: messageRecord };
   }
 
-  // قراءة تحضير اليوم من السحابة فقط (من ليس له سجل لليوم يأخذ 'present' في واجهة الموقع دون إنشاء صفوف في السحابة)
-  async function getHalaqaStudentsAttendanceForDate({ halaqaId = null, studentIds = [], recordDate = null }) {
-    await requireRole(['supervisor', 'admin', 'monitor', 'teacher']);
-
-    const targetDate = recordDate && isValidDateString(recordDate)
-      ? recordDate
-      : getLocalDateKey();
-
-    let query = supabaseClient
-      .from('attendance')
-      .select('person_id, status, record_date, halaqa_id')
-      .eq('person_type', 'student')
-      .eq('record_date', targetDate);
-
-    if (halaqaId) {
-      query = query.eq('halaqa_id', Number(halaqaId));
-    }
-
-    if (Array.isArray(studentIds) && studentIds.length > 0) {
-      const cleanedIds = studentIds.map((id) => cleanText(id)).filter(Boolean);
-      if (cleanedIds.length > 0) {
-        query = query.in('person_id', cleanedIds);
-      }
-    }
-
-    const { data, error } = await query;
-    if (error) throw error;
-
-    const statusMap = {};
-    (data || []).forEach((row) => {
-      if (row && row.person_id) {
-        statusMap[String(row.person_id)] = row.status || 'present';
-      }
-    });
-
-    return {
-      recordDate: targetDate,
-      statusByStudentId: statusMap,
-    };
-  }
-
-  // حفظ تحضير طلاب الحلقة دفعة واحدة في جدول attendance بدون إرسال رسائل تلقائية
-  async function supervisorMarkHalaqaAttendanceBatch({ halaqaId = null, records = [], recordDate = null }) {
+  // إضافة بسيطة للسرعة فقط: حفظ دفعة تحضير الطلاب دفعة واحدة بدون رسائل تلقائية
+  async function saveHalaqaAttendanceBatch({ halaqaId = null, records = [], recordDate = null }) {
     const profile = await requireRole(['supervisor', 'admin']);
-
     if (!Array.isArray(records) || records.length === 0) {
       throw new Error('لا توجد بيانات تحضير لحفظها');
     }
 
     const dateVal = recordDate && isValidDateString(recordDate)
       ? recordDate
-      : getLocalDateKey();
+      : new Date().toISOString().split('T')[0];
 
-    const parsedHalaqaId = halaqaId ? Number(halaqaId) : null;
-
-    const rowsToUpsert = records.map((item) => {
+    const rows = records.map((item) => {
       const cleanStudentId = cleanText(item.studentId);
       if (!cleanStudentId || !isValidAttendanceStatus(item.status)) {
-        throw new Error(`بيانات التحضير غير صحيحة للطالب: ${item.studentId || 'غير معروف'}`);
+        throw new Error('بيانات التحضير غير صحيحة');
       }
-
       return {
         record_date: dateVal,
         person_type: 'student',
         person_id: cleanStudentId,
-        halaqa_id: item.halaqaId ? Number(item.halaqaId) : parsedHalaqaId,
+        halaqa_id: item.halaqaId ? Number(item.halaqaId) : (halaqaId ? Number(halaqaId) : null),
         status: item.status,
         recorded_by: profile.user_id,
       };
@@ -558,16 +500,11 @@ function createBukhariStorage(supabaseClient) {
 
     const { data, error } = await supabaseClient
       .from('attendance')
-      .upsert(rowsToUpsert, { onConflict: 'record_date,person_type,person_id' })
+      .upsert(rows, { onConflict: 'record_date,person_type,person_id' })
       .select('id, record_date, person_id, status');
 
     if (error) throw error;
-
-    return {
-      recordDate: dateVal,
-      savedCount: (data || rowsToUpsert).length,
-      records: data || rowsToUpsert,
-    };
+    return data || rows;
   }
 
   async function supervisorListStaffMessages() {
@@ -604,6 +541,7 @@ function createBukhariStorage(supabaseClient) {
     return data;
   }
 
+  // نسب الحضور والغياب وتقدم النقاط للطلاب فقط
   async function supervisorGetStudentProgressStats() {
     await requireRole(['supervisor']);
 
@@ -632,6 +570,7 @@ function createBukhariStorage(supabaseClient) {
     };
   }
 
+  // تصفير شامل عند تصفير النقاط (النقاط + حضور/غياب/تأخير الطلاب + السداد يرجع لم يسدد)
   async function supervisorResetCycleWithPoints() {
     await requireRole(['supervisor', 'admin']);
     const { error } = await supabaseClient.rpc('reset_cycle_with_points');
@@ -653,6 +592,7 @@ function createBukhariStorage(supabaseClient) {
     return data || [];
   }
 
+  // يعرض الاسم، النقاط، واللون فقط (بدون أي نصوص تشخيصية)
   async function monitorGetHalaqaStudents(halaqaId) {
     await requireRole(['monitor', 'supervisor']);
     if (!halaqaId) throw new Error('يرجى اختيار حلقة أولاً');
@@ -677,6 +617,7 @@ function createBukhariStorage(supabaseClient) {
   // -------------------------------------------------------
   // 5. دوال المعلم (teacher)
   // -------------------------------------------------------
+  // يعرض اسم الحلقة وتحتها الطلاب: الاسم، رقم ولي الأمر، واللون فقط
   async function teacherGetMyHalaqaAndStudents() {
     await requireRole(['teacher']);
 
@@ -722,7 +663,7 @@ function createBukhariStorage(supabaseClient) {
 
     const dateVal = recordDate && isValidDateString(recordDate)
       ? recordDate
-      : getLocalDateKey();
+      : new Date().toISOString().split('T')[0];
 
     const { data, error } = await supabaseClient
       .from('attendance')
@@ -797,8 +738,7 @@ function createBukhariStorage(supabaseClient) {
     supervisorAdjustPoints,
     supervisorAddSelection,
     supervisorMarkStudentAttendance,
-    getHalaqaStudentsAttendanceForDate,
-    supervisorMarkHalaqaAttendanceBatch,
+    saveHalaqaAttendanceBatch,
     supervisorListStaffMessages,
     supervisorReplyToMessage,
     supervisorGetStudentProgressStats,
