@@ -1,4 +1,4 @@
 window.BUKHARI_SUPABASE_CONFIG = {
   url: "https://coghrbofqfkizycfqrbx.supabase.co",
-  anonKey: "sb_publishable_3r50sZ1Atw-s47Jy8jxNJw_qHAvFR7q"
+  anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNvZ2hyYm9mcWZraXp5Y2ZxcmJ4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2ODA0NzMsImV4cCI6MjExMTI1NjQ3M30.Fko4RJzfTKLa9vxKv0JSXzAnr1jLSkUIyyDrD1gk6uQ"
 };
