@@ -457,40 +457,6 @@ function createBukhariStorage(supabaseClient) {
     return { attendance: attRecord, guardianMessage: messageRecord };
   }
 
-  async function saveHalaqaAttendanceBatch({ halaqaId = null, records = [], recordDate = null }) {
-    const profile = await requireRole(['supervisor', 'admin']);
-    if (!Array.isArray(records) || records.length === 0) {
-      throw new Error('لا توجد بيانات تحضير لحفظها');
-    }
-
-    const dateVal = recordDate && isValidDateString(recordDate)
-      ? recordDate
-      : new Date().toISOString().split('T')[0];
-
-    const rows = records.map((item) => {
-      const cleanStudentId = cleanText(item.studentId);
-      if (!cleanStudentId || !isValidAttendanceStatus(item.status)) {
-        throw new Error('بيانات التحضير غير صحيحة');
-      }
-      return {
-        record_date: dateVal,
-        person_type: 'student',
-        person_id: cleanStudentId,
-        halaqa_id: item.halaqaId ? Number(item.halaqaId) : (halaqaId ? Number(halaqaId) : null),
-        status: item.status,
-        recorded_by: profile.user_id,
-      };
-    });
-
-    const { data, error } = await supabaseClient
-      .from('attendance')
-      .upsert(rows, { onConflict: 'record_date,person_type,person_id' })
-      .select('id, record_date, person_id, status');
-
-    if (error) throw error;
-    return data || rows;
-  }
-
   async function supervisorListStaffMessages() {
     await requireRole(['supervisor']);
     const { data, error } = await supabaseClient
@@ -709,7 +675,6 @@ function createBukhariStorage(supabaseClient) {
     supervisorAdjustPoints,
     supervisorAddSelection,
     supervisorMarkStudentAttendance,
-    saveHalaqaAttendanceBatch,
     supervisorListStaffMessages,
     supervisorReplyToMessage,
     supervisorGetStudentProgressStats,
@@ -726,4 +691,4 @@ function createBukhariStorage(supabaseClient) {
 if (typeof window !== 'undefined') {
   window.createBukhariStorage = createBukhariStorage;
 }
-```[cite: 3, 4]
+ارفع هذا الملف باسم `storage.js` في مستودعك وأعد تحميل الصفحة؛ هل يختفي خطأ `storage.js` في `Console` وتعمل شاشة الدخول معك[cite: 6, 8, 9]؟
