@@ -114,9 +114,8 @@
             margin-bottom: 15px;
         }
 
-        .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
         .data-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-        .data-table th, .data-table td { padding: 12px; text-align: right; border-bottom: 1px solid #dee2e6; font-size: 0.9rem; vertical-align: middle; }
+        .data-table th, .data-table td { padding: 12px; text-align: right; border-bottom: 1px solid #dee2e6; font-size: 0.9rem; }
         .data-table th { background-color: #f1f3f5; color: var(--primary); }
 
         .badge { padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; display: inline-block; }
@@ -188,37 +187,10 @@ header {
         max-width: 100%;
         padding: 12px;
     }
-
-    .card {
-        padding: 14px;
-        border-radius: 12px;
-    }
-
-    .data-table {
-        min-width: 560px;
-    }
-
-    .data-table th,
-    .data-table td {
-        padding: 8px 6px;
-        font-size: 0.8rem;
-        white-space: nowrap;
-    }
-
-    .data-table td strong {
-        white-space: normal;
-        display: inline-block;
-        max-width: 130px;
-        line-height: 1.4;
-    }
-
-    .badge {
-        padding: 3px 7px;
-        font-size: 0.72rem;
-    }
 }
     </style>
 
+<!-- تحميل مكتبة Supabase والملف السحابي -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script src="storage.js"></script>
@@ -238,11 +210,13 @@ header {
     <div class="container">
 
         <div id="section-manager" class="view-section">
+            <!-- نسب الحضور والغياب للطلاب والمعلمين والموظفين -->
             <div class="grid-2">
                 <div class="stats-box" id="students-attendance-box">نسبة حضور الطلاب: 0% | نسبة غياب الطلاب: 0%</div>
                 <div class="stats-box" id="employees-attendance-box">نسبة حضور المعلمين والموظفين: 0% | حضور: 0 | غياب: 0</div>
             </div>
 
+            <!-- تسجيل الحضور والانصراف للمدير العام / الأدمن -->
             <div class="card">
                 <h3><i class="fa-solid fa-fingerprint"></i> تسجيل الحضور والانصراف للمدير العام</h3>
                 <div style="display: flex; gap: 15px; align-items: center; flex-wrap: wrap;">
@@ -258,6 +232,7 @@ header {
                 </div>
             </div>
 
+            <!-- عدد مرات حضور وغياب الموظفين والمعلمين ونسبتهم -->
             <div class="card">
                 <div class="card-header-flex">
                     <h3><i class="fa-solid fa-user-check"></i> عدد حضور وغياب الموظفين والمعلمين ونسبتهم</h3>
@@ -265,43 +240,41 @@ header {
                         <i class="fa-solid fa-calendar-plus"></i> بداية شهر جديد
                     </button>
                 </div>
-                <div class="table-wrap">
-                    <table class="data-table">
-                        <thead>
-                            <tr>
-                                <th>اسم الموظف / المعلم</th>
-                                <th>الدور</th>
-                                <th>عدد مرات الحضور</th>
-                                <th>عدد مرات الغياب</th>
-                                <th>نسبة الحضور</th>
-                            </tr>
-                        </thead>
-                        <tbody id="employees-attendance-counts-body">
-                            <tr><td colspan="5" style="text-align: center; color: var(--gray);">لا توجد بيانات حضور أو غياب حالياً.</td></tr>
-                        </tbody>
-                    </table>
-                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>اسم الموظف / المعلم</th>
+                            <th>الدور</th>
+                            <th>عدد مرات الحضور</th>
+                            <th>عدد مرات الغياب</th>
+                            <th>نسبة الحضور</th>
+                        </tr>
+                    </thead>
+                    <tbody id="employees-attendance-counts-body">
+                        <tr><td colspan="5" style="text-align: center; color: var(--gray);">لا توجد بيانات حضور أو غياب حالياً.</td></tr>
+                    </tbody>
+                </table>
             </div>
 
+            <!-- الرسائل المرسلة من المعلمين واعتمادها -->
             <div class="card">
                 <h3><i class="fa-solid fa-envelope-open-text"></i> الرسائل المرسلة من المعلمين</h3>
-                <div class="table-wrap">
-                    <table class="data-table">
-                        <thead>
-                            <tr>
-                                <th>اسم المعلم</th>
-                                <th>نص الرسالة</th>
-                                <th>الوقت / التاريخ</th>
-                                <th>اعتماد الرسالة</th>
-                            </tr>
-                        </thead>
-                        <tbody id="teachers-messages-manager-body">
-                            <tr><td colspan="4" style="text-align: center; color: var(--gray);">لا توجد رسائل مرسلة من المعلمين حالياً.</td></tr>
-                        </tbody>
-                    </table>
-                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>اسم المعلم</th>
+                            <th>نص الرسالة</th>
+                            <th>الوقت / التاريخ</th>
+                            <th>اعتماد الرسالة</th>
+                        </tr>
+                    </thead>
+                    <tbody id="teachers-messages-manager-body">
+                        <tr><td colspan="4" style="text-align: center; color: var(--gray);">لا توجد رسائل مرسلة من المعلمين حالياً.</td></tr>
+                    </tbody>
+                </table>
             </div>
 
+            <!-- جدول إدارة الموظفين والمعلمين وتعديل بياناتهم -->
             <div class="card">
                 <h3><i class="fa-solid fa-users-gear"></i> إدارة الموظفين والمعلمين (إضافة وتعديل)</h3>
                 <div class="grid-2">
@@ -334,22 +307,21 @@ header {
                 <hr style="margin: 20px 0; border: 0; border-top: 1px solid #dee2e6;">
 
                 <h4 style="color: var(--primary); margin-bottom: 10px; font-size: 1rem;">قائمة الموظفين المسجلين في النظام:</h4>
-                <div class="table-wrap">
-                    <table class="data-table">
-                        <thead>
-                            <tr>
-                                <th>الاسم الشخصي</th>
-                                <th>اسم المستخدم</th>
-                                <th>كلمة المرور</th>
-                                <th>الحالة / الدور</th>
-                                <th>الإجراءات</th>
-                            </tr>
-                        </thead>
-                        <tbody id="employees-table-body"></tbody>
-                    </table>
-                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>الاسم الشخصي</th>
+                            <th>اسم المستخدم</th>
+                            <th>كلمة المرور</th>
+                            <th>الحالة / الدور</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="employees-table-body"></tbody>
+                </table>
             </div>
 
+            <!-- إدارة حلقات المجمع وإضافة وتعديل بياناتها وربطها بالشيخ -->
             <div class="card">
                 <h3><i class="fa-solid fa-building-columns"></i> إدارة حلقات المجمع (إضافة وتعديل وربط بالشيخ)</h3>
                 <div class="grid-2">
@@ -368,18 +340,16 @@ header {
                 <hr style="margin: 20px 0; border: 0; border-top: 1px solid #dee2e6;">
 
                 <h4 style="color: var(--primary); margin-bottom: 10px; font-size: 1rem;">قائمة الحلقات في المجمع:</h4>
-                <div class="table-wrap">
-                    <table class="data-table">
-                        <thead>
-                            <tr>
-                                <th>اسم الحلقة</th>
-                                <th>المعلم المسؤول</th>
-                                <th>الخيارات والإجراءات</th>
-                            </tr>
-                        </thead>
-                        <tbody id="rings-table-body"></tbody>
-                    </table>
-                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>اسم الحلقة</th>
+                            <th>المعلم المسؤول</th>
+                            <th>الخيارات والإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rings-table-body"></tbody>
+                </table>
             </div>
         </div>
 
@@ -412,7 +382,7 @@ header {
                     cloudStorage = createBukhariStorage(sb);
                     return cloudStorage;
                 } catch (e) {
-                    console.warn(e);
+                    console.warn('تعذر تهيئة التخزين السحابي:', e);
                 }
             }
             return null;
@@ -528,7 +498,7 @@ header {
                 });
                 localStorage.setItem('mamma_rings', JSON.stringify(mappedRings));
             } catch (err) {
-                console.warn(err);
+                console.warn('تعذر مزامنة بيانات الأدمن من السحابة:', err);
             }
         }
 
@@ -557,6 +527,7 @@ header {
                     localStorage.setItem('current_user_name', profile.full_name);
                     localStorage.setItem('current_user_role', profile.role);
                 } catch {
+                    // السماح بالاستمرار في وضع التوافق المحلي عند عدم توفر جلسة سحابية مفعّلة
                 }
             }
 
@@ -623,7 +594,7 @@ header {
                 try {
                     await cloudStorage.recordOwnStaffAttendance('present', todayKey);
                 } catch (err) {
-                    console.warn(err);
+                    console.warn('تعذر تسجيل دوام المدير في السحابة:', err);
                 }
             }
 
@@ -1395,7 +1366,7 @@ header {
                 try {
                     await exportAllDataToCloud();
                 } catch (e) {
-                    console.warn(e);
+                    console.warn('تعذر التصدير الكامل:', e);
                 }
             } else if (typeof syncToCloud === 'function') {
                 syncToCloud(
@@ -1423,4 +1394,3 @@ header {
     </script>
 </body>
 </html>
-```[cite: 7]
