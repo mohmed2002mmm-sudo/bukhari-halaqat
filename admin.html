@@ -123,17 +123,6 @@ body::before {
         .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
         @media(max-width: 768px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
 
-        .stats-box {
-            background: var(--accent);
-            color: var(--primary);
-            padding: 15px;
-            border-radius: 10px;
-            text-align: center;
-            font-weight: 700;
-            font-size: 1.05rem;
-            margin-bottom: 15px;
-        }
-
         .table-wrap { width: 100%; overflow-x: auto; }
         .data-table { width: 100%; border-collapse: collapse; margin-top: 10px; min-width: 760px; }
         .data-table th, .data-table td { padding: 12px; text-align: right; border-bottom: 1px solid #dee2e6; font-size: 0.9rem; vertical-align: middle; }
@@ -400,8 +389,6 @@ header {
                 </select>
             </div>
 
-            <div class="stats-box" id="payment-stats-box">نسبة التسديد: 0% | المسددون: 0 | غير المسددين: 0</div>
-
             <div class="table-wrap">
                 <table class="data-table">
                     <thead>
@@ -446,12 +433,15 @@ header {
                             <th>تاريخ الميلاد</th>
                             <th>الجنسية</th>
                             <th>الحالة</th>
+                            <th>عدد أيام الغياب</th>
+                            <th>عدد أيام التأخير</th>
+                            <th>الغياب بعذر</th>
                             <th>حالة السداد</th>
                             <th>الإجراءات</th>
                         </tr>
                     </thead>
                     <tbody id="students-management-body">
-                        <tr><td colspan="9" style="text-align: center; color: var(--gray);">يرجى اختيار الحلقة لعرض بيانات الطلاب.</td></tr>
+                        <tr><td colspan="12" style="text-align: center; color: var(--gray);">يرجى اختيار الحلقة لعرض بيانات الطلاب.</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -788,6 +778,8 @@ header {
                                 attendanceStatus: prevSt.attendanceStatus || 'حاضر',
                                 presentDays: Number(prevSt.presentDays || 0),
                                 absentDays: Number(prevSt.absentDays || 0),
+                                lateDays: Number(prevSt.lateDays || 0),
+                                excusedDays: Number(prevSt.excusedDays || 0),
                                 lastAttendanceDate: prevSt.lastAttendanceDate || '',
                                 paid: Boolean(prevSt.paid),
                                 points: Number(s.points ?? prevSt.points ?? 0),
@@ -1060,6 +1052,8 @@ header {
                 attendanceStatus: 'حاضر',
                 presentDays: 0,
                 absentDays: 0,
+                lateDays: 0,
+                excusedDays: 0,
                 lastAttendanceDate: '',
                 paid: false,
                 points: 0,
@@ -1227,25 +1221,6 @@ header {
             }
         }
 
-        function updatePaymentStatsBox(ringName) {
-            const box = document.getElementById('payment-stats-box');
-            if (!box) return;
-
-            const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
-            const ring = rings.find(r => r.name === ringName);
-            const students = (ring && Array.isArray(ring.studentsData)) ? ring.studentsData : [];
-
-            if (students.length === 0) {
-                box.innerHTML = 'نسبة التسديد: 0% | المسددون: 0 | غير المسددين: 0';
-                return;
-            }
-
-            const paidCount = students.filter(s => Boolean(s.paid)).length;
-            const unpaidCount = students.length - paidCount;
-            const pct = Math.round((paidCount / students.length) * 100);
-            box.innerHTML = `نسبة التسديد: <strong>${pct}%</strong> | المسددون: <strong>${paidCount}</strong> | غير المسددين: <strong>${unpaidCount}</strong>`;
-        }
-
         function buildWhatsappMessageForStudent(studentName, status) {
             const todayStr = getLocalDateKey();
             const cleanName = String(studentName || '').trim();
@@ -1276,7 +1251,6 @@ header {
         function loadStudentsForAttendance() {
             const ringName = document.getElementById('attendance-ring-select').value;
             const tbody = document.getElementById('attendance-students-body');
-            updatePaymentStatsBox(ringName);
 
             if (!ringName) {
                 tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: var(--gray);">يرجى اختيار الحلقة لعرض الطلاب المضافين.</td></tr>`;
@@ -1326,7 +1300,7 @@ header {
             cancelStudentEdit();
 
             if (!ringName) {
-                tbody.innerHTML = `<tr><td colspan="9" style="text-align: center; color: var(--gray);">يرجى اختيار الحلقة لعرض بيانات الطلاب.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="12" style="text-align: center; color: var(--gray);">يرجى اختيار الحلقة لعرض بيانات الطلاب.</td></tr>`;
                 return;
             }
 
@@ -1335,7 +1309,7 @@ header {
             const students = (ring && Array.isArray(ring.studentsData)) ? ring.studentsData : [];
 
             if (students.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="9" style="text-align: center; color: var(--gray);">لا يوجد طلاب في هذه الحلقة.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="12" style="text-align: center; color: var(--gray);">لا يوجد طلاب في هذه الحلقة.</td></tr>`;
                 return;
             }
 
@@ -1343,6 +1317,9 @@ header {
             students.forEach((st, idx) => {
                 const isPaid = Boolean(st.paid);
                 const statusLabel = normalizeStudentStatus(st.status);
+                const absentCount = Number(st.absentDays || 0);
+                const lateCount = Number(st.lateDays || 0);
+                const excusedCount = Number(st.excusedDays || 0);
                 const encodedId = encodeURIComponent(String(st.id ?? idx));
                 const encodedRing = encodeURIComponent(String(ringName));
 
@@ -1355,6 +1332,9 @@ header {
                     <td>${escapeHtml(st.birthDate || '-')}</td>
                     <td>${escapeHtml(st.nationality || '-')}</td>
                     <td>${escapeHtml(statusLabel)}</td>
+                    <td>${absentCount}</td>
+                    <td>${lateCount}</td>
+                    <td>${excusedCount}</td>
                     <td>
                         <select class="form-control" style="min-width: 135px;" onchange="updateStudentPaymentStatus('${encodedRing}', '${encodedId}', ${idx}, this.value)">
                             <option value="unpaid" ${!isPaid ? 'selected' : ''}>لم يتم السداد</option>
@@ -1404,7 +1384,6 @@ header {
 
             entry.student.paid = (nextVal === 'paid');
             localStorage.setItem('mamma_rings', JSON.stringify(rings));
-            updatePaymentStatsBox(ringName);
         }
 
         function openEditStudentForm(encodedRing, encodedId, idx) {
@@ -1487,7 +1466,6 @@ header {
             localStorage.setItem('mamma_rings', JSON.stringify(rings));
             cancelStudentEdit();
             refreshActiveViewsForRing(ringName);
-            updatePaymentStatsBox(ringName);
             alert('تم حفظ تعديلات الطالب بنجاح.');
         }
 
@@ -1770,6 +1748,8 @@ header {
                         'النقاط': Number(st.points || 0),
                         'أيام الحضور': Number(st.presentDays || 0),
                         'أيام الغياب': Number(st.absentDays || 0),
+                        'أيام التأخير': Number(st.lateDays || 0),
+                        'الغياب بعذر': Number(st.excusedDays || 0),
                         'الحالة اليومية': st.attendanceStatus || 'حاضر',
                         'حالة السداد': st.paid ? 'سدد' : 'لم يتم السداد'
                     });
@@ -1788,6 +1768,8 @@ header {
                 'النقاط': 0,
                 'أيام الحضور': 0,
                 'أيام الغياب': 0,
+                'أيام التأخير': 0,
+                'الغياب بعذر': 0,
                 'الحالة اليومية': '',
                 'حالة السداد': ''
             }]);
@@ -1815,6 +1797,8 @@ header {
                     r.studentsData.forEach(st => {
                         st.points = 0;
                         st.absentDays = 0;
+                        st.lateDays = 0;
+                        st.excusedDays = 0;
                         st.presentDays = 0;
                         st.lastAttendanceDate = '';
                         st.attendanceStatus = 'حاضر';
@@ -1842,7 +1826,6 @@ header {
                 }
 
                 const attRing = document.getElementById('attendance-ring-select').value;
-                updatePaymentStatsBox(attRing);
                 if (attRing) loadStudentsForAttendance();
 
                 const dataRing = document.getElementById('students-data-ring-select').value;
@@ -1865,6 +1848,18 @@ header {
                 alert(err?.message || 'تعذر إتمام عملية بداية الترم الجديد.');
             } finally {
                 if (btn) btn.disabled = false;
+            }
+        }
+
+        function applyAttendanceDelta(st, status, sign) {
+            if (status === 'غائب') {
+                st.absentDays = Math.max(0, Number(st.absentDays || 0) + sign);
+            } else if (status === 'متأخر') {
+                st.lateDays = Math.max(0, Number(st.lateDays || 0) + sign);
+            } else if (status === 'غائب بعذر') {
+                st.excusedDays = Math.max(0, Number(st.excusedDays || 0) + sign);
+            } else if (status === 'حاضر') {
+                st.presentDays = Math.max(0, Number(st.presentDays || 0) + sign);
             }
         }
 
@@ -1897,18 +1892,11 @@ header {
                 st.attendanceStatus = status;
 
                 if (st.lastAttendanceDate !== today) {
-                    if (status === 'غائب') {
-                        st.absentDays = Number(st.absentDays || 0) + 1;
-                    } else if (status === 'حاضر' || status === 'متأخر') {
-                        st.presentDays = Number(st.presentDays || 0) + 1;
-                    }
+                    applyAttendanceDelta(st, status, 1);
                     st.lastAttendanceDate = today;
                 } else if (previousStatus !== status) {
-                    if (previousStatus === 'غائب' && status !== 'غائب') {
-                        st.absentDays = Math.max(0, Number(st.absentDays || 0) - 1);
-                    } else if (previousStatus !== 'غائب' && status === 'غائب') {
-                        st.absentDays = Number(st.absentDays || 0) + 1;
-                    }
+                    applyAttendanceDelta(st, previousStatus, -1);
+                    applyAttendanceDelta(st, status, 1);
                 }
 
                 if (cloudStorage && st.id) {
@@ -1935,6 +1923,7 @@ header {
 
             localStorage.setItem('mamma_rings', JSON.stringify(rings));
             localStorage.setItem('mamma_student_attendance', JSON.stringify(logs.slice(0, 1000)));
+            refreshActiveViewsForRing(ringName);
 
             if (typeof syncToCloud === 'function') {
                 syncToCloud(
