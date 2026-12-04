@@ -291,16 +291,20 @@ header {
 
     <div class="container">
 
-        <!-- تسجيل حضور وغياب الإداري -->
+        <!-- تسجيل بداية ونهاية دوام الإداري -->
         <div class="card">
-            <h3><i class="fa-solid fa-fingerprint"></i> تسجيل حضور وغياب الإداري (الأحد - الأربعاء)</h3>
+            <h3><i class="fa-solid fa-fingerprint"></i> تسجيل دوام الإداري</h3>
             <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
-                <button type="button" id="admin-present-btn" class="btn" onclick="markAdminAttendance('present')">
-                    <i class="fa-solid fa-user-check"></i> تسجيل حضور
+                <button type="button" id="admin-start-btn" class="btn" onclick="markAdminShift('start')">
+                    <i class="fa-solid fa-clock"></i> بداية دوام
                 </button>
-                <button type="button" id="admin-absent-btn" class="btn btn-danger" onclick="markAdminAttendance('absent')">
-                    <i class="fa-solid fa-user-xmark"></i> تسجيل غياب
+                <span id="admin-start-time" style="font-weight: 700; color: var(--secondary);"></span>
+
+                <button type="button" id="admin-end-btn" class="btn btn-warning" onclick="markAdminShift('end')">
+                    <i class="fa-solid fa-flag-checkered"></i> نهاية الدوام
                 </button>
+                <span id="admin-end-time" style="font-weight: 700; color: var(--danger);"></span>
+
                 <span id="admin-attendance-status" style="font-weight: 700; color: var(--secondary);"></span>
             </div>
         </div>
@@ -623,10 +627,49 @@ header {
             return `${year}-${month}-${day}`;
         }
 
-        // حصر أيام العمل على الأحد (0)، الاثنين (1)، الثلاثاء (2)، والأربعاء (3)
-        function isAdminWorkingDay(dateObj = new Date()) {
+        function isWeekendOffDay(dateObj = new Date()) {
             const day = dateObj.getDay();
-            return day === 0 || day === 1 || day === 2 || day === 3;
+            return day === 4 || day === 5 || day === 6;
+        }
+
+        function appendStaffAttendanceLog(personName, roleLabel, statusAr, dateKey, timeStr) {
+            const targetKey = statusAr === 'غائب' ? 'mamma_employees_absence' : 'mamma_employees_attendance';
+            const logs = JSON.parse(localStorage.getItem(targetKey) || '[]');
+            const exists = logs.some(item => item.name === personName && item.date === dateKey && item.status === statusAr);
+            if (!exists) {
+                logs.unshift({
+                    name: personName,
+                    role: roleLabel,
+                    status: statusAr,
+                    date: dateKey,
+                    time: timeStr
+                });
+                localStorage.setItem(targetKey, JSON.stringify(logs.slice(0, 1000)));
+            }
+        }
+
+        async function settlePreviousDayAbsenceIfNeeded(personName, roleLabel, todayKey) {
+            const lastCheckedKey = `last_shift_checked_date_${personName}`;
+            const prevChecked = localStorage.getItem(lastCheckedKey);
+            if (prevChecked && prevChecked !== todayKey) {
+                const prevDateObj = new Date(`${prevChecked}T12:00:00`);
+                if (!Number.isNaN(prevDateObj.getTime()) && !isWeekendOffDay(prevDateObj)) {
+                    const prevStart = localStorage.getItem(`shift_start_${personName}_${prevChecked}`);
+                    const prevAbsenceRecorded = localStorage.getItem(`shift_absent_recorded_${personName}_${prevChecked}`);
+                    if (!prevStart && !prevAbsenceRecorded) {
+                        localStorage.setItem(`shift_absent_recorded_${personName}_${prevChecked}`, '1');
+                        appendStaffAttendanceLog(personName, roleLabel, 'غائب', prevChecked, '23:59:59');
+                        if (cloudStorage) {
+                            try {
+                                await cloudStorage.recordOwnStaffAttendance('absent', prevChecked);
+                            } catch (err) {
+                                console.warn('تعذر تسجيل الغياب في السحابة:', err);
+                            }
+                        }
+                    }
+                }
+            }
+            localStorage.setItem(lastCheckedKey, todayKey);
         }
 
         function generateUniqueStudentId() {
@@ -800,63 +843,78 @@ header {
 
         async function checkAdminAttendanceState() {
             const name = getActiveAdminName();
+            const now = new Date();
             const todayKey = getLocalDateKey();
-            const storageKey = `admin_attendance_${name}_${todayKey}`;
-            const el = document.getElementById('admin-attendance-status');
-            let saved = localStorage.getItem(storageKey);
+            await settlePreviousDayAbsenceIfNeeded(name, 'إداري', todayKey);
 
-            if (!saved && isAdminWorkingDay(new Date())) {
-                const nowTime = new Date().toLocaleTimeString('ar-SA');
-                saved = `غائب (${nowTime})`;
-                localStorage.setItem(storageKey, saved);
+            const startBtn = document.getElementById('admin-start-btn');
+            const endBtn = document.getElementById('admin-end-btn');
+            const startTimeEl = document.getElementById('admin-start-time');
+            const endTimeEl = document.getElementById('admin-end-time');
+            const statusEl = document.getElementById('admin-attendance-status');
 
-                if (cloudStorage) {
-                    try {
-                        await cloudStorage.recordOwnStaffAttendance('absent', todayKey);
-                    } catch (err) {
-                        console.warn('تعذر تسجيل الغياب التلقائي في السحابة:', err);
-                    }
-                }
-            }
+            const isOff = isWeekendOffDay(now);
+            const savedStart = localStorage.getItem(`shift_start_${name}_${todayKey}`);
+            const savedEnd = localStorage.getItem(`shift_end_${name}_${todayKey}`);
 
-            if (el) {
-                if (saved) {
-                    el.textContent = `حالة اليوم: ${saved}`;
+            if (startBtn) startBtn.disabled = isOff || Boolean(savedStart);
+            if (endBtn) endBtn.disabled = isOff || Boolean(savedEnd);
+            if (startTimeEl) startTimeEl.textContent = savedStart ? `بداية الدوام: ${savedStart}` : '';
+            if (endTimeEl) endTimeEl.textContent = savedEnd ? `نهاية الدوام: ${savedEnd}` : '';
+
+            if (statusEl) {
+                if (isOff) {
+                    statusEl.textContent = '';
+                } else if (savedEnd) {
+                    statusEl.textContent = 'تم تسجيل بداية ونهاية الدوام';
+                } else if (savedStart) {
+                    statusEl.textContent = 'تم تسجيل بداية الدوام';
                 } else {
-                    el.textContent = 'اليوم خارج أيام العمل (الأحد - الأربعاء) ولم يتم التسجيل بعد.';
+                    statusEl.textContent = '';
                 }
             }
         }
 
-        async function markAdminAttendance(mode) {
+        async function markAdminShift(type) {
+            const now = new Date();
+            if (isWeekendOffDay(now)) return;
+
             const name = getActiveAdminName();
             const todayKey = getLocalDateKey();
-            const nowTime = new Date().toLocaleTimeString('ar-SA');
-            const label = mode === 'absent' ? 'غائب' : 'حاضر';
+            const nowTime = now.toLocaleTimeString('ar-SA');
 
-            if (cloudStorage) {
-                try {
-                    await cloudStorage.recordOwnStaffAttendance(mode === 'absent' ? 'absent' : 'present', todayKey);
-                } catch (err) {
-                    alert(err?.message || 'تعذر تسجيل الحضور في السحابة.');
-                    return;
+            if (type === 'start') {
+                localStorage.setItem(`shift_start_${name}_${todayKey}`, nowTime);
+                appendStaffAttendanceLog(name, 'إداري', 'حاضر', todayKey, nowTime);
+                if (cloudStorage) {
+                    try {
+                        await cloudStorage.recordOwnStaffAttendance('present', todayKey);
+                    } catch (err) {
+                        alert(err?.message || 'تعذر تسجيل بداية الدوام في السحابة.');
+                        return;
+                    }
+                }
+                if (typeof syncToCloud === 'function') {
+                    syncToCloud(
+                        'بداية دوام إداري',
+                        name,
+                        `التاريخ: ${todayKey} | الوقت: ${nowTime}`,
+                        { sheet: typeof SHEETS_12 !== 'undefined' ? SHEETS_12.STAFF_ATTENDANCE : undefined }
+                    );
+                }
+            } else if (type === 'end') {
+                localStorage.setItem(`shift_end_${name}_${todayKey}`, nowTime);
+                if (typeof syncToCloud === 'function') {
+                    syncToCloud(
+                        'نهاية دوام إداري',
+                        name,
+                        `التاريخ: ${todayKey} | الوقت: ${nowTime}`,
+                        { sheet: typeof SHEETS_12 !== 'undefined' ? SHEETS_12.STAFF_ATTENDANCE : undefined }
+                    );
                 }
             }
 
-            localStorage.setItem(`admin_attendance_${name}_${todayKey}`, `${label} (${nowTime})`);
-            const el = document.getElementById('admin-attendance-status');
-            if (el) el.textContent = `حالة اليوم: ${label} (${nowTime})`;
-
-            if (typeof syncToCloud === 'function') {
-                syncToCloud(
-                    `تسجيل ${label} إداري`,
-                    name,
-                    `التاريخ: ${todayKey} | الوقت: ${nowTime}`,
-                    { sheet: typeof SHEETS_12 !== 'undefined' ? SHEETS_12.STAFF_ATTENDANCE : undefined }
-                );
-            }
-
-            alert(`تم تسجيل (${label}) بنجاح.`);
+            await checkAdminAttendanceState();
         }
 
         window.onload = async function() {
@@ -896,6 +954,7 @@ header {
             await syncRingsAndStudentsFromCloud();
             populateRingDropdowns();
             await checkAdminAttendanceState();
+            setInterval(checkAdminAttendanceState, 60000);
             await loadAdminInboxMessages();
         };
 
@@ -1147,12 +1206,11 @@ header {
                     const row = rows[i];
                     if (!Array.isArray(row)) continue;
 
-                    const colA = String(row[0] ?? '').trim(); // A: اسم الطالب
-                    const colB = String(row[1] ?? '').trim(); // B: الحلقة
-                    const colC = String(row[2] ?? '').trim(); // C: رقم ولي الأمر
-                    const colD = String(row[3] ?? '').trim(); // D: المرحلة الدراسية
-                    // العمود E (row[4]) متروك حسب التحديد
-                    const colF = row[5];                        // F: تاريخ الميلاد
+                    const colA = String(row[0] ?? '').trim();
+                    const colB = String(row[1] ?? '').trim();
+                    const colC = String(row[2] ?? '').trim();
+                    const colD = String(row[3] ?? '').trim();
+                    const colF = row[5];
 
                     if (!colA && !colB && !colC && !colD && !colF) continue;
                     if (i === 0 && isHeaderRow(row)) continue;
