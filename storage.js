@@ -691,4 +691,3 @@ function createBukhariStorage(supabaseClient) {
 if (typeof window !== 'undefined') {
   window.createBukhariStorage = createBukhariStorage;
 }
-ارفع هذا الملف باسم `storage.js` في مستودعك وأعد تحميل الصفحة؛ هل يختفي خطأ `storage.js` في `Console` وتعمل شاشة الدخول معك[cite: 6, 8, 9]؟
