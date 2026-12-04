@@ -125,6 +125,69 @@
         .badge-red { background-color: var(--danger); color: white; }
 
         .view-section { display: none; }
+        html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+header {
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+.logo-area,
+.user-panel,
+.container {
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+@media (max-width: 768px) {
+    header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 12px 14px;
+    }
+
+    .logo-area {
+        width: 100%;
+    }
+
+    .logo-area h1 {
+        font-size: 1rem;
+        line-height: 1.45;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        word-break: break-word;
+    }
+
+    .header-logo-img {
+        width: 34px;
+        height: 34px;
+        flex-shrink: 0;
+        object-fit: contain;
+    }
+
+    .user-panel {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 100%;
+        padding: 12px;
+    }
+}
     </style>
 
 <!-- تحميل مكتبة Supabase والملف السحابي -->
