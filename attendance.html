@@ -1,184 +1,394 @@
-const STATUS_AR_TO_EN = {
-  'حاضر': 'present',
-  'غائب': 'absent',
-  'متأخر': 'late',
-  'غائب بعذر': 'excused',
-};
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التحضير والغياب - مجمع الإمام البخاري</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1b4332;
+            --secondary: #2d6a4f;
+            --accent: #d8f3dc;
+            --warning: #ffb703;
+            --danger: #e63946;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+        body { background-color: #f0f2f5; color: var(--dark); min-height: 100vh; display: flex; flex-direction: column; }
 
-const STATUS_EN_TO_AR = {
-  present: 'حاضر',
-  absent: 'غائب',
-  late: 'متأخر',
-  excused: 'غائب بعذر',
-};
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .logo-area h1 { font-size: 1.3rem; display: flex; align-items: center; gap: 10px; }
+        .user-panel { display: flex; align-items: center; gap: 15px; }
 
-let activeDayKey = getSaudiTodayStr();
-let isSavingAttendance = false;
+        .container { max-width: 1150px; margin: 25px auto; padding: 0 15px; flex: 1; width: 100%; }
 
-function getSaudiTodayStr() {
-  const parts = new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'Asia/Riyadh',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).formatToParts(new Date());
+        .btn {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn:hover:not(:disabled) { opacity: 0.9; transform: translateY(-1px); }
+        .btn:disabled { opacity: 0.65; cursor: not-allowed; }
+        .btn-danger { background-color: var(--danger); }
 
-  const y = parts.find((p) => p.type === 'year')?.value;
-  const m = parts.find((p) => p.type === 'month')?.value;
-  const d = parts.find((p) => p.type === 'day')?.value;
-  return `${y}-${m}-${d}`;
-}
+        .card {
+            background: white;
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 10px;
+            font-size: 1.15rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
 
-// إعادة ضبط حالة العرض في الموقع فقط إلى "حاضر" عند دخول 12 منتصف الليل دون كتابة شيء في السحابة
-function resetUiAttendanceToPresentOnly() {
-  activeDayKey = getSaudiTodayStr();
-  document.querySelectorAll('#att-students-body select.att-status-select').forEach((sel) => {
-    sel.value = 'حاضر';
-  });
-}
+        .form-group { margin-bottom: 15px; text-align: right; }
+        .form-group label { display: block; margin-bottom: 6px; font-weight: 600; color: var(--dark); font-size: 0.95rem; }
+        .form-control {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            background-color: #fff;
+        }
+        .form-control:focus { border-color: var(--secondary); outline: none; }
 
-// مراقبة دخول منتصف الليل (12:00 ص بتوقيت الرياض) لتحديث واجهة الموقع فقط
-function startMidnightUiWatcher() {
-  setInterval(() => {
-    const currentDay = getSaudiTodayStr();
-    if (currentDay !== activeDayKey) {
-      resetUiAttendanceToPresentOnly();
-    }
-  }, 15000);
-}
+        .data-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        .data-table th, .data-table td { padding: 12px; text-align: right; border-bottom: 1px solid #dee2e6; font-size: 0.9rem; }
+        .data-table th { background-color: #f1f3f5; color: var(--primary); }
+    </style>
 
-async function renderAttendanceStudents() {
-  activeDayKey = getSaudiTodayStr();
-  const ringName = document.getElementById('att-ring-select').value;
-  const tbody = document.getElementById('att-students-body');
-  const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
-  const ring = rings.find((r) => r.name === ringName);
+    <!-- ربط ملف التخزين المركزي السحابي -->
+    <script src="storage.js"></script>
+</head>
+<body>
 
-  if (!ring || !Array.isArray(ring.studentsData) || ring.studentsData.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="3" style="text-align: center; color: var(--gray);">لا توجد طلاب في هذه الحلقة.</td></tr>`;
-    return;
-  }
+    <header>
+        <div class="logo-area">
+            <h1><i class="fa-solid fa-mosque"></i> مجمع الإمام البخاري - سجل التحضير والغياب</h1>
+        </div>
+        <div class="user-panel">
+            <span id="header-user-name" style="font-weight: 700;">التحضير</span>
+            <button type="button" class="btn btn-danger" style="padding: 6px 12px; font-size: 0.85rem;" onclick="logout()">
+                <i class="fa-solid fa-right-from-bracket"></i> خروج
+            </button>
+        </div>
+    </header>
 
-  tbody.innerHTML = `<tr><td colspan="3" style="text-align: center; color: var(--gray);">جاري تحميل تحضير اليوم...</td></tr>`;
+    <div class="container">
 
-  let cloudStatusMap = {};
-  if (window.bukhariStorage && typeof window.bukhariStorage.getHalaqaStudentsAttendanceForDate === 'function') {
-    try {
-      const studentIds = ring.studentsData.map((st) => st.id || st.student_id || st.name);
-      const res = await window.bukhariStorage.getHalaqaStudentsAttendanceForDate({
-        halaqaId: ring.id || null,
-        studentIds,
-        recordDate: activeDayKey,
-      });
-      cloudStatusMap = res?.statusByStudentId || {};
-    } catch (err) {
-      console.error('تعذر جلب تحضير اليوم من السحابة:', err);
-    }
-  }
+        <div class="card">
+            <h3><i class="fa-solid fa-clipboard-check"></i> تحضير طلاب الحلقة</h3>
+            <div class="form-group">
+                <label>اختر الحلقة</label>
+                <select id="att-ring-select" class="form-control" onchange="renderAttendanceStudents()">
+                    <option value="">-- اختر الحلقة --</option>
+                </select>
+            </div>
 
-  tbody.innerHTML = '';
-  ring.studentsData.forEach((st, idx) => {
-    const lookupKey = String(st.id || st.student_id || st.name);
-    const cloudEnStatus = cloudStatusMap[lookupKey];
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>اسم الطالب</th>
+                        <th>المرحلة</th>
+                        <th>حالة التحضير</th>
+                    </tr>
+                </thead>
+                <tbody id="att-students-body">
+                    <tr><td colspan="3" style="text-align: center; color: var(--gray);">اختر الحلقة لعرض الطلاب.</td></tr>
+                </tbody>
+            </table>
 
-    // أي طالب ليس له سجل في السحابة لليوم الحالي يأخذ "حاضر" في الموقع فقط
-    const currentVal = cloudEnStatus
-      ? (STATUS_EN_TO_AR[cloudEnStatus] || 'حاضر')
-      : 'حاضر';
+            <div style="margin-top: 15px;">
+                <button type="button" id="save-att-btn" class="btn" onclick="saveAttendanceSheet()">
+                    <i class="fa-solid fa-floppy-disk"></i> حفظ ومزامنة التحضير
+                </button>
+            </div>
+        </div>
 
-    const tr = document.createElement('tr');
-    tr.dataset.idx = idx;
-    tr.innerHTML = `
-      <td><strong>${escapeHtml(st.name)}</strong></td>
-      <td>${escapeHtml(st.grade || '-')}</td>
-      <td>
-        <select class="form-control att-status-select" style="padding: 6px;">
-          <option value="حاضر" ${currentVal === 'حاضر' ? 'selected' : ''}>حاضر</option>
-          <option value="غائب" ${currentVal === 'غائب' ? 'selected' : ''}>غائب</option>
-          <option value="متأخر" ${currentVal === 'متأخر' ? 'selected' : ''}>متأخر</option>
-          <option value="غائب بعذر" ${currentVal === 'غائب بعذر' ? 'selected' : ''}>غائب بعذر</option>
-        </select>
-      </td>
-    `;
-    tbody.appendChild(tr);
-  });
-}
+    </div>
 
-async function saveAttendanceSheet() {
-  if (isSavingAttendance) return;
+    <script>
+        const STATUS_AR_TO_EN = {
+            'حاضر': 'present',
+            'غائب': 'absent',
+            'متأخر': 'late',
+            'غائب بعذر': 'excused',
+        };
 
-  const ringName = document.getElementById('att-ring-select').value;
-  if (!ringName) {
-    alert('يرجى اختيار الحلقة أولاً.');
-    return;
-  }
+        const STATUS_EN_TO_AR = {
+            present: 'حاضر',
+            absent: 'غائب',
+            late: 'متأخر',
+            excused: 'غائب بعذر',
+        };
 
-  const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
-  const ring = rings.find((r) => r.name === ringName);
-  if (!ring || !Array.isArray(ring.studentsData) || ring.studentsData.length === 0) {
-    alert('لا توجد بيانات طلاب لحفظها.');
-    return;
-  }
+        let activeDayKey = getSaudiTodayStr();
+        let isSavingAttendance = false;
 
-  const saveBtn = document.querySelector('button[onclick="saveAttendanceSheet()"]');
-  const originalBtnHtml = saveBtn ? saveBtn.innerHTML : '';
+        function getSaudiTodayStr() {
+            const parts = new Intl.DateTimeFormat('en-CA', {
+                timeZone: 'Asia/Riyadh',
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+            }).formatToParts(new Date());
 
-  try {
-    isSavingAttendance = true;
-    if (saveBtn) {
-      saveBtn.disabled = true;
-      saveBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري الحفظ...';
-    }
+            const y = parts.find((p) => p.type === 'year')?.value;
+            const m = parts.find((p) => p.type === 'month')?.value;
+            const d = parts.find((p) => p.type === 'day')?.value;
+            return `${y}-${m}-${d}`;
+        }
 
-    const today = getSaudiTodayStr();
-    activeDayKey = today;
-    const rows = document.querySelectorAll('#att-students-body tr[data-idx]');
-    const batchRecords = [];
-    const summary = [];
+        function getTodayStr() {
+            return getSaudiTodayStr();
+        }
 
-    rows.forEach((tr) => {
-      const idx = Number(tr.dataset.idx);
-      const st = ring.studentsData[idx];
-      if (!st) return;
+        function escapeHtml(text) {
+            return String(text || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
 
-      const statusAr = tr.querySelector('.att-status-select').value;
-      const statusEn = STATUS_AR_TO_EN[statusAr] || 'present';
-      const studentId = st.id || st.student_id || st.name;
+        // إعادة القوائم في واجهة الموقع فقط إلى "حاضر" عند دخول 12:00 منتصف الليل دون لمس السحابة
+        function resetUiAttendanceToPresentOnly() {
+            activeDayKey = getSaudiTodayStr();
+            document.querySelectorAll('#att-students-body select.att-status-select').forEach((sel) => {
+                sel.value = 'حاضر';
+            });
+        }
 
-      batchRecords.push({
-        studentId,
-        halaqaId: ring.id || st.halaqa_id || null,
-        status: statusEn,
-      });
+        function startMidnightUiWatcher() {
+            setInterval(() => {
+                const currentDay = getSaudiTodayStr();
+                if (currentDay !== activeDayKey) {
+                    resetUiAttendanceToPresentOnly();
+                }
+            }, 15000);
+        }
 
-      summary.push(`${st.name}: ${statusAr}`);
-    });
+        window.onload = function() {
+            activeDayKey = getSaudiTodayStr();
+            const savedName = localStorage.getItem('current_user_name') || 'التحضير';
+            document.getElementById('header-user-name').innerText = savedName;
+            loadAttendanceRings();
+            startMidnightUiWatcher();
+        };
 
-    if (window.bukhariStorage && typeof window.bukhariStorage.supervisorMarkHalaqaAttendanceBatch === 'function') {
-      await window.bukhariStorage.supervisorMarkHalaqaAttendanceBatch({
-        halaqaId: ring.id || null,
-        records: batchRecords,
-        recordDate: today,
-      });
-    } else if (typeof syncToCloud === 'function') {
-      const actor = localStorage.getItem('current_user_name') || 'التحضير';
-      await syncToCloud(
-        'تحضير غياب طلاب',
-        actor,
-        `الحلقة: ${ringName} | التاريخ: ${today} | ${summary.join(' - ')}`,
-        { sheet: typeof SHEETS_12 !== 'undefined' ? SHEETS_12.ATTENDANCE : undefined }
-      );
-    }
+        function loadAttendanceRings() {
+            const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
+            const select = document.getElementById('att-ring-select');
+            if (!select) return;
+            select.innerHTML = '<option value="">-- اختر الحلقة --</option>';
+            rings.forEach(r => {
+                if (!r || !r.name) return;
+                const opt = document.createElement('option');
+                opt.value = r.name;
+                opt.textContent = r.name;
+                select.appendChild(opt);
+            });
+        }
 
-    alert('تم حفظ التحضير بنجاح.');
-  } catch (err) {
-    console.error('خطأ أثناء حفظ التحضير:', err);
-    alert(err?.message || 'حدث خطأ أثناء حفظ التحضير.');
-  } finally {
-    isSavingAttendance = false;
-    if (saveBtn) {
-      saveBtn.disabled = false;
-      saveBtn.innerHTML = originalBtnHtml;
-    }
-  }
-}
+        async function renderAttendanceStudents() {
+            activeDayKey = getSaudiTodayStr();
+            const ringName = document.getElementById('att-ring-select').value;
+            const tbody = document.getElementById('att-students-body');
+            const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
+            const ring = rings.find(r => r.name === ringName);
+
+            if (!ring || !Array.isArray(ring.studentsData) || ring.studentsData.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="3" style="text-align: center; color: var(--gray);">لا توجد طلاب في هذه الحلقة.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = `<tr><td colspan="3" style="text-align: center; color: var(--gray);">جاري تحميل تحضير اليوم...</td></tr>`;
+
+            let cloudStatusMap = {};
+            if (window.bukhariStorage && typeof window.bukhariStorage.getHalaqaStudentsAttendanceForDate === 'function') {
+                try {
+                    const studentIds = ring.studentsData.map((st) => st.id || st.student_id || st.person_id || st.name);
+                    const res = await window.bukhariStorage.getHalaqaStudentsAttendanceForDate({
+                        halaqaId: ring.id || null,
+                        studentIds,
+                        recordDate: activeDayKey,
+                    });
+                    cloudStatusMap = res?.statusByStudentId || {};
+                } catch (err) {
+                    console.error('تعذر جلب تحضير اليوم من السحابة:', err);
+                }
+            }
+
+            tbody.innerHTML = '';
+            ring.studentsData.forEach((st, idx) => {
+                const lookupKey = String(st.id || st.student_id || st.person_id || st.name);
+                const cloudEnStatus = cloudStatusMap[lookupKey];
+
+                // من ليس له سجل حضور/غياب/تأخير/عذر لليوم في السحابة يظهر "حاضر" في الموقع فقط
+                const currentVal = cloudEnStatus
+                    ? (STATUS_EN_TO_AR[cloudEnStatus] || 'حاضر')
+                    : 'حاضر';
+
+                const tr = document.createElement('tr');
+                tr.dataset.idx = idx;
+                tr.innerHTML = `
+                    <td><strong>${escapeHtml(st.name)}</strong></td>
+                    <td>${escapeHtml(st.grade || '-')}</td>
+                    <td>
+                        <select class="form-control att-status-select" style="padding: 6px;">
+                            <option value="حاضر" ${currentVal === 'حاضر' ? 'selected' : ''}>حاضر</option>
+                            <option value="غائب" ${currentVal === 'غائب' ? 'selected' : ''}>غائب</option>
+                            <option value="متأخر" ${currentVal === 'متأخر' ? 'selected' : ''}>متأخر</option>
+                            <option value="غائب بعذر" ${currentVal === 'غائب بعذر' ? 'selected' : ''}>غائب بعذر</option>
+                        </select>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        async function saveAttendanceSheet() {
+            if (isSavingAttendance) return;
+
+            const ringName = document.getElementById('att-ring-select').value;
+            if (!ringName) {
+                alert('يرجى اختيار الحلقة أولاً.');
+                return;
+            }
+
+            const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
+            const ring = rings.find(r => r.name === ringName);
+            if (!ring || !Array.isArray(ring.studentsData) || ring.studentsData.length === 0) {
+                alert('لا توجد بيانات طلاب لحفظها.');
+                return;
+            }
+
+            const saveBtn = document.getElementById('save-att-btn');
+            const originalBtnHtml = saveBtn ? saveBtn.innerHTML : '';
+
+            try {
+                isSavingAttendance = true;
+                if (saveBtn) {
+                    saveBtn.disabled = true;
+                    saveBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري الحفظ...';
+                }
+
+                const today = getSaudiTodayStr();
+                activeDayKey = today;
+                const logs = JSON.parse(localStorage.getItem('mamma_student_attendance') || '[]');
+                const rows = document.querySelectorAll('#att-students-body tr[data-idx]');
+                const batchRecords = [];
+                const summary = [];
+
+                rows.forEach(tr => {
+                    const idx = Number(tr.dataset.idx);
+                    const st = ring.studentsData[idx];
+                    if (!st) return;
+
+                    const status = tr.querySelector('.att-status-select').value;
+                    const previousStatus = st.attendanceStatus;
+                    st.attendanceStatus = status;
+
+                    if (st.lastAttendanceDate !== today) {
+                        if (status === 'غائب') {
+                            st.absentDays = Number(st.absentDays || 0) + 1;
+                        } else if (status === 'حاضر' || status === 'متأخر') {
+                            st.presentDays = Number(st.presentDays || 0) + 1;
+                        }
+                        st.lastAttendanceDate = today;
+                    } else if (previousStatus !== status) {
+                        if (previousStatus === 'غائب' && status !== 'غائب') {
+                            st.absentDays = Math.max(0, Number(st.absentDays || 0) - 1);
+                        } else if (previousStatus !== 'غائب' && status === 'غائب') {
+                            st.absentDays = Number(st.absentDays || 0) + 1;
+                        }
+                    }
+
+                    const studentId = st.id || st.student_id || st.person_id || st.name;
+                    batchRecords.push({
+                        studentId,
+                        halaqaId: ring.id || st.halaqa_id || null,
+                        status: STATUS_AR_TO_EN[status] || 'present',
+                    });
+
+                    logs.unshift({
+                        ringName: ringName,
+                        studentName: st.name,
+                        status: status,
+                        date: today
+                    });
+
+                    summary.push(`${st.name}: ${status}`);
+                });
+
+                localStorage.setItem('mamma_rings', JSON.stringify(rings));
+                localStorage.setItem('mamma_student_attendance', JSON.stringify(logs.slice(0, 1000)));
+
+                if (window.bukhariStorage && typeof window.bukhariStorage.supervisorMarkHalaqaAttendanceBatch === 'function') {
+                    await window.bukhariStorage.supervisorMarkHalaqaAttendanceBatch({
+                        halaqaId: ring.id || null,
+                        records: batchRecords,
+                        recordDate: today,
+                    });
+                } else if (typeof syncToCloud === 'function') {
+                    const actor = localStorage.getItem('current_user_name') || 'التحضير';
+                    await syncToCloud(
+                        'تحضير غياب طلاب',
+                        actor,
+                        `الحلقة: ${ringName} | التاريخ: ${today} | ${summary.join(' - ')}`,
+                        { sheet: typeof SHEETS_12 !== 'undefined' ? SHEETS_12.ATTENDANCE : undefined }
+                    );
+                }
+
+                alert('تم حفظ التحضير ومزامنته مع السحابة بنجاح.');
+            } catch (err) {
+                console.error('خطأ أثناء حفظ التحضير:', err);
+                alert(err?.message || 'حدث خطأ أثناء حفظ التحضير.');
+            } finally {
+                isSavingAttendance = false;
+                if (saveBtn) {
+                    saveBtn.disabled = false;
+                    saveBtn.innerHTML = originalBtnHtml;
+                }
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('current_user_role');
+            localStorage.removeItem('current_user_name');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
