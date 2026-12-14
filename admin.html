@@ -179,23 +179,57 @@
         }
         .data-table th { background-color: #f1f3f5; color: var(--primary); white-space: nowrap; }
 
+        /* تنسيق جدول الرسائل المرسلة من المعلمين مطابق للصورة */
+        .inbox-wrap {
+            overflow-x: hidden;
+        }
         .inbox-table {
             width: 100%;
             table-layout: fixed;
+            border-collapse: collapse;
         }
         .inbox-table th:nth-child(1),
-        .inbox-table td:nth-child(1) { width: 18%; }
+        .inbox-table td:nth-child(1) { width: 23%; }
         .inbox-table th:nth-child(2),
-        .inbox-table td:nth-child(2) { width: 20%; }
+        .inbox-table td:nth-child(2) { width: 31%; }
         .inbox-table th:nth-child(3),
-        .inbox-table td:nth-child(3) { width: 40%; }
+        .inbox-table td:nth-child(3) { width: 24%; }
         .inbox-table th:nth-child(4),
         .inbox-table td:nth-child(4) { width: 22%; }
+
         .inbox-table th,
         .inbox-table td {
+            text-align: center;
             white-space: normal;
             word-break: break-word;
-            overflow-wrap: anywhere;
+            overflow-wrap: break-word;
+            padding: 12px 6px;
+            vertical-align: middle;
+            line-height: 1.6;
+        }
+        .inbox-table th {
+            font-weight: 800;
+        }
+        .inbox-datetime-cell {
+            color: var(--gray);
+            font-size: 0.8rem;
+            line-height: 1.65;
+        }
+        .inbox-actions-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+        .inbox-actions-stack .btn {
+            width: 100%;
+            max-width: 82px;
+            padding: 6px 8px;
+            font-size: 0.8rem;
+            border-radius: 7px;
+            gap: 5px;
         }
 
         .actions-cell { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
@@ -367,46 +401,20 @@
                 white-space: nowrap;
             }
 
-            .inbox-wrap {
-                overflow-x: visible;
-            }
-            .inbox-table,
-            .inbox-table tbody,
-            .inbox-table tr,
+            .inbox-table th,
             .inbox-table td {
-                display: block;
-                width: 100% !important;
-                max-width: 100% !important;
+                padding: 10px 4px;
+                font-size: 0.82rem;
                 white-space: normal !important;
-                word-break: break-word;
-                overflow-wrap: anywhere;
+                text-align: center;
             }
-            .inbox-table thead {
-                display: none;
+            .inbox-datetime-cell {
+                font-size: 0.74rem;
             }
-            .inbox-table tbody tr {
-                background: #f8faf9;
-                border: 1px solid #dee2e6;
-                border-radius: 10px;
-                padding: 10px 12px;
-                margin-bottom: 10px;
-            }
-            .inbox-table tbody td {
-                border-bottom: none;
-                padding: 4px 0;
-                text-align: right;
-            }
-            .inbox-table tbody td[data-label]::before {
-                content: attr(data-label) " ";
-                font-weight: 700;
-                color: var(--primary);
-            }
-            .inbox-table .actions-cell {
-                width: 100%;
-                margin-top: 6px;
-            }
-            .inbox-table .actions-cell .btn {
-                flex: 1;
+            .inbox-actions-stack .btn {
+                max-width: 72px;
+                padding: 5px 6px;
+                font-size: 0.76rem;
             }
 
             .points-manual-input {
@@ -809,16 +817,16 @@
             </div>
         </div>
 
-        <!-- رسائل المعلمين والمشرفين والرد عليها وحذفها -->
+        <!-- الرسائل المرسلة من المعلمين -->
         <div class="card">
-            <h3><i class="fa-solid fa-envelope"></i> رسائل المعلمين والمشرفين والرد عليها</h3>
+            <h3><i class="fa-solid fa-envelope-open-text"></i> الرسائل المرسلة من المعلمين</h3>
             <div class="table-wrap inbox-wrap">
                 <table class="data-table inbox-table">
                     <thead>
                         <tr>
-                            <th>المرسل</th>
-                            <th>العنوان / الحلقة</th>
+                            <th>اسم المعلم</th>
                             <th>نص الرسالة</th>
+                            <th>الوقت / التاريخ</th>
                             <th>الإجراءات</th>
                         </tr>
                     </thead>
@@ -2739,6 +2747,17 @@
             alert('تم حفظ التحضير ومزامنته بنجاح.');
         }
 
+        function formatInboxDateTimeDisplay(rawDate) {
+            if (!rawDate) return '-';
+            const parsed = new Date(rawDate);
+            if (!Number.isNaN(parsed.getTime())) {
+                const datePart = parsed.toLocaleDateString('ar-SA');
+                const timePart = parsed.toLocaleTimeString('ar-SA');
+                return `<div>${escapeHtml(datePart)}</div><div>${escapeHtml(timePart)}</div>`;
+            }
+            return escapeHtml(String(rawDate));
+        }
+
         async function loadAdminInboxMessages() {
             const tbody = document.getElementById('admin-inbox-body');
             if (!tbody) return;
@@ -2761,18 +2780,19 @@
                     if (msgs && msgs.length > 0) {
                         tbody.innerHTML = msgs.map(m => {
                             const encodedMsgId = encodeURIComponent(String(m.id));
+                            const dateTimeHtml = formatInboxDateTimeDisplay(m.created_at || m.date || m.time);
                             const replyHtml = m.reply_body
-                                ? `<div style="margin-top: 6px; padding: 6px 10px; background: var(--accent); border-radius: 6px; font-size: 0.85rem; color: var(--primary);"><strong>الرد:</strong> ${escapeHtml(m.reply_body)}</div>`
+                                ? `<div style="margin-top: 6px; padding: 4px 8px; background: var(--accent); border-radius: 6px; font-size: 0.78rem; color: var(--primary);"><strong>الرد:</strong> ${escapeHtml(m.reply_body)}</div>`
                                 : '';
                             return `
                                 <tr>
-                                    <td data-label="المرسل:"><strong>${escapeHtml(m.sender_name || 'موظف')}</strong></td>
-                                    <td data-label="العنوان / الحلقة:">${escapeHtml(m.subject || '-')}</td>
-                                    <td data-label="نص الرسالة:">${escapeHtml(m.message_body || '')}${replyHtml}</td>
+                                    <td><strong>${escapeHtml(m.sender_name || 'معلم')}</strong></td>
+                                    <td>${escapeHtml(m.message_body || '')}${replyHtml}</td>
+                                    <td class="inbox-datetime-cell">${dateTimeHtml}</td>
                                     <td>
-                                        <div class="actions-cell">
+                                        <div class="inbox-actions-stack">
                                             <button type="button" class="btn btn-success btn-sm" onclick="replyToCloudMessage('${encodedMsgId}')">
-                                                <i class="fa-solid fa-reply"></i> رد / اعتماد
+                                                <i class="fa-solid fa-reply"></i> رد
                                             </button>
                                             <button type="button" class="btn btn-danger btn-sm" onclick="deleteCloudMessage('${encodedMsgId}')">
                                                 <i class="fa-solid fa-trash"></i> حذف
@@ -2795,30 +2815,36 @@
                 return;
             }
 
-            tbody.innerHTML = localMsgs.map((m, i) => `
-                <tr>
-                    <td data-label="المرسل:"><strong>${escapeHtml(m.teacher || 'معلم')}</strong></td>
-                    <td data-label="العنوان / الحلقة:">${escapeHtml(m.date || m.time || '-')}</td>
-                    <td data-label="نص الرسالة:">${escapeHtml(m.text || '')}</td>
-                    <td>
-                        <div class="actions-cell">
-                            <button type="button" class="btn btn-success btn-sm" onclick="acknowledgeLocalMessage(${i})">
-                                <i class="fa-solid fa-check"></i> اعتماد
-                            </button>
-                            <button type="button" class="btn btn-danger btn-sm" onclick="deleteLocalAdminMessage(${i})">
-                                <i class="fa-solid fa-trash"></i> حذف
-                            </button>
-                        </div>
-                    </td>
-                </tr>
-            `).join('');
+            tbody.innerHTML = localMsgs.map((m, i) => {
+                const dateTimeHtml = formatInboxDateTimeDisplay(m.time || m.date);
+                const replyHtml = m.reply
+                    ? `<div style="margin-top: 6px; padding: 4px 8px; background: var(--accent); border-radius: 6px; font-size: 0.78rem; color: var(--primary);"><strong>الرد:</strong> ${escapeHtml(m.reply)}</div>`
+                    : '';
+                return `
+                    <tr>
+                        <td><strong>${escapeHtml(m.teacher || 'معلم')}</strong></td>
+                        <td>${escapeHtml(m.text || '')}${replyHtml}</td>
+                        <td class="inbox-datetime-cell">${dateTimeHtml}</td>
+                        <td>
+                            <div class="inbox-actions-stack">
+                                <button type="button" class="btn btn-success btn-sm" onclick="replyLocalAdminMessage(${i})">
+                                    <i class="fa-solid fa-reply"></i> رد
+                                </button>
+                                <button type="button" class="btn btn-danger btn-sm" onclick="deleteLocalAdminMessage(${i})">
+                                    <i class="fa-solid fa-trash"></i> حذف
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
         }
 
         async function replyToCloudMessage(encodedMessageId) {
             const messageId = decodeURIComponent(String(encodedMessageId || ''));
             if (!messageId) return;
 
-            const replyText = prompt('اكتب رد الإدارة أو ملاحظة الاعتماد:');
+            const replyText = prompt('اكتب الرد على الرسالة:');
             if (replyText === null || !replyText.trim()) return;
 
             if (!cloudStorage && !cloudClient) initCloudStorage();
@@ -2836,7 +2862,7 @@
                     throw new Error('تعذر الاتصال بالسحابة لإرسال الرد.');
                 }
 
-                alert('تم إرسال الرد واعتماد الرسالة بنجاح.');
+                alert('تم إرسال الرد بنجاح.');
                 await loadAdminInboxMessages();
             } catch (err) {
                 alert(err?.message || 'تعذر الرد على الرسالة.');
@@ -2871,13 +2897,15 @@
             }
         }
 
-        function acknowledgeLocalMessage(index) {
+        function replyLocalAdminMessage(index) {
             const msgs = JSON.parse(localStorage.getItem('teachers_messages') || '[]');
             if (!msgs[index]) return;
-            msgs.splice(index, 1);
+            const replyText = prompt('اكتب الرد على الرسالة:');
+            if (replyText === null || !replyText.trim()) return;
+            msgs[index].reply = replyText.trim();
             localStorage.setItem('teachers_messages', JSON.stringify(msgs));
             loadAdminInboxMessages();
-            alert('تم اعتماد الرسالة.');
+            alert('تم حفظ الرد بنجاح.');
         }
 
         function deleteLocalAdminMessage(index) {
