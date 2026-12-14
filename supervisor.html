@@ -180,15 +180,15 @@ header {
 
     <div class="container">
 
-        <!-- 1. تسجيل الحضور والغياب -->
+        <!-- 1. تسجيل دوام مشرف الحلقة -->
         <div class="card">
-            <h3><i class="fa-solid fa-fingerprint"></i> تسجيل الحضور والغياب</h3>
+            <h3><i class="fa-solid fa-fingerprint"></i> تسجيل دوام مشرف الحلقة</h3>
             <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
                 <button type="button" id="supervisor-present-btn" class="btn" onclick="markSupervisorAttendance('present')">
-                    <i class="fa-solid fa-user-check"></i> تسجيل حضور
+                    <i class="fa-solid fa-play"></i> بداية الدوام
                 </button>
                 <button type="button" id="supervisor-absent-btn" class="btn btn-danger" onclick="markSupervisorAttendance('absent')">
-                    <i class="fa-solid fa-user-xmark"></i> تسجيل غياب
+                    <i class="fa-solid fa-stop"></i> نهاية الدوام
                 </button>
                 <span id="supervisor-attendance-status" style="font-weight: 700; color: var(--secondary);"></span>
             </div>
@@ -328,7 +328,7 @@ header {
                 try {
                     const cloudAtt = await cloudStorage.getTodayOwnStaffAttendance(todayKey);
                     if (cloudAtt && cloudAtt.status) {
-                        const label = cloudAtt.status === 'absent' ? 'غائب' : 'حاضر';
+                        const label = cloudAtt.status === 'absent' ? 'نهاية الدوام' : 'بداية الدوام';
                         const timeLabel = cloudAtt.created_at
                             ? new Date(cloudAtt.created_at).toLocaleTimeString('ar-SA')
                             : todayKey;
@@ -349,13 +349,13 @@ header {
             const userName = getActiveSupervisorName();
             const todayKey = getLocalDateKey();
             const nowTime = new Date().toLocaleTimeString('ar-SA');
-            const label = mode === 'absent' ? 'غائب' : 'حاضر';
+            const label = mode === 'absent' ? 'نهاية الدوام' : 'بداية الدوام';
 
             if (cloudStorage) {
                 try {
                     await cloudStorage.recordOwnStaffAttendance(mode === 'absent' ? 'absent' : 'present', todayKey);
                 } catch (err) {
-                    alert(err?.message || 'تعذر تسجيل الحضور في السحابة.');
+                    alert(err?.message || 'تعذر تسجيل الدوام في السحابة.');
                     return;
                 }
             }
