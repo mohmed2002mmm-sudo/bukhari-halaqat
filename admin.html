@@ -774,9 +774,9 @@
             </div>
         </div>
 
-        <!-- خانة التجويد (اختيار حلقة أسبوعياً وتظهر للمعلم والمدير) -->
+        <!-- خانة التجويد (تسجيل يومي مرة واحدة وتظهر للمعلم والمدير) -->
         <div class="card">
-            <h3><i class="fa-solid fa-book-quran"></i> التجويد (تسجيل أسبوعي مرة واحدة)</h3>
+            <h3><i class="fa-solid fa-book-quran"></i> التجويد (تسجيل يومي مرة واحدة)</h3>
             <div class="form-group">
                 <label>اختر الحلقة</label>
                 <select id="tajweed-ring-select" class="form-control">
@@ -2378,7 +2378,7 @@
             }
         }
 
-        // ====== التميز الأسبوعي: فارس الحلقات + التجويد + الحلقة المثالية ======
+        // ====== التميز الأسبوعي واليومي: فارس الحلقات + التجويد + الحلقة المثالية ======
         function populateKnightStudents() {
             const ringName = document.getElementById('knight-ring-select').value;
             const studentSel = document.getElementById('knight-student-select');
@@ -2475,15 +2475,31 @@
                 return;
             }
 
-            const alreadyRecorded = await hasWeeklySelectionAlreadyThisWeek('tajweed');
-            if (alreadyRecorded) {
-                alert('تم تسجيل حلقة التجويد لهذا الأسبوع مسبقاً (يُسمح بالتسجيل مرة واحدة كل أسبوع).');
+            const todayKey = getLocalDateKey();
+            let alreadyRecordedToday = false;
+
+            if (cloudStorage) {
+                try {
+                    const existing = await cloudStorage.listWeeklySelections({ selectionType: 'tajweed', limit: 10 });
+                    alreadyRecordedToday = (existing || []).some(row => row.period_date === todayKey);
+                } catch {}
+            }
+
+            if (!alreadyRecordedToday) {
+                const localSelections = JSON.parse(localStorage.getItem('mamma_weekly_selections') || '[]');
+                alreadyRecordedToday = localSelections.some(row =>
+                    row.selection_type === 'tajweed' &&
+                    row.period_date === todayKey
+                );
+            }
+
+            if (alreadyRecordedToday) {
+                alert('تم تسجيل حلقة التجويد لهذا اليوم مسبقاً (يُسمح بالتسجيل مرة واحدة كل يوم).');
                 return;
             }
 
             const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
             const ring = findRingFlexible(rings, ringName);
-            const todayKey = getLocalDateKey();
 
             try {
                 if (cloudStorage) {
@@ -2508,7 +2524,7 @@
                 localStorage.setItem('mamma_weekly_selections', JSON.stringify(localSelections.slice(0, 200)));
 
                 await loadWeeklySelectionsHistory();
-                alert(`تم حفظ حلقة التجويد (${ring?.name || ringName}) لهذا الأسبوع بنجاح.`);
+                alert(`تم حفظ حلقة التجويد (${ring?.name || ringName}) لهذا اليوم بنجاح.`);
             } catch (err) {
                 alert(err?.message || 'تعذر حفظ حلقة التجويد.');
             }
