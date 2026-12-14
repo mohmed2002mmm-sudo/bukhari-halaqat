@@ -179,7 +179,6 @@
         }
         .data-table th { background-color: #f1f3f5; color: var(--primary); white-space: nowrap; }
 
-        /* تنسيق جدول رسائل المعلمين ليأخذ عرض الصفحة بالكامل دون خروج */
         .inbox-table {
             width: 100%;
             table-layout: fixed;
@@ -368,7 +367,6 @@
                 white-space: nowrap;
             }
 
-            /* عرض رسائل المعلمين ملء الصفحة على الجوال دون أي خروج أفقي */
             .inbox-wrap {
                 overflow-x: visible;
             }
@@ -441,15 +439,15 @@
 
     <div class="container">
 
-        <!-- تسجيل حضور وغياب الإداري -->
+        <!-- تسجيل حضور وانصراف الإداري -->
         <div class="card">
-            <h3><i class="fa-solid fa-fingerprint"></i> تسجيل حضور وغياب الإداري (الأحد - الأربعاء)</h3>
+            <h3><i class="fa-solid fa-fingerprint"></i> تسجيل دوام الإداري (الأحد - الأربعاء)</h3>
             <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
-                <button type="button" id="admin-present-btn" class="btn" onclick="markAdminAttendance('present')">
-                    <i class="fa-solid fa-user-check"></i> تسجيل حضور
+                <button type="button" id="admin-start-shift-btn" class="btn" onclick="markAdminAttendance('start_shift')">
+                    <i class="fa-solid fa-play"></i> بداية الدوام
                 </button>
-                <button type="button" id="admin-absent-btn" class="btn btn-danger" onclick="markAdminAttendance('absent')">
-                    <i class="fa-solid fa-user-xmark"></i> تسجيل غياب
+                <button type="button" id="admin-end-shift-btn" class="btn btn-danger" onclick="markAdminAttendance('end_shift')">
+                    <i class="fa-solid fa-stop"></i> نهاية الدوام
                 </button>
                 <span id="admin-attendance-status" style="font-weight: 700; color: var(--secondary); font-size: 0.92rem;"></span>
             </div>
@@ -709,7 +707,7 @@
             </div>
 
             <div style="margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap;">
-                <button type="button" class="btn btn-success" onclick="saveStudentsPointsChanges()">
+                <button type="button" id="save-points-btn" class="btn btn-success" onclick="saveStudentsPointsChanges()">
                     <i class="fa-solid fa-floppy-disk"></i> حفظ
                 </button>
                 <button type="button" class="btn btn-danger" onclick="resetRingStudentsPoints()">
@@ -866,14 +864,16 @@
 
         function initCloudStorage() {
             const sb = getSupabaseClient();
-            if (sb && typeof createBukhariStorage === 'function') {
-                try {
-                    cloudClient = sb;
-                    cloudStorage = createBukhariStorage(sb);
-                    return cloudStorage;
-                } catch (e) {
-                    console.warn('تعذر تهيئة التخزين السحابي:', e);
+            if (sb) {
+                cloudClient = sb;
+                if (typeof createBukhariStorage === 'function') {
+                    try {
+                        cloudStorage = createBukhariStorage(sb);
+                    } catch (e) {
+                        console.warn('تعذر تهيئة التخزين السحابي:', e);
+                    }
                 }
+                return cloudStorage;
             }
             return null;
         }
@@ -1049,7 +1049,8 @@
         }
 
         async function syncRingsAndStudentsFromCloud() {
-            if (!cloudStorage || !cloudClient) return false;
+            if (!cloudClient) initCloudStorage();
+            if (!cloudClient) return false;
             try {
                 const todayKey = getLocalDateKey();
                 const [{ data: halaqatRows, error: hErr }, { data: studentsRows, error: sErr }, { data: todayAttRows }] = await Promise.all([
@@ -1105,10 +1106,14 @@
                             };
                         });
 
+                    const totalPts = stList.reduce((sum, s) => sum + Number(s.points || 0), 0);
+
                     return {
                         ...prevRing,
                         id: h.id,
                         name: String(h.name || '').trim(),
+                        totalPoints: `${totalPts} نقطة`,
+                        studentsCount: `${stList.length} طالباً`,
                         studentsData: stList
                     };
                 });
@@ -1121,70 +1126,74 @@
             }
         }
 
+        function renderAdminShiftStatusText(name, todayKey) {
+            const el = document.getElementById('admin-attendance-status');
+            if (!el) return;
+
+            const startVal = localStorage.getItem(`admin_shift_start_${name}_${todayKey}`);
+            const endVal = localStorage.getItem(`admin_shift_end_${name}_${todayKey}`);
+            const legacyVal = localStorage.getItem(`admin_attendance_${name}_${todayKey}`);
+
+            const parts = [];
+            if (startVal) parts.push(`بداية الدوام: ${startVal}`);
+            if (endVal) parts.push(`نهاية الدوام: ${endVal}`);
+
+            if (parts.length > 0) {
+                el.textContent = parts.join(' | ');
+            } else if (legacyVal) {
+                el.textContent = `حالة اليوم: ${legacyVal}`;
+            } else if (isAdminWorkingDay(new Date())) {
+                el.textContent = 'لم يتم تسجيل بداية أو نهاية الدوام اليوم بعد.';
+            } else {
+                el.textContent = 'اليوم خارج أيام العمل (الأحد - الأربعاء) ولم يتم التسجيل بعد.';
+            }
+        }
+
         async function checkAdminAttendanceState() {
             const name = getActiveAdminName();
             const todayKey = getLocalDateKey();
-            const storageKey = `admin_attendance_${name}_${todayKey}`;
-            const el = document.getElementById('admin-attendance-status');
-            let saved = localStorage.getItem(storageKey);
+            const startKey = `admin_shift_start_${name}_${todayKey}`;
 
-            if (!saved && cloudStorage) {
+            if (!localStorage.getItem(startKey) && cloudStorage && typeof cloudStorage.getTodayOwnStaffAttendance === 'function') {
                 try {
                     const cloudAtt = await cloudStorage.getTodayOwnStaffAttendance(todayKey);
                     if (cloudAtt && cloudAtt.status) {
-                        const label = cloudAtt.status === 'absent' ? 'غائب' : 'حاضر';
                         const timeLabel = cloudAtt.created_at
                             ? new Date(cloudAtt.created_at).toLocaleTimeString('ar-SA')
                             : todayKey;
-                        saved = `${label} (${timeLabel})`;
-                        localStorage.setItem(storageKey, saved);
+                        localStorage.setItem(startKey, timeLabel);
                     }
                 } catch (err) {
                     console.warn('تعذر التحقق من حضور الإداري اليومي في السحابة:', err);
                 }
             }
 
-            if (!saved && isAdminWorkingDay(new Date())) {
-                const nowTime = new Date().toLocaleTimeString('ar-SA');
-                saved = `غائب (${nowTime})`;
-                localStorage.setItem(storageKey, saved);
-
-                if (cloudStorage) {
-                    try {
-                        await cloudStorage.recordOwnStaffAttendance('absent', todayKey);
-                    } catch (err) {
-                        console.warn('تعذر تسجيل الغياب التلقائي في السحابة:', err);
-                    }
-                }
-            }
-
-            if (el) {
-                if (saved) {
-                    el.textContent = `حالة اليوم: ${saved}`;
-                } else {
-                    el.textContent = 'اليوم خارج أيام العمل (الأحد - الأربعاء) ولم يتم التسجيل بعد.';
-                }
-            }
+            renderAdminShiftStatusText(name, todayKey);
         }
 
         async function markAdminAttendance(mode) {
             const name = getActiveAdminName();
             const todayKey = getLocalDateKey();
             const nowTime = new Date().toLocaleTimeString('ar-SA');
-            const label = mode === 'absent' ? 'غائب' : 'حاضر';
+            const isEndShift = (mode === 'end_shift' || mode === 'absent');
+            const label = isEndShift ? 'نهاية الدوام' : 'بداية الدوام';
 
-            if (cloudStorage) {
+            if (cloudStorage && typeof cloudStorage.recordOwnStaffAttendance === 'function') {
                 try {
-                    await cloudStorage.recordOwnStaffAttendance(mode === 'absent' ? 'absent' : 'present', todayKey);
+                    await cloudStorage.recordOwnStaffAttendance('present', todayKey);
                 } catch (err) {
-                    alert(err?.message || 'تعذر تسجيل الحضور في السحابة.');
+                    alert(err?.message || `تعذر تسجيل ${label} في السحابة.`);
                     return;
                 }
             }
 
+            if (isEndShift) {
+                localStorage.setItem(`admin_shift_end_${name}_${todayKey}`, nowTime);
+            } else {
+                localStorage.setItem(`admin_shift_start_${name}_${todayKey}`, nowTime);
+            }
             localStorage.setItem(`admin_attendance_${name}_${todayKey}`, `${label} (${nowTime})`);
-            const el = document.getElementById('admin-attendance-status');
-            if (el) el.textContent = `حالة اليوم: ${label} (${nowTime})`;
+            renderAdminShiftStatusText(name, todayKey);
 
             if (typeof syncToCloud === 'function') {
                 syncToCloud(
@@ -2106,10 +2115,9 @@
             students.forEach((st, idx) => {
                 const key = String(st.id || `idx_${idx}`);
                 const currentPoints = Number(map[key] ?? st.points ?? 0);
-                const encodedRing = encodeURIComponent(String(ringName));
-                const encodedKey = encodeURIComponent(key);
 
                 const tr = document.createElement('tr');
+                tr.dataset.studentIndex = String(idx);
                 tr.innerHTML = `
                     <td><strong>${escapeHtml(st.name || '')}</strong></td>
                     <td>
@@ -2117,10 +2125,9 @@
                             type="number"
                             min="0"
                             step="1"
-                            class="form-control points-manual-input"
+                            class="form-control points-manual-input points-add-input"
+                            data-student-index="${idx}"
                             placeholder="إضافة"
-                            onkeydown="handleManualPointsKeydown(event, this, '${encodedRing}', '${encodedKey}', ${idx}, 'add')"
-                            onchange="applyManualPointsInput(this, '${encodedRing}', '${encodedKey}', ${idx}, 'add')"
                         >
                     </td>
                     <td>
@@ -2128,49 +2135,15 @@
                             type="number"
                             min="0"
                             step="1"
-                            class="form-control points-manual-input"
+                            class="form-control points-manual-input points-sub-input"
+                            data-student-index="${idx}"
                             placeholder="خصم"
-                            onkeydown="handleManualPointsKeydown(event, this, '${encodedRing}', '${encodedKey}', ${idx}, 'subtract')"
-                            onchange="applyManualPointsInput(this, '${encodedRing}', '${encodedKey}', ${idx}, 'subtract')"
                         >
                     </td>
                     <td><span id="pts-val-${idx}" class="points-badge">${currentPoints}</span></td>
                 `;
                 tbody.appendChild(tr);
             });
-        }
-
-        function handleManualPointsKeydown(event, inputEl, encodedRing, encodedKey, idx, mode) {
-            if (event.key === 'Enter') {
-                event.preventDefault();
-                applyManualPointsInput(inputEl, encodedRing, encodedKey, idx, mode);
-            }
-        }
-
-        function applyManualPointsInput(inputEl, encodedRing, encodedKey, idx, mode) {
-            if (!inputEl) return;
-            const rawVal = inputEl.value.trim();
-            if (rawVal === '') return;
-
-            const amount = Number(rawVal);
-            if (Number.isNaN(amount) || amount <= 0) {
-                inputEl.value = '';
-                return;
-            }
-
-            const ringName = decodeURIComponent(encodedRing);
-            const key = decodeURIComponent(encodedKey);
-            const { map } = ensureRingPointsDraft(ringName);
-            const current = Number(map[key] || 0);
-
-            const nextPoints = mode === 'add'
-                ? current + amount
-                : Math.max(0, current - amount);
-
-            map[key] = nextPoints;
-            const badge = document.getElementById(`pts-val-${idx}`);
-            if (badge) badge.textContent = String(nextPoints);
-            inputEl.value = '';
         }
 
         function resetRingStudentsPoints() {
@@ -2180,7 +2153,7 @@
                 return;
             }
 
-            const ok = confirm(`هل أنت متأكد من تصفير نقاط جميع طلاب حلقة (${ringName})؟`);
+            const ok = confirm(`هل أنت متأكد من تصفير نقاط جميع طلاب حلقة (${ringName})؟ اضغط (حفظ) بعد ذلك لتأكيد التصفير في النظام.`);
             if (!ok) return;
 
             const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
@@ -2203,48 +2176,96 @@
                 return;
             }
 
-            const pendingInputs = document.querySelectorAll('#students-points-body input.points-manual-input');
-            pendingInputs.forEach(inp => {
-                if (inp.value.trim() !== '') {
-                    inp.dispatchEvent(new Event('change'));
-                }
-            });
-
-            const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
-            const ring = findRingFlexible(rings, ringName);
-            if (!ring || !Array.isArray(ring.studentsData) || ring.studentsData.length === 0) {
-                alert('لا توجد بيانات طلاب لحفظ نقاطهم.');
-                return;
-            }
-
-            const { map } = ensureRingPointsDraft(ringName);
-            const summaryParts = [];
+            const saveBtn = document.getElementById('save-points-btn');
+            if (saveBtn) saveBtn.disabled = true;
 
             try {
+                if (!cloudClient) initCloudStorage();
+
+                const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
+                const ring = findRingFlexible(rings, ringName);
+                if (!ring || !Array.isArray(ring.studentsData) || ring.studentsData.length === 0) {
+                    alert('لا توجد بيانات طلاب لحفظ نقاطهم.');
+                    return;
+                }
+
+                const { map } = ensureRingPointsDraft(ringName);
+                const summaryParts = [];
+                let ringTotalPoints = 0;
+
                 for (let idx = 0; idx < ring.studentsData.length; idx++) {
                     const st = ring.studentsData[idx];
                     const key = String(st.id || `idx_${idx}`);
-                    const finalPoints = Math.max(0, Number(map[key] ?? st.points ?? 0));
+                    const basePoints = Number(map[key] ?? st.points ?? 0);
 
-                    if (cloudStorage && st.id) {
-                        await cloudStorage.supervisorSetStudentPoints({
-                            studentId: st.id,
-                            targetPoints: finalPoints,
-                            reason: `تحديث نقاط حلقة ${ring.name}`
-                        });
-                    } else if (cloudClient && st.id) {
-                        const { error } = await cloudClient
-                            .from('students')
-                            .update({ points: finalPoints })
-                            .eq('id', st.id);
-                        if (error) throw error;
+                    const addInput = document.querySelector(`#students-points-body input.points-add-input[data-student-index="${idx}"]`);
+                    const subInput = document.querySelector(`#students-points-body input.points-sub-input[data-student-index="${idx}"]`);
+
+                    const rawAdd = addInput ? Number(addInput.value.trim()) : 0;
+                    const rawSub = subInput ? Number(subInput.value.trim()) : 0;
+                    const addAmount = (!Number.isNaN(rawAdd) && rawAdd > 0) ? rawAdd : 0;
+                    const subAmount = (!Number.isNaN(rawSub) && rawSub > 0) ? rawSub : 0;
+
+                    const finalPoints = Math.max(0, basePoints + addAmount - subAmount);
+
+                    if (cloudStorage && typeof cloudStorage.supervisorSetStudentPoints === 'function' && st.id) {
+                        try {
+                            await cloudStorage.supervisorSetStudentPoints({
+                                studentId: st.id,
+                                targetPoints: finalPoints,
+                                reason: `تحديث نقاط حلقة ${ring.name}`
+                            });
+                        } catch (rpcErr) {
+                            console.warn('تعذر تحديث النقاط عبر دالة التخزين السحابي، سيتم الحفظ المباشر:', rpcErr);
+                        }
+                    }
+
+                    if (cloudClient) {
+                        let updatedInCloud = false;
+                        if (st.id) {
+                            const { data: updRows, error: updErr } = await cloudClient
+                                .from('students')
+                                .update({ points: finalPoints })
+                                .eq('id', st.id)
+                                .select('id');
+
+                            if (!updErr && Array.isArray(updRows) && updRows.length > 0) {
+                                updatedInCloud = true;
+                            }
+                        }
+
+                        if (!updatedInCloud && st.name) {
+                            let fallbackQuery = cloudClient
+                                .from('students')
+                                .update({ points: finalPoints })
+                                .eq('full_name', st.name);
+
+                            if (ring.id) {
+                                fallbackQuery = fallbackQuery.eq('halaqa_id', ring.id);
+                            }
+
+                            const { error: fallbackErr } = await fallbackQuery;
+                            if (fallbackErr) throw fallbackErr;
+                        }
                     }
 
                     st.points = finalPoints;
+                    ringTotalPoints += finalPoints;
                     summaryParts.push(`${st.name}: ${finalPoints}`);
                 }
 
+                ring.totalPoints = `${ringTotalPoints} نقطة`;
                 localStorage.setItem('mamma_rings', JSON.stringify(rings));
+
+                if (cloudClient && ring.id) {
+                    try {
+                        await cloudClient
+                            .from('halaqat')
+                            .update({ total_points: ringTotalPoints })
+                            .eq('id', ring.id);
+                    } catch {}
+                }
+
                 delete draftPointsByRing[ringName];
                 loadStudentsPointsTable();
 
@@ -2252,14 +2273,16 @@
                     syncToCloud(
                         'تحديث نقاط الطلاب',
                         getActiveAdminName(),
-                        `الحلقة: ${ring.name} | ${summaryParts.join(' - ')}`,
+                        `الحلقة: ${ring.name} | الإجمالي: ${ringTotalPoints} | ${summaryParts.join(' - ')}`,
                         { sheet: typeof SHEETS_12 !== 'undefined' ? SHEETS_12.POINTS : undefined }
                     );
                 }
 
-                alert('تم حفظ نقاط الطلاب ومزامنتها بنجاح.');
+                alert(`تم حفظ نقاط طلاب حلقة (${ring.name}) ومزامنتها في النظام بنجاح (مجموع نقاط الحلقة: ${ringTotalPoints} نقطة).`);
             } catch (err) {
                 alert(err?.message || 'تعذر حفظ نقاط الطلاب في السحابة.');
+            } finally {
+                if (saveBtn) saveBtn.disabled = false;
             }
         }
 
@@ -2577,6 +2600,7 @@
 
                 rings.forEach(r => {
                     if (!r || !Array.isArray(r.studentsData)) return;
+                    r.totalPoints = '0 نقطة';
                     r.studentsData.forEach(st => {
                         st.points = 0;
                         st.absentDays = 0;
@@ -2719,7 +2743,7 @@
             const tbody = document.getElementById('admin-inbox-body');
             if (!tbody) return;
 
-            if (!cloudStorage) initCloudStorage();
+            if (!cloudStorage && !cloudClient) initCloudStorage();
 
             if (cloudStorage || cloudClient) {
                 try {
@@ -2797,7 +2821,7 @@
             const replyText = prompt('اكتب رد الإدارة أو ملاحظة الاعتماد:');
             if (replyText === null || !replyText.trim()) return;
 
-            if (!cloudStorage) initCloudStorage();
+            if (!cloudStorage && !cloudClient) initCloudStorage();
 
             try {
                 if (cloudStorage && typeof cloudStorage.supervisorReplyToMessage === 'function') {
@@ -2825,7 +2849,7 @@
 
             if (!confirm('هل أنت متأكد من حذف هذه الرسالة نهائياً؟')) return;
 
-            if (!cloudStorage) initCloudStorage();
+            if (!cloudStorage && !cloudClient) initCloudStorage();
 
             try {
                 if (cloudStorage && typeof cloudStorage.deleteStaffMessage === 'function') {
