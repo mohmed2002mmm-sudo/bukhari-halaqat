@@ -179,6 +179,26 @@
         }
         .data-table th { background-color: #f1f3f5; color: var(--primary); white-space: nowrap; }
 
+        /* تنسيق جدول رسائل المعلمين ليأخذ عرض الصفحة بالكامل دون خروج */
+        .inbox-table {
+            width: 100%;
+            table-layout: fixed;
+        }
+        .inbox-table th:nth-child(1),
+        .inbox-table td:nth-child(1) { width: 18%; }
+        .inbox-table th:nth-child(2),
+        .inbox-table td:nth-child(2) { width: 20%; }
+        .inbox-table th:nth-child(3),
+        .inbox-table td:nth-child(3) { width: 40%; }
+        .inbox-table th:nth-child(4),
+        .inbox-table td:nth-child(4) { width: 22%; }
+        .inbox-table th,
+        .inbox-table td {
+            white-space: normal;
+            word-break: break-word;
+            overflow-wrap: anywhere;
+        }
+
         .actions-cell { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 
         .points-badge {
@@ -346,6 +366,49 @@
                 padding: 8px 9px;
                 font-size: 0.84rem;
                 white-space: nowrap;
+            }
+
+            /* عرض رسائل المعلمين ملء الصفحة على الجوال دون أي خروج أفقي */
+            .inbox-wrap {
+                overflow-x: visible;
+            }
+            .inbox-table,
+            .inbox-table tbody,
+            .inbox-table tr,
+            .inbox-table td {
+                display: block;
+                width: 100% !important;
+                max-width: 100% !important;
+                white-space: normal !important;
+                word-break: break-word;
+                overflow-wrap: anywhere;
+            }
+            .inbox-table thead {
+                display: none;
+            }
+            .inbox-table tbody tr {
+                background: #f8faf9;
+                border: 1px solid #dee2e6;
+                border-radius: 10px;
+                padding: 10px 12px;
+                margin-bottom: 10px;
+            }
+            .inbox-table tbody td {
+                border-bottom: none;
+                padding: 4px 0;
+                text-align: right;
+            }
+            .inbox-table tbody td[data-label]::before {
+                content: attr(data-label) " ";
+                font-weight: 700;
+                color: var(--primary);
+            }
+            .inbox-table .actions-cell {
+                width: 100%;
+                margin-top: 6px;
+            }
+            .inbox-table .actions-cell .btn {
+                flex: 1;
             }
 
             .points-manual-input {
@@ -751,8 +814,8 @@
         <!-- رسائل المعلمين والمشرفين والرد عليها وحذفها -->
         <div class="card">
             <h3><i class="fa-solid fa-envelope"></i> رسائل المعلمين والمشرفين والرد عليها</h3>
-            <div class="table-wrap">
-                <table class="data-table">
+            <div class="table-wrap inbox-wrap">
+                <table class="data-table inbox-table">
                     <thead>
                         <tr>
                             <th>المرسل</th>
@@ -1512,7 +1575,6 @@
             return Number.isInteger(rounded) ? String(rounded) : String(rounded);
         }
 
-        // تحديث نسبة التسديد بدقة (للحلقة المختارة أو الإجمالي العام عند عدم اختيار حلقة)
         function updatePaymentStatsBox(ringName) {
             const box = document.getElementById('payment-stats-box');
             if (!box) return;
@@ -1545,7 +1607,6 @@
             box.innerHTML = `نسبة التسديد${escapeHtml(scopeLabel)}: <strong>${pct}%</strong> | المسددون: <strong>${paidCount}</strong> | غير المسددين: <strong>${unpaidCount}</strong>`;
         }
 
-        // تحديث نسبة حضور وغياب الطلاب اليومية (ليوم todayKey فقط)
         async function updateDailyAttendanceStatsBox(ringName) {
             const box = document.getElementById('daily-attendance-stats-box');
             if (!box) return;
@@ -2658,25 +2719,38 @@
             const tbody = document.getElementById('admin-inbox-body');
             if (!tbody) return;
 
-            if (cloudStorage) {
+            if (!cloudStorage) initCloudStorage();
+
+            if (cloudStorage || cloudClient) {
                 try {
-                    const msgs = await cloudStorage.supervisorListStaffMessages();
+                    let msgs = [];
+                    if (cloudStorage && typeof cloudStorage.supervisorListStaffMessages === 'function') {
+                        msgs = await cloudStorage.supervisorListStaffMessages();
+                    } else if (cloudClient) {
+                        const { data } = await cloudClient
+                            .from('staff_messages')
+                            .select('*')
+                            .order('created_at', { ascending: false });
+                        msgs = data || [];
+                    }
+
                     if (msgs && msgs.length > 0) {
                         tbody.innerHTML = msgs.map(m => {
+                            const encodedMsgId = encodeURIComponent(String(m.id));
                             const replyHtml = m.reply_body
                                 ? `<div style="margin-top: 6px; padding: 6px 10px; background: var(--accent); border-radius: 6px; font-size: 0.85rem; color: var(--primary);"><strong>الرد:</strong> ${escapeHtml(m.reply_body)}</div>`
                                 : '';
                             return `
                                 <tr>
-                                    <td><strong>${escapeHtml(m.sender_name || 'موظف')}</strong></td>
-                                    <td>${escapeHtml(m.subject || '-')}</td>
-                                    <td>${escapeHtml(m.message_body || '')}${replyHtml}</td>
+                                    <td data-label="المرسل:"><strong>${escapeHtml(m.sender_name || 'موظف')}</strong></td>
+                                    <td data-label="العنوان / الحلقة:">${escapeHtml(m.subject || '-')}</td>
+                                    <td data-label="نص الرسالة:">${escapeHtml(m.message_body || '')}${replyHtml}</td>
                                     <td>
                                         <div class="actions-cell">
-                                            <button type="button" class="btn btn-success btn-sm" onclick="replyToCloudMessage('${escapeHtml(m.id)}')">
+                                            <button type="button" class="btn btn-success btn-sm" onclick="replyToCloudMessage('${encodedMsgId}')">
                                                 <i class="fa-solid fa-reply"></i> رد / اعتماد
                                             </button>
-                                            <button type="button" class="btn btn-danger btn-sm" onclick="deleteCloudMessage('${escapeHtml(m.id)}')">
+                                            <button type="button" class="btn btn-danger btn-sm" onclick="deleteCloudMessage('${encodedMsgId}')">
                                                 <i class="fa-solid fa-trash"></i> حذف
                                             </button>
                                         </div>
@@ -2686,7 +2760,9 @@
                         }).join('');
                         return;
                     }
-                } catch {}
+                } catch (err) {
+                    console.warn('تعذر جلب رسائل المعلمين من السحابة:', err);
+                }
             }
 
             const localMsgs = JSON.parse(localStorage.getItem('teachers_messages') || '[]');
@@ -2697,9 +2773,9 @@
 
             tbody.innerHTML = localMsgs.map((m, i) => `
                 <tr>
-                    <td><strong>${escapeHtml(m.teacher || 'معلم')}</strong></td>
-                    <td>${escapeHtml(m.date || m.time || '-')}</td>
-                    <td>${escapeHtml(m.text || '')}</td>
+                    <td data-label="المرسل:"><strong>${escapeHtml(m.teacher || 'معلم')}</strong></td>
+                    <td data-label="العنوان / الحلقة:">${escapeHtml(m.date || m.time || '-')}</td>
+                    <td data-label="نص الرسالة:">${escapeHtml(m.text || '')}</td>
                     <td>
                         <div class="actions-cell">
                             <button type="button" class="btn btn-success btn-sm" onclick="acknowledgeLocalMessage(${i})">
@@ -2714,13 +2790,28 @@
             `).join('');
         }
 
-        async function replyToCloudMessage(messageId) {
+        async function replyToCloudMessage(encodedMessageId) {
+            const messageId = decodeURIComponent(String(encodedMessageId || ''));
+            if (!messageId) return;
+
             const replyText = prompt('اكتب رد الإدارة أو ملاحظة الاعتماد:');
             if (replyText === null || !replyText.trim()) return;
-            if (!cloudStorage) return;
+
+            if (!cloudStorage) initCloudStorage();
 
             try {
-                await cloudStorage.supervisorReplyToMessage(messageId, replyText.trim());
+                if (cloudStorage && typeof cloudStorage.supervisorReplyToMessage === 'function') {
+                    await cloudStorage.supervisorReplyToMessage(messageId, replyText.trim());
+                } else if (cloudClient) {
+                    const { error } = await cloudClient
+                        .from('staff_messages')
+                        .update({ reply_body: replyText.trim() })
+                        .eq('id', messageId);
+                    if (error) throw error;
+                } else {
+                    throw new Error('تعذر الاتصال بالسحابة لإرسال الرد.');
+                }
+
                 alert('تم إرسال الرد واعتماد الرسالة بنجاح.');
                 await loadAdminInboxMessages();
             } catch (err) {
@@ -2728,12 +2819,27 @@
             }
         }
 
-        async function deleteCloudMessage(messageId) {
+        async function deleteCloudMessage(encodedMessageId) {
+            const messageId = decodeURIComponent(String(encodedMessageId || ''));
+            if (!messageId) return;
+
             if (!confirm('هل أنت متأكد من حذف هذه الرسالة نهائياً؟')) return;
-            if (!cloudStorage) return;
+
+            if (!cloudStorage) initCloudStorage();
 
             try {
-                await cloudStorage.deleteStaffMessage(messageId);
+                if (cloudStorage && typeof cloudStorage.deleteStaffMessage === 'function') {
+                    await cloudStorage.deleteStaffMessage(messageId);
+                } else if (cloudClient) {
+                    const { error } = await cloudClient
+                        .from('staff_messages')
+                        .delete()
+                        .eq('id', messageId);
+                    if (error) throw error;
+                } else {
+                    throw new Error('تعذر الاتصال بالسحابة لحذف الرسالة.');
+                }
+
                 await loadAdminInboxMessages();
                 alert('تم حذف الرسالة بنجاح.');
             } catch (err) {
