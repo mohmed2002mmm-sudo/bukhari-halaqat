@@ -486,6 +486,10 @@
                     <input type="text" id="new-student-phone" class="form-control" placeholder="مثال: 9665XXXXXXXX">
                 </div>
                 <div class="form-group">
+                    <label>الجنسية</label>
+                    <input type="text" id="new-student-nationality" class="form-control" placeholder="مثال: سعودي">
+                </div>
+                <div class="form-group">
                     <label>المرحلة الدراسية</label>
                     <select id="new-student-grade" class="form-control">
                         <option value="">-- اختر المرحلة الدراسية --</option>
@@ -503,13 +507,13 @@
                         <option value="ثالث ثانوي">ثالث ثانوي</option>
                     </select>
                 </div>
+            </div>
+
+            <div class="grid-2">
                 <div class="form-group">
                     <label>تاريخ الميلاد</label>
                     <input type="date" id="new-student-birth" class="form-control">
                 </div>
-            </div>
-
-            <div class="grid-2">
                 <div class="form-group">
                     <label>حالة الطالب</label>
                     <select id="new-student-status" class="form-control">
@@ -532,12 +536,14 @@
 
             <div class="excel-hint">
                 <strong>ترتيب أعمدة ملف الإكسل المطلوب:</strong>
-                <strong>A</strong>: اسم الطالب |
-                <strong>B</strong>: الحلقة |
-                <strong>C</strong>: رقم ولي الأمر |
-                <strong>D</strong>: المرحلة الدراسية |
-                <strong>E</strong>: (غير مستخدم) |
-                <strong>F</strong>: تاريخ الميلاد
+                <strong>A</strong>: الهوية |
+                <strong>B</strong>: اسم الطالب |
+                <strong>C</strong>: الحلقة |
+                <strong>D</strong>: رقم ولي الأمر |
+                <strong>E</strong>: الجنسية |
+                <strong>F</strong>: المرحلة الدراسية |
+                <strong>G</strong>: تاريخ الميلاد |
+                <strong>H</strong>: حالة الطالب
             </div>
         </div>
 
@@ -611,6 +617,7 @@
                             <th>اسم الطالب</th>
                             <th>الحلقة</th>
                             <th>رقم ولي الأمر</th>
+                            <th>الجنسية</th>
                             <th>المرحلة الدراسية</th>
                             <th>تاريخ الميلاد</th>
                             <th>الحالة</th>
@@ -619,7 +626,7 @@
                         </tr>
                     </thead>
                     <tbody id="students-management-body">
-                        <tr><td colspan="9" style="text-align: center; color: var(--gray);">يرجى اختيار الحلقة أو البحث لعرض بيانات الطلاب.</td></tr>
+                        <tr><td colspan="10" style="text-align: center; color: var(--gray);">يرجى اختيار الحلقة أو البحث لعرض بيانات الطلاب.</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -638,6 +645,12 @@
                         <input type="text" id="edit-student-phone" class="form-control">
                     </div>
                     <div class="form-group">
+                        <label>الجنسية</label>
+                        <input type="text" id="edit-student-nationality" class="form-control" placeholder="مثال: سعودي">
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="form-group">
                         <label>المرحلة الدراسية</label>
                         <select id="edit-student-grade" class="form-control">
                             <option value="">-- اختر المرحلة الدراسية --</option>
@@ -655,12 +668,12 @@
                             <option value="ثالث ثانوي">ثالث ثانوي</option>
                         </select>
                     </div>
-                </div>
-                <div class="grid-3">
                     <div class="form-group">
                         <label>تاريخ الميلاد</label>
                         <input type="date" id="edit-student-birth" class="form-control">
                     </div>
+                </div>
+                <div class="grid-2">
                     <div class="form-group">
                         <label>حالة الطالب</label>
                         <select id="edit-student-status" class="form-control">
@@ -1061,13 +1074,24 @@
             if (!cloudClient) return false;
             try {
                 const todayKey = getLocalDateKey();
-                const [{ data: halaqatRows, error: hErr }, { data: studentsRows, error: sErr }, { data: todayAttRows }] = await Promise.all([
+
+                let studentsRes = await cloudClient
+                    .from('students')
+                    .select('id, full_name, halaqa_id, guardian_phone, nationality, academic_stage, birth_date, is_paid, points, status_color');
+
+                if (studentsRes.error) {
+                    studentsRes = await cloudClient
+                        .from('students')
+                        .select('id, full_name, halaqa_id, guardian_phone, academic_stage, birth_date, is_paid, points, status_color');
+                }
+
+                const [{ data: halaqatRows, error: hErr }, { data: todayAttRows }] = await Promise.all([
                     cloudClient.from('halaqat').select('id, name').order('name', { ascending: true }),
-                    cloudClient.from('students').select('id, full_name, halaqa_id, guardian_phone, academic_stage, birth_date, is_paid, points, status_color'),
                     cloudClient.from('attendance').select('person_id, status').eq('person_type', 'student').eq('record_date', todayKey)
                 ]);
                 if (hErr) throw hErr;
-                if (sErr) throw sErr;
+                if (studentsRes.error) throw studentsRes.error;
+                const studentsRows = studentsRes.data || [];
 
                 const todayStatusByStudentId = {};
                 (todayAttRows || []).forEach(r => {
@@ -1102,6 +1126,7 @@
                                 id: s.id,
                                 name: s.full_name,
                                 parentPhone: s.guardian_phone || prevSt.parentPhone || '',
+                                nationality: s.nationality || prevSt.nationality || '',
                                 grade: s.academic_stage || prevSt.grade || '',
                                 birthDate: s.birth_date || prevSt.birthDate || '',
                                 attendanceStatus: cloudTodayStatus || prevSt.attendanceStatus || 'حاضر',
@@ -1303,10 +1328,11 @@
             }
         }
 
-        async function insertStudentToCloud({ studentId, name, halaqaId, phone, grade, birthDate, status }) {
+        async function insertStudentToCloud({ studentId, name, halaqaId, phone, nationality, grade, birthDate, status }) {
             const cleanId = String(studentId || '').trim();
             const cleanBirth = formatBirthDateValue(birthDate) || null;
             const cleanPhone = String(phone || '').trim() || null;
+            const cleanNationality = String(nationality || '').trim() || null;
             const cleanGrade = String(grade || '').trim() || null;
             const statusColor = statusToCloudColor(status);
 
@@ -1321,11 +1347,12 @@
                     throw new Error(`رقم الهوية (${cleanId}) مسجل مسبقاً لطالب آخر.`);
                 }
 
-                const insertPayload = {
+                const insertPayloadWithNationality = {
                     id: cleanId,
                     full_name: name,
                     halaqa_id: halaqaId,
                     guardian_phone: cleanPhone,
+                    nationality: cleanNationality,
                     academic_stage: cleanGrade,
                     birth_date: cleanBirth,
                     is_paid: false,
@@ -1333,11 +1360,32 @@
                     status_color: statusColor
                 };
 
-                const { data, error } = await cloudClient
+                let { data, error } = await cloudClient
                     .from('students')
-                    .insert([insertPayload])
+                    .insert([insertPayloadWithNationality])
                     .select('id')
                     .single();
+
+                if (error && error.code !== '23505') {
+                    const insertPayload = {
+                        id: cleanId,
+                        full_name: name,
+                        halaqa_id: halaqaId,
+                        guardian_phone: cleanPhone,
+                        academic_stage: cleanGrade,
+                        birth_date: cleanBirth,
+                        is_paid: false,
+                        points: 0,
+                        status_color: statusColor
+                    };
+                    const retryNoNat = await cloudClient
+                        .from('students')
+                        .insert([insertPayload])
+                        .select('id')
+                        .single();
+                    data = retryNoNat.data;
+                    error = retryNoNat.error;
+                }
 
                 if (error) {
                     if (error.code === '23505') {
@@ -1385,7 +1433,7 @@
             return cleanId;
         }
 
-        async function createSingleStudentRecord({ studentId, name, ringName, phone, grade, birthDate, status }) {
+        async function createSingleStudentRecord({ studentId, name, ringName, phone, nationality, grade, birthDate, status }) {
             const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
             const cleanRingName = String(ringName || '').trim();
             const ring = findRingFlexible(rings, cleanRingName);
@@ -1409,6 +1457,7 @@
                     name,
                     halaqaId: ring.id,
                     phone,
+                    nationality,
                     grade,
                     birthDate: cleanBirth,
                     status: normalizedStatus
@@ -1420,6 +1469,7 @@
                 id: createdId,
                 name,
                 parentPhone: phone || '',
+                nationality: nationality || '',
                 grade: grade || '',
                 birthDate: cleanBirth || '',
                 attendanceStatus: 'حاضر',
@@ -1437,7 +1487,7 @@
                 syncToCloud(
                     'إضافة طالب',
                     getActiveAdminName(),
-                    `الهوية: ${createdId} | الطالب: ${name} | الحلقة: ${ring.name} | الحالة: ${normalizedStatus} | الجوال: ${phone || '-'} | المرحلة: ${grade || '-'} | الميلاد: ${cleanBirth || '-'}`,
+                    `الهوية: ${createdId} | الطالب: ${name} | الحلقة: ${ring.name} | الجنسية: ${nationality || '-'} | الحالة: ${normalizedStatus} | الجوال: ${phone || '-'} | المرحلة: ${grade || '-'} | الميلاد: ${cleanBirth || '-'}`,
                     { sheet: typeof SHEETS_12 !== 'undefined' ? SHEETS_12.STUDENTS : undefined }
                 );
             }
@@ -1450,6 +1500,7 @@
             const name = document.getElementById('new-student-name').value.trim();
             const ringName = document.getElementById('new-student-ring').value.trim();
             const phone = document.getElementById('new-student-phone').value.trim();
+            const nationality = document.getElementById('new-student-nationality').value.trim();
             const grade = document.getElementById('new-student-grade').value.trim();
             const birthDate = document.getElementById('new-student-birth').value.trim();
             const status = document.getElementById('new-student-status').value;
@@ -1465,6 +1516,7 @@
                     name,
                     ringName,
                     phone,
+                    nationality,
                     grade,
                     birthDate,
                     status
@@ -1473,6 +1525,7 @@
                 document.getElementById('new-student-id').value = '';
                 document.getElementById('new-student-name').value = '';
                 document.getElementById('new-student-phone').value = '';
+                document.getElementById('new-student-nationality').value = '';
                 document.getElementById('new-student-grade').value = '';
                 document.getElementById('new-student-birth').value = '';
                 document.getElementById('new-student-status').value = 'أخضر';
@@ -1494,9 +1547,11 @@
         function isHeaderRow(row) {
             const a = String(row?.[0] ?? '').trim().toLowerCase();
             const b = String(row?.[1] ?? '').trim().toLowerCase();
+            const c = String(row?.[2] ?? '').trim().toLowerCase();
             return (
-                a.includes('اسم') || a === 'name' || a === 'student' ||
-                b.includes('حلقة') || b === 'ring' || b === 'halaqa'
+                a.includes('هوية') || a.includes('الهوية') || a === 'id' || a === 'identity' ||
+                b.includes('اسم') || b === 'name' || b === 'student' ||
+                c.includes('حلقة') || c === 'ring' || c === 'halaqa'
             );
         }
 
@@ -1532,33 +1587,38 @@
                     const row = rows[i];
                     if (!Array.isArray(row)) continue;
 
-                    const colA = String(row[0] ?? '').trim();
-                    const colB = String(row[1] ?? '').trim();
-                    const colC = String(row[2] ?? '').trim();
-                    const colD = String(row[3] ?? '').trim();
-                    const colF = row[5];
+                    // الترتيب: A الهوية | B اسم الطالب | C الحلقة | D رقم ولي الأمر | E الجنسية | F المرحلة الدراسية | G تاريخ الميلاد | H حالة الطالب
+                    const colA = String(row[0] ?? '').trim(); // الهوية
+                    const colB = String(row[1] ?? '').trim(); // اسم الطالب
+                    const colC = String(row[2] ?? '').trim(); // الحلقة
+                    const colD = String(row[3] ?? '').trim(); // رقم ولي الأمر
+                    const colE = String(row[4] ?? '').trim(); // الجنسية
+                    const colF = String(row[5] ?? '').trim(); // المرحلة الدراسية
+                    const colG = row[6];                      // تاريخ الميلاد
+                    const colH = String(row[7] ?? '').trim(); // حالة الطالب
 
-                    if (!colA && !colB && !colC && !colD && !colF) continue;
+                    if (!colA && !colB && !colC && !colD && !colE && !colF && !colG && !colH) continue;
                     if (i === 0 && isHeaderRow(row)) continue;
 
-                    if (!colA || !colB) {
+                    if (!colB || !colC) {
                         skippedReasons.push(`صف ${i + 1}: نقص اسم الطالب أو اسم الحلقة.`);
                         continue;
                     }
 
                     try {
                         await createSingleStudentRecord({
-                            studentId: generateUniqueStudentId(),
-                            name: colA,
-                            ringName: colB,
-                            phone: colC,
-                            grade: colD,
-                            birthDate: colF,
-                            status: 'أخضر'
+                            studentId: colA || generateUniqueStudentId(),
+                            name: colB,
+                            ringName: colC,
+                            phone: colD,
+                            nationality: colE,
+                            grade: colF,
+                            birthDate: colG,
+                            status: colH || 'أخضر'
                         });
                         addedCount++;
                     } catch (rowErr) {
-                        skippedReasons.push(`صف ${i + 1} (${colA}): ${rowErr?.message || 'خطأ في الإضافة'}`);
+                        skippedReasons.push(`صف ${i + 1} (${colB}): ${rowErr?.message || 'خطأ في الإضافة'}`);
                     }
                 }
 
@@ -1785,6 +1845,7 @@
                     <td><strong>${escapeHtml(st.name || '')}</strong></td>
                     <td>${escapeHtml(ringName || '-')}</td>
                     <td>${escapeHtml(st.parentPhone || '-')}</td>
+                    <td>${escapeHtml(st.nationality || '-')}</td>
                     <td>${escapeHtml(st.grade || '-')}</td>
                     <td>${escapeHtml(st.birthDate || '-')}</td>
                     <td>${escapeHtml(statusLabel)}</td>
@@ -1820,7 +1881,7 @@
             cancelStudentEdit();
 
             if (!ringName) {
-                tbody.innerHTML = `<tr><td colspan="9" style="text-align: center; color: var(--gray);">يرجى اختيار الحلقة أو البحث لعرض بيانات الطلاب.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="10" style="text-align: center; color: var(--gray);">يرجى اختيار الحلقة أو البحث لعرض بيانات الطلاب.</td></tr>`;
                 return;
             }
 
@@ -1829,7 +1890,7 @@
             const students = (ring && Array.isArray(ring.studentsData)) ? ring.studentsData : [];
 
             if (students.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="9" style="text-align: center; color: var(--gray);">لا يوجد طلاب في هذه الحلقة.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="10" style="text-align: center; color: var(--gray);">لا يوجد طلاب في هذه الحلقة.</td></tr>`;
                 return;
             }
 
@@ -1847,7 +1908,7 @@
                 if (selectedRing) {
                     loadStudentsManagementTable();
                 } else {
-                    tbody.innerHTML = `<tr><td colspan="9" style="text-align: center; color: var(--gray);">يرجى كتابة اسم الطالب أو رقم هويته للبحث.</td></tr>`;
+                    tbody.innerHTML = `<tr><td colspan="10" style="text-align: center; color: var(--gray);">يرجى كتابة اسم الطالب أو رقم هويته للبحث.</td></tr>`;
                 }
                 return;
             }
@@ -1864,14 +1925,15 @@
                     const nameMatch = normalizeArabicText(st.name || '').includes(normQuery);
                     const idMatch = String(st.id || '').toLowerCase().includes(queryRaw.toLowerCase());
                     const phoneMatch = String(st.parentPhone || '').includes(queryRaw);
-                    if (nameMatch || idMatch || phoneMatch) {
+                    const natMatch = normalizeArabicText(st.nationality || '').includes(normQuery);
+                    if (nameMatch || idMatch || phoneMatch || natMatch) {
                         matches.push({ ringName: r.name, st, idx });
                     }
                 });
             });
 
             if (matches.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="9" style="text-align: center; color: var(--gray);">لا توجد نتائج مطابقة للبحث (${escapeHtml(queryRaw)}).</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="10" style="text-align: center; color: var(--gray);">لا توجد نتائج مطابقة للبحث (${escapeHtml(queryRaw)}).</td></tr>`;
                 return;
             }
 
@@ -1942,6 +2004,7 @@
             document.getElementById('edit-student-id-label').textContent = `${st.id || '-'} (${ringName})`;
             document.getElementById('edit-student-name').value = st.name || '';
             document.getElementById('edit-student-phone').value = st.parentPhone || '';
+            document.getElementById('edit-student-nationality').value = st.nationality || '';
             document.getElementById('edit-student-grade').value = st.grade || '';
             document.getElementById('edit-student-birth').value = formatBirthDateValue(st.birthDate || '');
             document.getElementById('edit-student-status').value = normalizeStudentStatus(st.status);
@@ -1965,6 +2028,7 @@
 
             const name = document.getElementById('edit-student-name').value.trim();
             const phone = document.getElementById('edit-student-phone').value.trim();
+            const nationality = document.getElementById('edit-student-nationality').value.trim();
             const grade = document.getElementById('edit-student-grade').value.trim();
             const birthDate = formatBirthDateValue(document.getElementById('edit-student-birth').value.trim()) || null;
             const status = normalizeStudentStatus(document.getElementById('edit-student-status').value);
@@ -1980,17 +2044,36 @@
             if (!entry) return;
 
             if (cloudClient && entry.student.id) {
-                const { error } = await cloudClient
+                const updatePayload = {
+                    full_name: name,
+                    guardian_phone: phone || null,
+                    nationality: nationality || null,
+                    academic_stage: grade || null,
+                    birth_date: birthDate,
+                    is_paid: paid,
+                    status_color: statusToCloudColor(status)
+                };
+
+                let { error } = await cloudClient
                     .from('students')
-                    .update({
+                    .update(updatePayload)
+                    .eq('id', entry.student.id);
+
+                if (error) {
+                    const fallbackPayload = {
                         full_name: name,
                         guardian_phone: phone || null,
                         academic_stage: grade || null,
                         birth_date: birthDate,
                         is_paid: paid,
                         status_color: statusToCloudColor(status)
-                    })
-                    .eq('id', entry.student.id);
+                    };
+                    const retry = await cloudClient
+                        .from('students')
+                        .update(fallbackPayload)
+                        .eq('id', entry.student.id);
+                    error = retry.error;
+                }
 
                 if (error) {
                     alert(error.message || 'تعذر تحديث بيانات الطالب في السحابة.');
@@ -2000,6 +2083,7 @@
 
             entry.student.name = name;
             entry.student.parentPhone = phone;
+            entry.student.nationality = nationality;
             entry.student.grade = grade;
             entry.student.birthDate = birthDate || '';
             entry.student.status = status;
@@ -2561,6 +2645,7 @@
                         'اسم الطالب': st.name || '',
                         'الحلقة': r.name || '',
                         'رقم ولي الأمر': st.parentPhone || '',
+                        'الجنسية': st.nationality || '',
                         'المرحلة الدراسية': st.grade || '',
                         'تاريخ الميلاد': st.birthDate || '',
                         'حالة الطالب': normalizeStudentStatus(st.status),
@@ -2578,6 +2663,7 @@
                 'اسم الطالب': '',
                 'الحلقة': '',
                 'رقم ولي الأمر': '',
+                'الجنسية': '',
                 'المرحلة الدراسية': '',
                 'تاريخ الميلاد': '',
                 'حالة الطالب': '',
