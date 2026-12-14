@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
     <title>بوابة الإداري - مجمع الإمام البخاري القرآني بأبها</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -18,34 +18,44 @@
             --gray: #6c757d;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
-        body { background-color: #f0f2f5; color: var(--dark); min-height: 100vh; display: flex; flex-direction: column; }
-body {
-    position: relative;
-    z-index: 0;
-}
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        body {
+            background-color: #f0f2f5;
+            color: var(--dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 0;
+        }
 
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background-image: url('لوقو البخاري.jpeg');
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: min(460px, 75vw);
-    opacity: 0.08;
-    pointer-events: none;
-    z-index: -1;
-}
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: url('لوقو البخاري.jpeg');
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: min(460px, 75vw);
+            opacity: 0.08;
+            pointer-events: none;
+            z-index: -1;
+        }
 
-.header-logo-img {
-    width: 44px;
-    height: 44px;
-    object-fit: contain;
-    background-color: #ffffff;
-    border-radius: 10px;
-    padding: 3px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.18);
-}
+        .header-logo-img {
+            width: 44px;
+            height: 44px;
+            object-fit: contain;
+            background-color: #ffffff;
+            border-radius: 10px;
+            padding: 3px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+            flex-shrink: 0;
+        }
         
         header {
             background-color: var(--primary);
@@ -55,6 +65,12 @@ body::before {
             justify-content: space-between;
             align-items: center;
             box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 100%;
+        }
+        .logo-area, .user-panel, .container {
+            box-sizing: border-box;
+            max-width: 100%;
         }
         .logo-area h1 { font-size: 1.3rem; display: flex; align-items: center; gap: 10px; }
         .user-panel { display: flex; align-items: center; gap: 15px; }
@@ -73,7 +89,9 @@ body::before {
             transition: 0.2s;
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 8px;
+            max-width: 100%;
         }
         .btn:hover:not(:disabled) { opacity: 0.9; transform: translateY(-1px); }
         .btn:disabled { opacity: 0.65; cursor: not-allowed; }
@@ -89,6 +107,9 @@ body::before {
             padding: 22px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.05);
             margin-bottom: 20px;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
         }
         .card h3 {
             color: var(--primary);
@@ -99,12 +120,15 @@ body::before {
             display: flex;
             align-items: center;
             gap: 8px;
+            flex-wrap: wrap;
         }
 
-        .form-group { margin-bottom: 15px; text-align: right; }
+        .form-group { margin-bottom: 15px; text-align: right; width: 100%; min-width: 0; }
         .form-group label { display: block; margin-bottom: 6px; font-weight: 600; color: var(--dark); font-size: 0.95rem; }
         .form-control {
             width: 100%;
+            max-width: 100%;
+            min-width: 0;
             padding: 10px 14px;
             border: 2px solid #e9ecef;
             border-radius: 8px;
@@ -114,30 +138,46 @@ body::before {
         .form-control:focus { border-color: var(--secondary); outline: none; }
 
         .points-manual-input {
-            max-width: 140px;
+            max-width: 130px;
             padding: 7px 10px;
             font-size: 0.9rem;
         }
 
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
-        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
-        @media(max-width: 768px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+        .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; width: 100%; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; width: 100%; }
 
         .stats-box {
             background: var(--accent);
             color: var(--primary);
-            padding: 15px;
+            padding: 14px;
             border-radius: 10px;
             text-align: center;
             font-weight: 700;
-            font-size: 1.05rem;
+            font-size: 1rem;
             margin-bottom: 15px;
+            width: 100%;
+            max-width: 100%;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            line-height: 1.6;
         }
 
-        .table-wrap { width: 100%; overflow-x: auto; }
-        .data-table { width: 100%; border-collapse: collapse; margin-top: 10px; min-width: 760px; }
-        .data-table th, .data-table td { padding: 12px; text-align: right; border-bottom: 1px solid #dee2e6; font-size: 0.9rem; vertical-align: middle; }
-        .data-table th { background-color: #f1f3f5; color: var(--primary); }
+        .table-wrap {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            display: block;
+        }
+        .data-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        .data-table th, .data-table td {
+            padding: 11px 12px;
+            text-align: right;
+            border-bottom: 1px solid #dee2e6;
+            font-size: 0.9rem;
+            vertical-align: middle;
+        }
+        .data-table th { background-color: #f1f3f5; color: var(--primary); white-space: nowrap; }
 
         .actions-cell { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 
@@ -164,6 +204,7 @@ body::before {
             display: inline-flex;
             align-items: center;
             gap: 5px;
+            white-space: nowrap;
         }
         .whatsapp-btn.disabled {
             background-color: #adb5bd;
@@ -180,6 +221,9 @@ body::before {
             font-size: 0.85rem;
             color: var(--gray);
             line-height: 1.7;
+            width: 100%;
+            max-width: 100%;
+            word-wrap: break-word;
         }
 
         .edit-box {
@@ -187,7 +231,9 @@ body::before {
             background: #f8faf9;
             border: 2px solid var(--accent);
             border-radius: 12px;
-            padding: 18px;
+            padding: 16px;
+            width: 100%;
+            max-width: 100%;
         }
         .edit-box h4 {
             color: var(--primary);
@@ -196,6 +242,7 @@ body::before {
             display: flex;
             align-items: center;
             gap: 8px;
+            flex-wrap: wrap;
         }
 
         .term-reset-note {
@@ -207,79 +254,106 @@ body::before {
 
         .search-bar-row {
             display: flex;
-            gap: 10px;
+            gap: 8px;
             flex-wrap: wrap;
             align-items: center;
             margin-bottom: 12px;
+            width: 100%;
+            max-width: 100%;
         }
         .search-bar-row .form-control {
-            flex: 1;
-            min-width: 220px;
+            flex: 1 1 200px;
+            min-width: 0;
         }
 
-        html, body {
-    max-width: 100%;
-    overflow-x: hidden;
-}
+        @media (max-width: 768px) {
+            .grid-2, .grid-3 {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 10px;
+            }
 
-header {
-    box-sizing: border-box;
-    max-width: 100%;
-}
+            header {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                gap: 10px;
+                padding: 12px 14px;
+            }
 
-.logo-area,
-.user-panel,
-.container {
-    box-sizing: border-box;
-    max-width: 100%;
-}
+            .logo-area {
+                width: 100%;
+            }
 
-@media (max-width: 768px) {
-    header {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        padding: 12px 14px;
-    }
+            .logo-area h1 {
+                font-size: 0.98rem;
+                line-height: 1.45;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                flex-wrap: wrap;
+                word-break: break-word;
+            }
 
-    .logo-area {
-        width: 100%;
-    }
+            .header-logo-img {
+                width: 34px;
+                height: 34px;
+            }
 
-    .logo-area h1 {
-        font-size: 1rem;
-        line-height: 1.45;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        flex-wrap: wrap;
-        word-break: break-word;
-    }
+            .user-panel {
+                width: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 8px;
+                flex-wrap: wrap;
+            }
 
-    .header-logo-img {
-        width: 34px;
-        height: 34px;
-        flex-shrink: 0;
-        object-fit: contain;
-    }
+            .container {
+                width: 100%;
+                max-width: 100%;
+                padding: 10px;
+                margin: 12px auto;
+            }
 
-    .user-panel {
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        flex-wrap: wrap;
-    }
+            .card {
+                padding: 14px;
+                border-radius: 12px;
+                margin-bottom: 14px;
+            }
 
-    .container {
-        width: 100%;
-        max-width: 100%;
-        padding: 12px;
-    }
-}
+            .card h3 {
+                font-size: 1.05rem;
+            }
+
+            .stats-box {
+                padding: 11px 10px;
+                font-size: 0.9rem;
+                margin-bottom: 10px;
+            }
+
+            .btn {
+                font-size: 0.88rem;
+                padding: 9px 12px;
+            }
+
+            .search-bar-row .form-control {
+                flex: 1 1 100%;
+                width: 100%;
+            }
+
+            .data-table th, .data-table td {
+                padding: 8px 9px;
+                font-size: 0.84rem;
+                white-space: nowrap;
+            }
+
+            .points-manual-input {
+                max-width: 105px;
+                padding: 6px 8px;
+                font-size: 0.85rem;
+            }
+        }
     </style>
 
 <!-- تحميل مكتبة SheetJS لقراءة ملفات Excel ومكتبة Supabase والملف السحابي -->
@@ -307,14 +381,14 @@ header {
         <!-- تسجيل حضور وغياب الإداري -->
         <div class="card">
             <h3><i class="fa-solid fa-fingerprint"></i> تسجيل حضور وغياب الإداري (الأحد - الأربعاء)</h3>
-            <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
                 <button type="button" id="admin-present-btn" class="btn" onclick="markAdminAttendance('present')">
                     <i class="fa-solid fa-user-check"></i> تسجيل حضور
                 </button>
                 <button type="button" id="admin-absent-btn" class="btn btn-danger" onclick="markAdminAttendance('absent')">
                     <i class="fa-solid fa-user-xmark"></i> تسجيل غياب
                 </button>
-                <span id="admin-attendance-status" style="font-weight: 700; color: var(--secondary);"></span>
+                <span id="admin-attendance-status" style="font-weight: 700; color: var(--secondary); font-size: 0.92rem;"></span>
             </div>
         </div>
 
@@ -377,7 +451,7 @@ header {
                 </div>
             </div>
 
-            <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
                 <button type="button" class="btn" onclick="addStudentToRing()">
                     <i class="fa-solid fa-plus"></i> حفظ الطالب
                 </button>
@@ -408,7 +482,10 @@ header {
                 </select>
             </div>
 
-            <div class="stats-box" id="payment-stats-box">نسبة التسديد: 0% | المسددون: 0 | غير المسددين: 0</div>
+            <div class="grid-2">
+                <div class="stats-box" id="daily-attendance-stats-box">نسبة حضور الطلاب اليوم: 0% | نسبة غياب الطلاب اليوم: 0%</div>
+                <div class="stats-box" id="payment-stats-box">نسبة التسديد: 0% | المسددون: 0 | غير المسددين: 0</div>
+            </div>
 
             <div class="table-wrap">
                 <table class="data-table">
@@ -446,7 +523,7 @@ header {
                 <div class="form-group">
                     <label>بحث عن بيانات طالب</label>
                     <div class="search-bar-row">
-                        <input type="text" id="students-data-search-input" class="form-control" placeholder="ابحث باسم الطالب أو رقم الهوية أو رقم ولي الأمر..." onkeydown="if(event.key==='Enter'){event.preventDefault();searchStudentsData();}">
+                        <input type="text" id="students-data-search-input" class="form-control" placeholder="ابحث بالاسم أو الهوية أو الجوال..." onkeydown="if(event.key==='Enter'){event.preventDefault();searchStudentsData();}">
                         <button type="button" class="btn btn-info" onclick="searchStudentsData()">
                             <i class="fa-solid fa-magnifying-glass"></i> بحث
                         </button>
@@ -674,19 +751,21 @@ header {
         <!-- رسائل المعلمين والمشرفين والرد عليها وحذفها -->
         <div class="card">
             <h3><i class="fa-solid fa-envelope"></i> رسائل المعلمين والمشرفين والرد عليها</h3>
-            <table class="data-table">
-                <thead>
-                    <tr>
-                        <th>المرسل</th>
-                        <th>العنوان / الحلقة</th>
-                        <th>نص الرسالة</th>
-                        <th>الإجراءات</th>
-                    </tr>
-                </thead>
-                <tbody id="admin-inbox-body">
-                    <tr><td colspan="4" style="text-align: center; color: var(--gray);">لا توجد رسائل واردة حالياً.</td></tr>
-                </tbody>
-            </table>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>المرسل</th>
+                            <th>العنوان / الحلقة</th>
+                            <th>نص الرسالة</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-inbox-body">
+                        <tr><td colspan="4" style="text-align: center; color: var(--gray);">لا توجد رسائل واردة حالياً.</td></tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
 
         <!-- بداية ترم جديد -->
@@ -712,8 +791,8 @@ header {
             if (window.supabaseClient) return window.supabaseClient;
 
             const cfg = window.BUKHARI_SUPABASE_CONFIG || {};
-            const url = cfg.url || localStorage.getItem('bukhari_supabase_url') || '';
-            const anonKey = cfg.anonKey || localStorage.getItem('bukhari_supabase_anon_key') || '';
+            const url = cfg.url || window.SUPABASE_URL || localStorage.getItem('bukhari_supabase_url') || '';
+            const anonKey = cfg.anonKey || window.SUPABASE_ANON_KEY || localStorage.getItem('bukhari_supabase_anon_key') || '';
 
             if (url && anonKey && window.supabase && typeof window.supabase.createClient === 'function') {
                 window.bukhariSupabase = window.supabase.createClient(url, anonKey);
@@ -746,7 +825,7 @@ header {
 
         function getWeekBounds() {
             const now = new Date();
-            const dayOfWeek = now.getDay(); // الأحد = 0
+            const dayOfWeek = now.getDay();
             const start = new Date(now);
             start.setDate(now.getDate() - dayOfWeek);
             const end = new Date(start);
@@ -755,7 +834,6 @@ header {
             return { weekStart: fmt(start), weekEnd: fmt(end) };
         }
 
-        // حصر أيام العمل على الأحد (0)، الاثنين (1)، الثلاثاء (2)، والأربعاء (3)
         function isAdminWorkingDay(dateObj = new Date()) {
             const day = dateObj.getDay();
             return day === 0 || day === 1 || day === 2 || day === 3;
@@ -895,6 +973,14 @@ header {
             return 'present';
         }
 
+        function codeToArAttendance(code) {
+            const c = String(code || '').trim().toLowerCase();
+            if (c === 'absent') return 'غائب';
+            if (c === 'late') return 'متأخر';
+            if (c === 'excused') return 'غائب بعذر';
+            return 'حاضر';
+        }
+
         function getActiveAdminName() {
             return sessionStorage.getItem('current_user_name') || localStorage.getItem('current_user_name') || 'الإداري';
         }
@@ -902,12 +988,21 @@ header {
         async function syncRingsAndStudentsFromCloud() {
             if (!cloudStorage || !cloudClient) return false;
             try {
-                const [{ data: halaqatRows, error: hErr }, { data: studentsRows, error: sErr }] = await Promise.all([
+                const todayKey = getLocalDateKey();
+                const [{ data: halaqatRows, error: hErr }, { data: studentsRows, error: sErr }, { data: todayAttRows }] = await Promise.all([
                     cloudClient.from('halaqat').select('id, name').order('name', { ascending: true }),
-                    cloudClient.from('students').select('id, full_name, halaqa_id, guardian_phone, academic_stage, birth_date, points, status_color')
+                    cloudClient.from('students').select('id, full_name, halaqa_id, guardian_phone, academic_stage, birth_date, is_paid, points, status_color'),
+                    cloudClient.from('attendance').select('person_id, status').eq('person_type', 'student').eq('record_date', todayKey)
                 ]);
                 if (hErr) throw hErr;
                 if (sErr) throw sErr;
+
+                const todayStatusByStudentId = {};
+                (todayAttRows || []).forEach(r => {
+                    if (r.person_id) {
+                        todayStatusByStudentId[String(r.person_id)] = codeToArAttendance(r.status);
+                    }
+                });
 
                 const existingRings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
                 const prevById = {};
@@ -928,17 +1023,20 @@ header {
                         .filter(s => String(s.halaqa_id || '') === String(h.id))
                         .map(s => {
                             const prevSt = prevStById[String(s.id)] || prevStByName[String(s.full_name)] || {};
+                            const cloudTodayStatus = todayStatusByStudentId[String(s.id)];
+                            const isPaidVal = (typeof s.is_paid === 'boolean') ? s.is_paid : Boolean(prevSt.paid);
                             return {
+                                ...prevSt,
                                 id: s.id,
                                 name: s.full_name,
                                 parentPhone: s.guardian_phone || prevSt.parentPhone || '',
                                 grade: s.academic_stage || prevSt.grade || '',
                                 birthDate: s.birth_date || prevSt.birthDate || '',
-                                attendanceStatus: prevSt.attendanceStatus || 'حاضر',
+                                attendanceStatus: cloudTodayStatus || prevSt.attendanceStatus || 'حاضر',
                                 presentDays: Number(prevSt.presentDays || 0),
                                 absentDays: Number(prevSt.absentDays || 0),
-                                lastAttendanceDate: prevSt.lastAttendanceDate || '',
-                                paid: Boolean(prevSt.paid),
+                                lastAttendanceDate: cloudTodayStatus ? todayKey : (prevSt.lastAttendanceDate || ''),
+                                paid: isPaidVal,
                                 points: Number(s.points ?? prevSt.points ?? 0),
                                 status: s.status_color ? cloudColorToArStatus(s.status_color) : (prevSt.status || 'أخضر')
                             };
@@ -1073,6 +1171,8 @@ header {
 
             await syncRingsAndStudentsFromCloud();
             populateRingDropdowns();
+            updatePaymentStatsBox('');
+            await updateDailyAttendanceStatsBox('');
             await checkAdminAttendanceState();
             await loadWeeklySelectionsHistory();
             await loadAdminInboxMessages();
@@ -1107,6 +1207,9 @@ header {
         function refreshActiveViewsForRing(ringName) {
             if (document.getElementById('attendance-ring-select').value === ringName) {
                 loadStudentsForAttendance();
+            } else {
+                updatePaymentStatsBox(document.getElementById('attendance-ring-select').value);
+                updateDailyAttendanceStatsBox(document.getElementById('attendance-ring-select').value);
             }
             const searchQuery = (document.getElementById('students-data-search-input')?.value || '').trim();
             if (searchQuery) {
@@ -1145,6 +1248,7 @@ header {
                     guardian_phone: cleanPhone,
                     academic_stage: cleanGrade,
                     birth_date: cleanBirth,
+                    is_paid: false,
                     points: 0,
                     status_color: statusColor
                 };
@@ -1159,13 +1263,13 @@ header {
                     if (error.code === '23505') {
                         throw new Error(`رقم الهوية (${cleanId}) مكرر في قاعدة البيانات.`);
                     }
-                    // في حال كان عمود id في قاعدة البيانات ترقيماً تلقائياً (bigint/uuid) أو لا يقبل بعض الأعمدة الاختيارية
                     const autoIdPayload = {
                         full_name: name,
                         halaqa_id: halaqaId,
                         guardian_phone: cleanPhone,
                         academic_stage: cleanGrade,
                         birth_date: cleanBirth,
+                        is_paid: false,
                         points: 0,
                         status_color: statusColor
                     };
@@ -1348,12 +1452,11 @@ header {
                     const row = rows[i];
                     if (!Array.isArray(row)) continue;
 
-                    const colA = String(row[0] ?? '').trim(); // A: اسم الطالب
-                    const colB = String(row[1] ?? '').trim(); // B: الحلقة
-                    const colC = String(row[2] ?? '').trim(); // C: رقم ولي الأمر
-                    const colD = String(row[3] ?? '').trim(); // D: المرحلة الدراسية
-                    // العمود E (row[4]) متروك حسب التحديد
-                    const colF = row[5];                        // F: تاريخ الميلاد
+                    const colA = String(row[0] ?? '').trim();
+                    const colB = String(row[1] ?? '').trim();
+                    const colC = String(row[2] ?? '').trim();
+                    const colD = String(row[3] ?? '').trim();
+                    const colF = row[5];
 
                     if (!colA && !colB && !colC && !colD && !colF) continue;
                     if (i === 0 && isHeaderRow(row)) continue;
@@ -1381,6 +1484,7 @@ header {
 
                 const attRing = document.getElementById('attendance-ring-select').value;
                 if (attRing) loadStudentsForAttendance();
+                else updatePaymentStatsBox('');
 
                 const dataRing = document.getElementById('students-data-ring-select').value;
                 if (dataRing) loadStudentsManagementTable();
@@ -1403,23 +1507,113 @@ header {
             }
         }
 
+        function formatPctNumber(num) {
+            const rounded = Number(num.toFixed(1));
+            return Number.isInteger(rounded) ? String(rounded) : String(rounded);
+        }
+
+        // تحديث نسبة التسديد بدقة (للحلقة المختارة أو الإجمالي العام عند عدم اختيار حلقة)
         function updatePaymentStatsBox(ringName) {
             const box = document.getElementById('payment-stats-box');
             if (!box) return;
 
             const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
-            const ring = rings.find(r => r.name === ringName);
-            const students = (ring && Array.isArray(ring.studentsData)) ? ring.studentsData : [];
+            let students = [];
+            let scopeLabel = '';
+
+            if (ringName) {
+                const ring = findRingFlexible(rings, ringName);
+                students = (ring && Array.isArray(ring.studentsData)) ? ring.studentsData : [];
+                scopeLabel = ` (${ring?.name || ringName})`;
+            } else {
+                rings.forEach(r => {
+                    if (r && Array.isArray(r.studentsData)) {
+                        students = students.concat(r.studentsData);
+                    }
+                });
+                scopeLabel = students.length > 0 ? ' (الكل)' : '';
+            }
 
             if (students.length === 0) {
-                box.innerHTML = 'نسبة التسديد: 0% | المسددون: 0 | غير المسددين: 0';
+                box.innerHTML = `نسبة التسديد${escapeHtml(scopeLabel)}: 0% | المسددون: 0 | غير المسددين: 0`;
                 return;
             }
 
             const paidCount = students.filter(s => Boolean(s.paid)).length;
             const unpaidCount = students.length - paidCount;
-            const pct = Math.round((paidCount / students.length) * 100);
-            box.innerHTML = `نسبة التسديد: <strong>${pct}%</strong> | المسددون: <strong>${paidCount}</strong> | غير المسددين: <strong>${unpaidCount}</strong>`;
+            const pct = formatPctNumber((paidCount / students.length) * 100);
+            box.innerHTML = `نسبة التسديد${escapeHtml(scopeLabel)}: <strong>${pct}%</strong> | المسددون: <strong>${paidCount}</strong> | غير المسددين: <strong>${unpaidCount}</strong>`;
+        }
+
+        // تحديث نسبة حضور وغياب الطلاب اليومية (ليوم todayKey فقط)
+        async function updateDailyAttendanceStatsBox(ringName) {
+            const box = document.getElementById('daily-attendance-stats-box');
+            if (!box) return;
+
+            const todayKey = getLocalDateKey();
+            const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
+            const selectedRing = ringName ? findRingFlexible(rings, ringName) : null;
+            const scopeLabel = selectedRing ? ` (${selectedRing.name})` : '';
+
+            if (cloudClient) {
+                try {
+                    let query = cloudClient
+                        .from('attendance')
+                        .select('status')
+                        .eq('person_type', 'student')
+                        .eq('record_date', todayKey);
+
+                    if (selectedRing && selectedRing.id) {
+                        query = query.eq('halaqa_id', selectedRing.id);
+                    }
+
+                    const { data: todayRows, error } = await query;
+                    if (!error && Array.isArray(todayRows)) {
+                        const total = todayRows.length;
+                        const absentCount = todayRows.filter(r => String(r.status || '').trim().toLowerCase() === 'absent').length;
+                        const presentCount = total - absentCount;
+                        const presentPct = total > 0 ? formatPctNumber((presentCount / total) * 100) : '0';
+                        const absentPct = total > 0 ? formatPctNumber((absentCount / total) * 100) : '0';
+                        box.innerHTML = `نسبة حضور الطلاب اليوم${escapeHtml(scopeLabel)}: <strong>${presentPct}%</strong> | نسبة غياب الطلاب اليوم: <strong>${absentPct}%</strong>`;
+                        return;
+                    }
+                } catch {}
+            }
+
+            const logs = JSON.parse(localStorage.getItem('mamma_student_attendance') || '[]');
+            const todayLogs = logs.filter(item =>
+                String(item.date || '').trim() === todayKey &&
+                (!selectedRing || String(item.ringName || '').trim() === selectedRing.name)
+            );
+
+            let presentCount = 0;
+            let absentCount = 0;
+
+            if (todayLogs.length > 0) {
+                const latestByStudent = {};
+                todayLogs.forEach(item => {
+                    const key = `${item.ringName || ''}_${item.studentName || ''}`;
+                    if (!latestByStudent[key]) latestByStudent[key] = item.status;
+                });
+                Object.values(latestByStudent).forEach(st => {
+                    if (st === 'غائب' || st === 'غياب' || String(st).toLowerCase() === 'absent') absentCount++;
+                    else presentCount++;
+                });
+            } else {
+                const targetRings = selectedRing ? [selectedRing] : rings;
+                targetRings.forEach(r => {
+                    (r?.studentsData || []).forEach(st => {
+                        if (String(st.lastAttendanceDate || '').trim() !== todayKey) return;
+                        if (st.attendanceStatus === 'غائب') absentCount++;
+                        else presentCount++;
+                    });
+                });
+            }
+
+            const total = presentCount + absentCount;
+            const presentPct = total > 0 ? formatPctNumber((presentCount / total) * 100) : '0';
+            const absentPct = total > 0 ? formatPctNumber((absentCount / total) * 100) : '0';
+            box.innerHTML = `نسبة حضور الطلاب اليوم${escapeHtml(scopeLabel)}: <strong>${presentPct}%</strong> | نسبة غياب الطلاب اليوم: <strong>${absentPct}%</strong>`;
         }
 
         function buildWhatsappMessageForStudent(studentName, status) {
@@ -1449,10 +1643,11 @@ header {
             waLinkEl.href = `https://wa.me/${phoneDigits}?text=${encodedMsg}`;
         }
 
-        function loadStudentsForAttendance() {
+        async function loadStudentsForAttendance() {
             const ringName = document.getElementById('attendance-ring-select').value;
             const tbody = document.getElementById('attendance-students-body');
             updatePaymentStatsBox(ringName);
+            await updateDailyAttendanceStatsBox(ringName);
 
             if (!ringName) {
                 tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: var(--gray);">يرجى اختيار الحلقة لعرض الطلاب المضافين.</td></tr>`;
@@ -1460,7 +1655,7 @@ header {
             }
 
             const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
-            const ring = rings.find(r => r.name === ringName);
+            const ring = findRingFlexible(rings, ringName);
             const students = (ring && Array.isArray(ring.studentsData)) ? ring.studentsData : [];
 
             if (students.length === 0) {
@@ -1552,7 +1747,7 @@ header {
             }
 
             const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
-            const ring = rings.find(r => r.name === ringName);
+            const ring = findRingFlexible(rings, ringName);
             const students = (ring && Array.isArray(ring.studentsData)) ? ring.studentsData : [];
 
             if (students.length === 0) {
@@ -1560,7 +1755,7 @@ header {
                 return;
             }
 
-            const entries = students.map((st, idx) => ({ ringName, st, idx }));
+            const entries = students.map((st, idx) => ({ ringName: ring.name, st, idx }));
             renderStudentsManagementRows(entries);
         }
 
@@ -1612,7 +1807,7 @@ header {
         }
 
         function findStudentEntry(rings, ringName, studentId, idx) {
-            const ring = rings.find(r => r.name === ringName);
+            const ring = findRingFlexible(rings, ringName);
             if (!ring || !Array.isArray(ring.studentsData)) return null;
 
             let studentIdx = -1;
@@ -1627,16 +1822,30 @@ header {
             return { ring, student: ring.studentsData[studentIdx], studentIdx };
         }
 
-        function updateStudentPaymentStatus(encodedRing, encodedId, idx, nextVal) {
+        async function updateStudentPaymentStatus(encodedRing, encodedId, idx, nextVal) {
             const ringName = decodeURIComponent(encodedRing);
             const studentId = decodeURIComponent(encodedId);
             const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
             const entry = findStudentEntry(rings, ringName, studentId, idx);
             if (!entry) return;
 
-            entry.student.paid = (nextVal === 'paid');
+            const nextPaid = (nextVal === 'paid');
+            entry.student.paid = nextPaid;
             localStorage.setItem('mamma_rings', JSON.stringify(rings));
-            updatePaymentStatsBox(ringName);
+
+            const attRingSel = document.getElementById('attendance-ring-select');
+            updatePaymentStatsBox(attRingSel ? attRingSel.value : ringName);
+
+            if (cloudClient && entry.student.id) {
+                try {
+                    await cloudClient
+                        .from('students')
+                        .update({ is_paid: nextPaid })
+                        .eq('id', entry.student.id);
+                } catch (err) {
+                    console.warn('تعذر تحديث حالة السداد في السحابة:', err);
+                }
+            }
         }
 
         function openEditStudentForm(encodedRing, encodedId, idx) {
@@ -1700,6 +1909,7 @@ header {
                         guardian_phone: phone || null,
                         academic_stage: grade || null,
                         birth_date: birthDate,
+                        is_paid: paid,
                         status_color: statusToCloudColor(status)
                     })
                     .eq('id', entry.student.id);
@@ -1720,7 +1930,8 @@ header {
             localStorage.setItem('mamma_rings', JSON.stringify(rings));
             cancelStudentEdit();
             refreshActiveViewsForRing(ringName);
-            updatePaymentStatsBox(ringName);
+            const attRingSel = document.getElementById('attendance-ring-select');
+            updatePaymentStatsBox(attRingSel ? attRingSel.value : ringName);
             alert('تم حفظ تعديلات الطالب بنجاح.');
         }
 
@@ -1846,7 +2057,7 @@ header {
                             min="0"
                             step="1"
                             class="form-control points-manual-input"
-                            placeholder="أدخل النقاط"
+                            placeholder="إضافة"
                             onkeydown="handleManualPointsKeydown(event, this, '${encodedRing}', '${encodedKey}', ${idx}, 'add')"
                             onchange="applyManualPointsInput(this, '${encodedRing}', '${encodedKey}', ${idx}, 'add')"
                         >
@@ -1857,7 +2068,7 @@ header {
                             min="0"
                             step="1"
                             class="form-control points-manual-input"
-                            placeholder="أدخل الخصم"
+                            placeholder="خصم"
                             onkeydown="handleManualPointsKeydown(event, this, '${encodedRing}', '${encodedKey}', ${idx}, 'subtract')"
                             onchange="applyManualPointsInput(this, '${encodedRing}', '${encodedKey}', ${idx}, 'subtract')"
                         >
@@ -2326,16 +2537,17 @@ header {
                     const uniqueIds = [...new Set(studentIds)];
                     const { error } = await cloudClient
                         .from('students')
-                        .update({ points: 0 })
+                        .update({ points: 0, is_paid: false })
                         .in('id', uniqueIds);
 
                     if (error) {
-                        console.warn('تعذر تصفير نقاط الطلاب في السحابة:', error);
+                        console.warn('تعذر تصفير نقاط الطلاب وحالة السداد في السحابة:', error);
                     }
                 }
 
                 const attRing = document.getElementById('attendance-ring-select').value;
                 updatePaymentStatsBox(attRing);
+                await updateDailyAttendanceStatsBox(attRing);
                 if (attRing) loadStudentsForAttendance();
 
                 const dataRing = document.getElementById('students-data-ring-select').value;
@@ -2369,7 +2581,7 @@ header {
             }
 
             const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
-            const ring = rings.find(r => r.name === ringName);
+            const ring = findRingFlexible(rings, ringName);
             if (!ring || !Array.isArray(ring.studentsData) || ring.studentsData.length === 0) {
                 alert('لا توجد بيانات طلاب لحفظها.');
                 return;
@@ -2418,7 +2630,7 @@ header {
                 }
 
                 logs.unshift({
-                    ringName: ringName,
+                    ringName: ring.name,
                     studentName: st.name,
                     status: status,
                     date: today
@@ -2428,12 +2640,13 @@ header {
 
             localStorage.setItem('mamma_rings', JSON.stringify(rings));
             localStorage.setItem('mamma_student_attendance', JSON.stringify(logs.slice(0, 1000)));
+            await updateDailyAttendanceStatsBox(ring.name);
 
             if (typeof syncToCloud === 'function') {
                 syncToCloud(
                     'تحضير غياب طلاب',
                     getActiveAdminName(),
-                    `الحلقة: ${ringName} | التاريخ: ${today} | ${summary.join(' - ')}`,
+                    `الحلقة: ${ring.name} | التاريخ: ${today} | ${summary.join(' - ')}`,
                     { sheet: typeof SHEETS_12 !== 'undefined' ? SHEETS_12.ATTENDANCE : undefined }
                 );
             }
