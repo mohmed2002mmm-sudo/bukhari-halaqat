@@ -280,6 +280,23 @@ function createBukhariStorage(supabaseClient) {
     };
   }
 
+  async function adminListStaffAttendance(fromDate = null) {
+    await requireRole(['admin']);
+    let query = supabaseClient
+      .from('attendance')
+      .select('id, record_date, person_id, status, created_at')
+      .eq('person_type', 'staff')
+      .order('record_date', { ascending: false });
+
+    if (fromDate && isValidDateString(fromDate)) {
+      query = query.gte('record_date', fromDate.trim());
+    }
+
+    const { data, error } = await query;
+    if (error) throw error;
+    return data || [];
+  }
+
   async function supervisorListStudents() {
     await requireRole(['supervisor']);
     const { data, error } = await supabaseClient
@@ -348,8 +365,8 @@ function createBukhariStorage(supabaseClient) {
   }
 
   async function supervisorAdjustPoints({ studentId, pointsDelta, reason = '' }) {
-    const profile = await requireRole(['supervisor']);
-    const cleanStudentId = cleanText(studentId);
+    const profile = await requireRole(['supervisor', 'admin']);
+    const cleanStudentId = cleanText(String(studentId || ''));
     const delta = Number(pointsDelta);
 
     if (!cleanStudentId || !Number.isInteger(delta) || delta === 0) {
@@ -371,8 +388,49 @@ function createBukhariStorage(supabaseClient) {
     return data;
   }
 
+  async function supervisorSetStudentPoints({ studentId, targetPoints, reason = 'تحديث نقاط الطالب' }) {
+    await requireRole(['supervisor', 'admin']);
+    const cleanStudentId = cleanText(String(studentId || ''));
+    const nextPoints = Math.max(0, Math.round(Number(targetPoints || 0)));
+
+    if (!cleanStudentId) {
+      throw new Error('معرف الطالب مطلوب لحفظ النقاط');
+    }
+
+    const { data: currentRow, error: readErr } = await supabaseClient
+      .from('students')
+      .select('id, points')
+      .eq('id', cleanStudentId)
+      .maybeSingle();
+
+    if (readErr) throw readErr;
+
+    const currentPoints = Number(currentRow?.points || 0);
+    const delta = nextPoints - currentPoints;
+
+    const { data: updatedRows, error: updErr } = await supabaseClient
+      .from('students')
+      .update({ points: nextPoints })
+      .eq('id', cleanStudentId)
+      .select('id, points');
+
+    if (updErr || !updatedRows || updatedRows.length === 0) {
+      if (delta !== 0) {
+        await supervisorAdjustPoints({
+          studentId: cleanStudentId,
+          pointsDelta: delta,
+          reason,
+        });
+      } else if (updErr) {
+        throw updErr;
+      }
+    }
+
+    return nextPoints;
+  }
+
   async function supervisorAddSelection({ selectionType, halaqaId = null, studentId = null, periodDate = null, notes = '' }) {
-    const profile = await requireRole(['supervisor']);
+    const profile = await requireRole(['supervisor', 'admin']);
 
     if (!isValidSelectionType(selectionType)) {
       throw new Error('نوع الاختيار غير صحيح');
@@ -387,7 +445,7 @@ function createBukhariStorage(supabaseClient) {
       .insert({
         selection_type: selectionType,
         halaqa_id: halaqaId ? Number(halaqaId) : null,
-        student_id: studentId ? cleanText(studentId) : null,
+        student_id: studentId ? cleanText(String(studentId)) : null,
         period_date: dateVal,
         notes: cleanText(notes) || null,
         selected_by: profile.user_id,
@@ -397,6 +455,24 @@ function createBukhariStorage(supabaseClient) {
 
     if (error) throw error;
     return data;
+  }
+
+  async function listWeeklySelections({ selectionType = null, limit = 50 } = {}) {
+    await getCurrentStaffProfile();
+    let query = supabaseClient
+      .from('weekly_selections')
+      .select('id, selection_type, halaqa_id, student_id, period_date, notes, created_at')
+      .order('period_date', { ascending: false })
+      .order('created_at', { ascending: false })
+      .limit(limit);
+
+    if (selectionType && isValidSelectionType(selectionType)) {
+      query = query.eq('selection_type', selectionType);
+    }
+
+    const { data, error } = await query;
+    if (error) throw error;
+    return data || [];
   }
 
   async function supervisorMarkStudentAttendance({ studentId, halaqaId = null, status, recordDate = null, guardianMessage = '' }) {
@@ -458,18 +534,43 @@ function createBukhariStorage(supabaseClient) {
   }
 
   async function supervisorListStaffMessages() {
-    await requireRole(['supervisor']);
+    await requireRole(['supervisor', 'admin']);
     const { data, error } = await supabaseClient
       .from('teacher_messages')
       .select('id, teacher_user_id, sender_role, subject, message_body, reply_body, replied_at, created_at')
       .order('created_at', { ascending: false });
 
     if (error) throw error;
-    return data || [];
+    const rows = data || [];
+
+    try {
+      const userIds = [...new Set(rows.map((r) => r.teacher_user_id).filter(Boolean))];
+      if (userIds.length > 0) {
+        const { data: profiles } = await supabaseClient
+          .from('staff_profiles')
+          .select('user_id, full_name')
+          .in('user_id', userIds);
+
+        const namesMap = {};
+        (profiles || []).forEach((p) => {
+          namesMap[p.user_id] = p.full_name;
+        });
+
+        return rows.map((r) => ({
+          ...r,
+          sender_name: namesMap[r.teacher_user_id] || r.subject || 'موظف',
+        }));
+      }
+    } catch {}
+
+    return rows.map((r) => ({
+      ...r,
+      sender_name: r.subject || 'موظف',
+    }));
   }
 
   async function supervisorReplyToMessage(messageId, replyBody) {
-    const profile = await requireRole(['supervisor']);
+    const profile = await requireRole(['supervisor', 'admin']);
     const cleanReply = cleanText(replyBody);
 
     if (!messageId || !cleanReply) {
@@ -489,6 +590,19 @@ function createBukhariStorage(supabaseClient) {
 
     if (error) throw error;
     return data;
+  }
+
+  async function deleteStaffMessage(messageId) {
+    await requireRole(['supervisor', 'admin']);
+    if (!messageId) throw new Error('معرف الرسالة مطلوب');
+
+    const { error } = await supabaseClient
+      .from('teacher_messages')
+      .delete()
+      .eq('id', Number(messageId));
+
+    if (error) throw error;
+    return true;
   }
 
   async function supervisorGetStudentProgressStats() {
@@ -592,6 +706,24 @@ function createBukhariStorage(supabaseClient) {
     };
   }
 
+  async function getTodayOwnStaffAttendance(recordDate = null) {
+    const profile = await getCurrentStaffProfile();
+    const dateVal = recordDate && isValidDateString(recordDate)
+      ? recordDate
+      : new Date().toISOString().split('T')[0];
+
+    const { data, error } = await supabaseClient
+      .from('attendance')
+      .select('id, record_date, status, created_at')
+      .eq('person_type', 'staff')
+      .eq('person_id', profile.staff_id)
+      .eq('record_date', dateVal)
+      .maybeSingle();
+
+    if (error) throw error;
+    return data || null;
+  }
+
   async function recordOwnStaffAttendance(status, recordDate = null) {
     const profile = await getCurrentStaffProfile();
     if (!isValidAttendanceStatus(status)) {
@@ -669,19 +801,26 @@ function createBukhariStorage(supabaseClient) {
     adminUpdateHalaqa,
     adminDeleteHalaqa,
     adminGetSummaryStats,
+    adminListStaffAttendance,
     supervisorListStudents,
     supervisorAddStudent,
     supervisorDeleteStudent,
     supervisorAdjustPoints,
+    supervisorSetStudentPoints,
     supervisorAddSelection,
+    listWeeklySelections,
     supervisorMarkStudentAttendance,
     supervisorListStaffMessages,
+    supervisorListInboxMessages: supervisorListStaffMessages,
     supervisorReplyToMessage,
+    supervisorReplyAndApproveMessage: supervisorReplyToMessage,
+    deleteStaffMessage,
     supervisorGetStudentProgressStats,
     supervisorResetCycleWithPoints,
     monitorListHalaqat,
     monitorGetHalaqaStudents,
     teacherGetMyHalaqaAndStudents,
+    getTodayOwnStaffAttendance,
     recordOwnStaffAttendance,
     sendMessageToAdministration,
     listMySentMessages,
