@@ -18,6 +18,11 @@
             --gray: #6c757d;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
         body { background-color: #f0f2f5; color: var(--dark); min-height: 100vh; display: flex; flex-direction: column; }
 
         header {
@@ -28,6 +33,8 @@
             justify-content: space-between;
             align-items: center;
             box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 100%;
         }
         .logo-area h1 { font-size: 1.3rem; display: flex; align-items: center; gap: 10px; }
         .user-panel { display: flex; align-items: center; gap: 15px; }
@@ -47,6 +54,7 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
+            max-width: 100%;
         }
         .btn:hover:not(:disabled) { opacity: 0.9; transform: translateY(-1px); }
         .btn:disabled { opacity: 0.65; cursor: not-allowed; }
@@ -62,6 +70,9 @@
             padding: 22px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.05);
             margin-bottom: 20px;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
         }
         .card h3 {
             color: var(--primary);
@@ -72,6 +83,7 @@
             display: flex;
             align-items: center;
             gap: 8px;
+            flex-wrap: wrap;
         }
         .card-header-flex {
             display: flex;
@@ -89,10 +101,12 @@
             padding-bottom: 0;
         }
 
-        .form-group { margin-bottom: 15px; text-align: right; }
+        .form-group { margin-bottom: 15px; text-align: right; width: 100%; min-width: 0; }
         .form-group label { display: block; margin-bottom: 6px; font-weight: 600; color: var(--dark); font-size: 0.95rem; }
         .form-control {
             width: 100%;
+            max-width: 100%;
+            min-width: 0;
             padding: 10px 14px;
             border: 2px solid #e9ecef;
             border-radius: 8px;
@@ -100,9 +114,9 @@
         }
         .form-control:focus { border-color: var(--secondary); outline: none; }
 
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
-        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
-        @media(max-width: 768px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+        .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; width: 100%; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; width: 100%; }
+        @media(max-width: 768px) { .grid-2, .grid-3 { grid-template-columns: minmax(0, 1fr); } }
 
         .stats-box {
             background: var(--accent);
@@ -113,6 +127,17 @@
             font-weight: 700;
             font-size: 1.05rem;
             margin-bottom: 15px;
+            width: 100%;
+            max-width: 100%;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .table-wrap {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
         }
 
         .data-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
@@ -125,70 +150,76 @@
         .badge-gray { background-color: var(--gray); color: white; }
         .badge-red { background-color: var(--danger); color: white; }
 
-        .view-section { display: none; }
-        html, body {
-    max-width: 100%;
-    overflow-x: hidden;
-}
+        .view-section { display: none; width: 100%; max-width: 100%; }
 
-header {
-    box-sizing: border-box;
-    max-width: 100%;
-}
+        .logo-area,
+        .user-panel,
+        .container {
+            box-sizing: border-box;
+            max-width: 100%;
+        }
 
-.logo-area,
-.user-panel,
-.container {
-    box-sizing: border-box;
-    max-width: 100%;
-}
+        @media (max-width: 768px) {
+            header {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                gap: 10px;
+                padding: 12px 14px;
+            }
 
-@media (max-width: 768px) {
-    header {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        padding: 12px 14px;
-    }
+            .logo-area {
+                width: 100%;
+            }
 
-    .logo-area {
-        width: 100%;
-    }
+            .logo-area h1 {
+                font-size: 1rem;
+                line-height: 1.45;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                flex-wrap: wrap;
+                word-break: break-word;
+            }
 
-    .logo-area h1 {
-        font-size: 1rem;
-        line-height: 1.45;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        flex-wrap: wrap;
-        word-break: break-word;
-    }
+            .header-logo-img {
+                width: 34px;
+                height: 34px;
+                flex-shrink: 0;
+                object-fit: contain;
+            }
 
-    .header-logo-img {
-        width: 34px;
-        height: 34px;
-        flex-shrink: 0;
-        object-fit: contain;
-    }
+            .user-panel {
+                width: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 8px;
+                flex-wrap: wrap;
+            }
 
-    .user-panel {
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        flex-wrap: wrap;
-    }
+            .container {
+                width: 100%;
+                max-width: 100%;
+                padding: 12px;
+                margin: 12px auto;
+            }
 
-    .container {
-        width: 100%;
-        max-width: 100%;
-        padding: 12px;
-    }
-}
+            .card {
+                padding: 14px;
+            }
+
+            .stats-box {
+                padding: 12px;
+                font-size: 0.92rem;
+            }
+
+            .data-table th, .data-table td {
+                padding: 8px 10px;
+                font-size: 0.85rem;
+            }
+        }
     </style>
 
 <!-- تحميل مكتبة Supabase والملف السحابي -->
@@ -211,10 +242,10 @@ header {
     <div class="container">
 
         <div id="section-manager" class="view-section">
-            <!-- نسب الحضور والغياب للطلاب والمعلمين والموظفين -->
+            <!-- نسب الحضور والغياب اليومية للطلاب والمعلمين والموظفين -->
             <div class="grid-2">
-                <div class="stats-box" id="students-attendance-box">نسبة حضور الطلاب: 0% | نسبة غياب الطلاب: 0%</div>
-                <div class="stats-box" id="employees-attendance-box">نسبة حضور المعلمين والموظفين: 0% | حضور: 0 | غياب: 0</div>
+                <div class="stats-box" id="students-attendance-box">نسبة حضور الطلاب اليوم: 0% | نسبة غياب الطلاب اليوم: 0%</div>
+                <div class="stats-box" id="employees-attendance-box">نسبة حضور المعلمين والموظفين اليوم: 0% | حضور: 0 | غياب: 0</div>
             </div>
 
             <!-- تسجيل الحضور والانصراف للمدير العام / الأدمن -->
@@ -226,7 +257,7 @@ header {
                     </button>
                     <span id="manager-start-time" style="font-weight: 700; color: var(--secondary);"></span>
 
-                    <button type="button" id="manager-end-btn" class="btn btn-warning" onclick="markManagerShift('end')" style="margin-right: auto;">
+                    <button type="button" id="manager-end-btn" class="btn btn-warning" onclick="markManagerShift('end')">
                         <i class="fa-solid fa-flag-checkered"></i> تسجيل نهاية الدوام
                     </button>
                     <span id="manager-end-time" style="font-weight: 700; color: var(--danger);"></span>
@@ -241,20 +272,22 @@ header {
                         <i class="fa-solid fa-calendar-plus"></i> بداية شهر جديد
                     </button>
                 </div>
-                <table class="data-table">
-                    <thead>
-                        <tr>
-                            <th>اسم الموظف / المعلم</th>
-                            <th>الدور</th>
-                            <th>عدد مرات الحضور</th>
-                            <th>عدد مرات الغياب</th>
-                            <th>نسبة الحضور</th>
-                        </tr>
-                    </thead>
-                    <tbody id="employees-attendance-counts-body">
-                        <tr><td colspan="5" style="text-align: center; color: var(--gray);">لا توجد بيانات حضور أو غياب حالياً.</td></tr>
-                    </tbody>
-                </table>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>اسم الموظف / المعلم</th>
+                                <th>الدور</th>
+                                <th>عدد مرات الحضور</th>
+                                <th>عدد مرات الغياب</th>
+                                <th>نسبة الحضور</th>
+                            </tr>
+                        </thead>
+                        <tbody id="employees-attendance-counts-body">
+                            <tr><td colspan="5" style="text-align: center; color: var(--gray);">لا توجد بيانات حضور أو غياب حالياً.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
 
             <!-- التميز الأسبوعي: الحلقة المثالية وفارس الحلقات والتجويد -->
@@ -265,37 +298,41 @@ header {
                     <div class="stats-box" id="weekly-knight-box">فارس الحلقات: لم يحدد بعد</div>
                     <div class="stats-box" id="weekly-tajweed-box">حلقة التجويد: لم تحدد بعد</div>
                 </div>
-                <table class="data-table">
-                    <thead>
-                        <tr>
-                            <th>الفئة</th>
-                            <th>الحلقة</th>
-                            <th>الطالب</th>
-                            <th>التاريخ</th>
-                        </tr>
-                    </thead>
-                    <tbody id="weekly-selections-manager-body">
-                        <tr><td colspan="4" style="text-align: center; color: var(--gray);">لا توجد اختيارات أسبوعية مسجلة حالياً.</td></tr>
-                    </tbody>
-                </table>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>الفئة</th>
+                                <th>الحلقة</th>
+                                <th>الطالب</th>
+                                <th>التاريخ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="weekly-selections-manager-body">
+                            <tr><td colspan="4" style="text-align: center; color: var(--gray);">لا توجد اختيارات أسبوعية مسجلة حالياً.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
 
             <!-- الرسائل المرسلة من المعلمين والرد عليها وحذفها -->
             <div class="card">
                 <h3><i class="fa-solid fa-envelope-open-text"></i> الرسائل المرسلة من المعلمين</h3>
-                <table class="data-table">
-                    <thead>
-                        <tr>
-                            <th>اسم المعلم</th>
-                            <th>نص الرسالة</th>
-                            <th>الوقت / التاريخ</th>
-                            <th>الإجراءات</th>
-                        </tr>
-                    </thead>
-                    <tbody id="teachers-messages-manager-body">
-                        <tr><td colspan="4" style="text-align: center; color: var(--gray);">لا توجد رسائل مرسلة من المعلمين حالياً.</td></tr>
-                    </tbody>
-                </table>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>اسم المعلم</th>
+                                <th>نص الرسالة</th>
+                                <th>الوقت / التاريخ</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teachers-messages-manager-body">
+                            <tr><td colspan="4" style="text-align: center; color: var(--gray);">لا توجد رسائل مرسلة من المعلمين حالياً.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
 
             <!-- جدول إدارة الموظفين والمعلمين وتعديل بياناتهم -->
@@ -331,18 +368,20 @@ header {
                 <hr style="margin: 20px 0; border: 0; border-top: 1px solid #dee2e6;">
 
                 <h4 style="color: var(--primary); margin-bottom: 10px; font-size: 1rem;">قائمة الموظفين المسجلين في النظام:</h4>
-                <table class="data-table">
-                    <thead>
-                        <tr>
-                            <th>الاسم الشخصي</th>
-                            <th>اسم المستخدم</th>
-                            <th>كلمة المرور</th>
-                            <th>الحالة / الدور</th>
-                            <th>الإجراءات</th>
-                        </tr>
-                    </thead>
-                    <tbody id="employees-table-body"></tbody>
-                </table>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>الاسم الشخصي</th>
+                                <th>اسم المستخدم</th>
+                                <th>كلمة المرور</th>
+                                <th>الحالة / الدور</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="employees-table-body"></tbody>
+                    </table>
+                </div>
             </div>
 
             <!-- إدارة حلقات المجمع وإضافة وتعديل بياناتها وربطها بالشيخ -->
@@ -364,16 +403,18 @@ header {
                 <hr style="margin: 20px 0; border: 0; border-top: 1px solid #dee2e6;">
 
                 <h4 style="color: var(--primary); margin-bottom: 10px; font-size: 1rem;">قائمة الحلقات في المجمع:</h4>
-                <table class="data-table">
-                    <thead>
-                        <tr>
-                            <th>اسم الحلقة</th>
-                            <th>المعلم المسؤول</th>
-                            <th>الخيارات والإجراءات</th>
-                        </tr>
-                    </thead>
-                    <tbody id="rings-table-body"></tbody>
-                </table>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>اسم الحلقة</th>
+                                <th>المعلم المسؤول</th>
+                                <th>الخيارات والإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rings-table-body"></tbody>
+                    </table>
+                </div>
             </div>
         </div>
 
@@ -751,63 +792,73 @@ header {
         function getRings() { return JSON.parse(localStorage.getItem('mamma_rings') || '[]'); }
         function saveRings(rings) { localStorage.setItem('mamma_rings', JSON.stringify(rings)); }
 
+        // حساب نسبة حضور وغياب الطلاب اليومية (ليوم todayKey فقط)
         async function updateStudentsAttendanceStats() {
             const box = document.getElementById('students-attendance-box');
             if (!box) return;
 
-            if (cloudStorage) {
+            const todayKey = getLocalDateKey();
+
+            if (cloudClient) {
                 try {
-                    const stats = await cloudStorage.adminGetSummaryStats();
-                    const absentRate = Number(stats.studentAbsenceRate || 0);
-                    const presentRate = Number(Math.max(0, 100 - absentRate).toFixed(1));
-                    box.innerHTML = `نسبة حضور الطلاب: <strong>${presentRate}%</strong> | نسبة غياب الطلاب: <strong>${absentRate}%</strong>`;
-                    return;
+                    const { data: todayStudentRows, error } = await cloudClient
+                        .from('attendance')
+                        .select('status')
+                        .eq('person_type', 'student')
+                        .eq('record_date', todayKey);
+
+                    if (!error && Array.isArray(todayStudentRows)) {
+                        const total = todayStudentRows.length;
+                        const absentCount = todayStudentRows.filter(r => String(r.status || '').trim().toLowerCase() === 'absent').length;
+                        const presentCount = total - absentCount;
+                        const presentPct = total > 0 ? Math.round((presentCount / total) * 100) : 0;
+                        const absentPct = total > 0 ? Math.round((absentCount / total) * 100) : 0;
+                        box.innerHTML = `نسبة حضور الطلاب اليوم: <strong>${presentPct}%</strong> | نسبة غياب الطلاب اليوم: <strong>${absentPct}%</strong>`;
+                        return;
+                    }
                 } catch {}
             }
 
             const rings = getRings();
             const studentAttendanceLogs = JSON.parse(localStorage.getItem('mamma_student_attendance') || localStorage.getItem('mamma_attendance_logs') || '[]');
+            const todayLogs = studentAttendanceLogs.filter(item => String(item.date || '').trim() === todayKey);
 
             let presentCount = 0;
             let absentCount = 0;
 
-            if (studentAttendanceLogs.length > 0) {
-                studentAttendanceLogs.forEach(item => {
+            if (todayLogs.length > 0) {
+                todayLogs.forEach(item => {
                     const st = String(item.status || item.state || '').trim();
-                    if (st === 'غائب' || st === 'غياب') absentCount++;
+                    if (st === 'غائب' || st === 'غياب' || st.toLowerCase() === 'absent') absentCount++;
                     else presentCount++;
                 });
             } else {
                 rings.forEach(ring => {
                     (ring.studentsData || []).forEach(st => {
-                        const p = Number(st.presentDays || 0);
-                        const a = Number(st.absentDays || 0);
-                        if (p > 0 || a > 0) {
-                            presentCount += p;
-                            absentCount += a;
-                        } else {
-                            const statusVal = String(st.attendanceStatus || '').trim();
-                            if (statusVal === 'غائب' || statusVal === 'غياب') absentCount++;
-                            else if (statusVal === 'حاضر' || statusVal === 'متأخر') presentCount++;
-                        }
+                        if (String(st.lastAttendanceDate || '').trim() !== todayKey) return;
+                        const statusVal = String(st.attendanceStatus || '').trim();
+                        if (statusVal === 'غائب' || statusVal === 'غياب') absentCount++;
+                        else if (statusVal === 'حاضر' || statusVal === 'متأخر' || statusVal === 'غائب بعذر') presentCount++;
                     });
                 });
             }
 
             const total = presentCount + absentCount;
             if (total === 0) {
-                box.innerHTML = 'نسبة حضور الطلاب: 0% | نسبة غياب الطلاب: 0%';
+                box.innerHTML = 'نسبة حضور الطلاب اليوم: 0% | نسبة غياب الطلاب اليوم: 0%';
                 return;
             }
 
             const presentPct = Math.round((presentCount / total) * 100);
             const absentPct = Math.round((absentCount / total) * 100);
-            box.innerHTML = `نسبة حضور الطلاب: <strong>${presentPct}%</strong> (${presentCount}) | نسبة غياب الطلاب: <strong>${absentPct}%</strong> (${absentCount})`;
+            box.innerHTML = `نسبة حضور الطلاب اليوم: <strong>${presentPct}%</strong> | نسبة غياب الطلاب اليوم: <strong>${absentPct}%</strong>`;
         }
 
+        // حساب نسبة حضور وغياب المعلمين والموظفين اليومية (ليوم todayKey فقط) وتحديث الجدول
         async function updateEmployeesAttendanceStatsAndTable() {
             const summaryBox = document.getElementById('employees-attendance-box');
             const tbody = document.getElementById('employees-attendance-counts-body');
+            const todayKey = getLocalDateKey();
 
             const emps = getEmployees();
             const mapByStaffId = {};
@@ -830,8 +881,8 @@ header {
                 if (name) mapByName[name] = entry;
             });
 
-            let totalPresent = 0;
-            let totalAbsent = 0;
+            let todayPresent = 0;
+            let todayAbsent = 0;
 
             if (cloudStorage) {
                 try {
@@ -844,6 +895,7 @@ header {
                         const pid = String(row.person_id || '').trim().toUpperCase();
                         const st = String(row.status || '').trim().toLowerCase();
                         const isAbsent = st === 'absent';
+                        const isToday = String(row.record_date || '').trim() === todayKey;
 
                         let target = mapByStaffId[pid] || mapByName[pid];
                         if (!target && pid) {
@@ -859,20 +911,20 @@ header {
                         }
 
                         if (isAbsent) {
-                            totalAbsent++;
+                            if (isToday) todayAbsent++;
                             if (target) target.absent++;
                         } else {
-                            totalPresent++;
+                            if (isToday) todayPresent++;
                             if (target) target.present++;
                         }
                     });
 
-                    const sum = totalPresent + totalAbsent;
-                    const presentPct = sum > 0 ? Math.round((totalPresent / sum) * 100) : 0;
-                    const absentPct = sum > 0 ? Math.round((totalAbsent / sum) * 100) : 0;
+                    const todaySum = todayPresent + todayAbsent;
+                    const presentPct = todaySum > 0 ? Math.round((todayPresent / todaySum) * 100) : 0;
+                    const absentPct = todaySum > 0 ? Math.round((todayAbsent / todaySum) * 100) : 0;
 
                     if (summaryBox) {
-                        summaryBox.innerHTML = `نسبة حضور المعلمين والموظفين: <strong>${presentPct}%</strong> | حضور: <strong>${totalPresent}</strong> | غياب: <strong>${totalAbsent}</strong> (${absentPct}%)`;
+                        summaryBox.innerHTML = `نسبة حضور المعلمين والموظفين اليوم: <strong>${presentPct}%</strong> | حضور: <strong>${todayPresent}</strong> | غياب: <strong>${todayAbsent}</strong> (${absentPct}%)`;
                     }
 
                     if (tbody) {
@@ -908,6 +960,7 @@ header {
                 const role = String(log.role || 'موظف').trim();
                 const status = String(log.status || log.state || 'حاضر').trim();
                 const isAbsent = status === 'غائب' || status === 'غياب';
+                const isToday = String(log.date || '').trim() === todayKey;
 
                 if (!mapByName[name] && name) {
                     const entry = { name, role, present: 0, absent: 0 };
@@ -916,10 +969,10 @@ header {
                 }
 
                 if (isAbsent) {
-                    totalAbsent++;
+                    if (isToday) todayAbsent++;
                     if (name && mapByName[name]) mapByName[name].absent++;
                 } else {
-                    totalPresent++;
+                    if (isToday) todayPresent++;
                     if (name && mapByName[name]) mapByName[name].present++;
                 }
             });
@@ -927,21 +980,22 @@ header {
             empAbsences.forEach(abs => {
                 const name = String(abs.name || abs.fullname || abs.employee || abs.teacher || '').trim();
                 const role = String(abs.role || 'موظف').trim();
+                const isToday = String(abs.date || '').trim() === todayKey;
                 if (!mapByName[name] && name) {
                     const entry = { name, role, present: 0, absent: 0 };
                     mapByName[name] = entry;
                     allRows.push(entry);
                 }
-                totalAbsent++;
+                if (isToday) todayAbsent++;
                 if (name && mapByName[name]) mapByName[name].absent++;
             });
 
-            const sum = totalPresent + totalAbsent;
-            const presentPct = sum > 0 ? Math.round((totalPresent / sum) * 100) : 0;
-            const absentPct = sum > 0 ? Math.round((totalAbsent / sum) * 100) : 0;
+            const todaySum = todayPresent + todayAbsent;
+            const presentPct = todaySum > 0 ? Math.round((todayPresent / todaySum) * 100) : 0;
+            const absentPct = todaySum > 0 ? Math.round((todayAbsent / todaySum) * 100) : 0;
 
             if (summaryBox) {
-                summaryBox.innerHTML = `نسبة حضور المعلمين والموظفين: <strong>${presentPct}%</strong> | حضور: <strong>${totalPresent}</strong> | غياب: <strong>${totalAbsent}</strong> (${absentPct}%)`;
+                summaryBox.innerHTML = `نسبة حضور المعلمين والموظفين اليوم: <strong>${presentPct}%</strong> | حضور: <strong>${todayPresent}</strong> | غياب: <strong>${todayAbsent}</strong> (${absentPct}%)`;
             }
 
             if (tbody) {
