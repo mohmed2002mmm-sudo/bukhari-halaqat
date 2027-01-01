@@ -121,13 +121,13 @@
             background: var(--sky-tint);
             border: 2px solid #bae6fd;
             border-radius: 16px;
-            padding: 24px 16px;
+            padding: 26px 16px;
             cursor: pointer;
             transition: 0.2s;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
             color: var(--primary);
             font-weight: 800;
             font-size: 1.08rem;
@@ -138,13 +138,8 @@
             transform: translateY(-2px);
         }
         .role-card i {
-            font-size: 2rem;
+            font-size: 2.1rem;
             color: var(--secondary);
-        }
-        .role-card span.role-desc {
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--gray);
         }
 
         .auth-panel {
@@ -264,12 +259,10 @@
                 <button type="button" class="role-card" onclick="selectLoginType('guardian')">
                     <i class="fa-solid fa-user-graduate"></i>
                     <span>تسجيل ولي أمر طالب</span>
-                    <span class="role-desc">الدخول برقم الهوية وكلمة المرور</span>
                 </button>
                 <button type="button" class="role-card" onclick="selectLoginType('staff')">
                     <i class="fa-solid fa-chalkboard-user"></i>
                     <span>تسجيل موظف</span>
-                    <span class="role-desc">الدخول برقم الهوية وكلمة المرور</span>
                 </button>
             </div>
 
@@ -349,8 +342,8 @@
 
             let selectedMode = null;
             const MAX_ATTEMPTS = 5;
-            const LOCK_1_MS = 60 * 60 * 1000;       // 1 ساعة
-            const LOCK_2_MS = 24 * 60 * 60 * 1000;  // 24 ساعة
+            const LOCK_1_MS = 60 * 60 * 1000;
+            const LOCK_2_MS = 24 * 60 * 60 * 1000;
 
             function getLockState(mode, nationalId) {
                 const key = `auth_guard_${mode || 'default'}_${String(nationalId || '').trim()}`;
