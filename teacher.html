@@ -85,11 +85,6 @@
         .btn-danger:hover:not(:disabled) { background-color: #c82333; }
         .btn-wa { background-color: #16a34a; color: #fff; padding: 6px 10px; font-size: 0.82rem; }
         .btn-wa:hover:not(:disabled) { background-color: #15803d; }
-        .btn-pts { padding: 5px 10px; font-size: 0.8rem; border-radius: 7px; }
-        .btn-pts-add { background-color: #16a34a; }
-        .btn-pts-add:hover:not(:disabled) { background-color: #15803d; }
-        .btn-pts-sub { background-color: var(--danger); }
-        .btn-pts-sub:hover:not(:disabled) { background-color: #c82333; }
 
         .card {
             background: #ffffff;
@@ -414,6 +409,12 @@
             return Math.max(0, Math.min(20, Math.round(n)));
         }
 
+        function clampNonNegInt(val) {
+            const n = Number(val);
+            if (!Number.isFinite(n) || n < 0) return 0;
+            return Math.round(n);
+        }
+
         function getSavedEvals() {
             try {
                 return JSON.parse(localStorage.getItem(EVAL_STORAGE_KEY) || '{}');
@@ -431,20 +432,22 @@
         }
 
         function computeStudentPoints(evalData) {
-            const manualAdjust = Number(evalData.manualAdjust || 0);
+            const addPts = clampNonNegInt(evalData.addPoints);
+            const subPts = clampNonNegInt(evalData.subPoints);
             const hasAny =
                 Boolean(evalData.notebook) ||
                 Boolean(evalData.quran) ||
                 Number(evalData.hifz20 || 0) > 0 ||
                 Number(evalData.murajaah20 || 0) > 0 ||
-                manualAdjust !== 0;
+                addPts > 0 ||
+                subPts > 0;
 
             if (!hasAny) return 0;
 
             let pts = 5;
             if (evalData.notebook) pts += 5;
             if (evalData.quran) pts += 5;
-            pts += manualAdjust;
+            pts = pts + addPts - subPts;
             return Math.max(0, pts);
         }
 
@@ -475,43 +478,33 @@
             return `https://wa.me/${waPhone}?text=${encodeURIComponent(text)}`;
         }
 
-        function adjustStudentPoints(rowEl, delta) {
-            if (sessionLocked || !rowEl) return;
-            const amountInput = rowEl.querySelector('.eval-pts-amount');
-            const rawAmount = amountInput ? amountInput.value.trim() : '';
-            const parsed = Number(rawAmount);
-            if (!rawAmount || !Number.isFinite(parsed) || parsed <= 0) {
-                alert('يرجى إدخال عدد نقاط صحيح أكبر من صفر يدوياً.');
-                if (amountInput) amountInput.focus();
-                return;
-            }
-            const step = Math.round(parsed);
-            const currentAdj = Number(rowEl.dataset.manualAdjust || 0);
-            const nextAdj = currentAdj + (delta > 0 ? step : -step);
-            rowEl.dataset.manualAdjust = String(nextAdj);
-            amountInput.value = '';
-            onEvalChange(rowEl);
-        }
-
         function onEvalChange(rowEl) {
             if (sessionLocked || !rowEl) return;
             const notebookCb = rowEl.querySelector('.eval-notebook');
             const quranCb = rowEl.querySelector('.eval-quran');
             const hifzInput = rowEl.querySelector('.eval-hifz-input');
             const murajaahInput = rowEl.querySelector('.eval-murajaah-input');
+            const addInput = rowEl.querySelector('.eval-add-input');
+            const subInput = rowEl.querySelector('.eval-sub-input');
             const pill = rowEl.querySelector('.points-pill');
             const ratingPill = rowEl.querySelector('.rating-pill');
             const waLink = rowEl.querySelector('.wa-send-link');
 
             const hifz20 = clampGrade20(hifzInput.value);
             const murajaah20 = clampGrade20(murajaahInput.value);
+            const addPoints = clampNonNegInt(addInput.value);
+            const subPoints = clampNonNegInt(subInput.value);
+
             hifzInput.value = String(hifz20);
             murajaahInput.value = String(murajaah20);
+            addInput.value = String(addPoints);
+            subInput.value = String(subPoints);
 
             const record = {
                 notebook: notebookCb.checked,
                 quran: quranCb.checked,
-                manualAdjust: Number(rowEl.dataset.manualAdjust || 0),
+                addPoints,
+                subPoints,
                 hifz20,
                 murajaah20
             };
@@ -534,21 +527,23 @@
             const saved = getSavedEvals()[studentKey] || {
                 notebook: false,
                 quran: false,
-                manualAdjust: 0,
+                addPoints: 0,
+                subPoints: 0,
                 hifz20: 0,
                 murajaah20: 0
             };
             const hifz20 = clampGrade20(saved.hifz20);
             const murajaah20 = clampGrade20(saved.murajaah20);
-            const manualAdjust = Number(saved.manualAdjust || 0);
-            const record = { ...saved, hifz20, murajaah20, manualAdjust };
+            const addPoints = clampNonNegInt(saved.addPoints);
+            const subPoints = clampNonNegInt(saved.subPoints);
+            const record = { ...saved, hifz20, murajaah20, addPoints, subPoints };
             const pts = computeStudentPoints(record);
             const hRating = scoreToRating(hifz20);
             const mRating = scoreToRating(murajaah20);
             const waHref = buildWhatsappHref(studentName, phone, record);
 
             return `
-                <tr data-student-key="${escapeHtml(studentKey)}" data-student-name="${escapeHtml(studentName)}" data-student-phone="${escapeHtml(phone || '')}" data-manual-adjust="${manualAdjust}">
+                <tr data-student-key="${escapeHtml(studentKey)}" data-student-name="${escapeHtml(studentName)}" data-student-phone="${escapeHtml(phone || '')}">
                     <td>
                         <strong>${escapeHtml(studentName)}</strong>
                         <div class="student-eval-box">
@@ -557,20 +552,19 @@
                             <label class="eval-chip"><input type="checkbox" class="eval-quran" ${saved.quran ? 'checked' : ''} onchange="onEvalChange(this.closest('tr'))"> القرآن (5)</label>
                         </div>
                         <div class="student-eval-box">
-                            <input type="number" min="1" step="1" class="eval-input eval-pts-amount" placeholder="رقم" aria-label="إدخال عدد النقاط يدوياً">
-                            <button type="button" class="btn btn-pts btn-pts-add" onclick="adjustStudentPoints(this.closest('tr'), 1)">
-                                <i class="fa-solid fa-plus"></i> إضافة نقاط
-                            </button>
-                            <button type="button" class="btn btn-pts btn-pts-sub" onclick="adjustStudentPoints(this.closest('tr'), -1)">
-                                <i class="fa-solid fa-minus"></i> خصم نقاط
-                            </button>
-                        </div>
-                        <div class="student-eval-box">
                             <label>الحفظ (20):
                                 <input type="number" min="0" max="20" step="1" class="eval-input eval-hifz-input" value="${hifz20}" onchange="onEvalChange(this.closest('tr'))">
                             </label>
                             <label>المراجعة (20):
                                 <input type="number" min="0" max="20" step="1" class="eval-input eval-murajaah-input" value="${murajaah20}" onchange="onEvalChange(this.closest('tr'))">
+                            </label>
+                        </div>
+                        <div class="student-eval-box">
+                            <label>الإضافة:
+                                <input type="number" min="0" step="1" class="eval-input eval-add-input" value="${addPoints}" onchange="onEvalChange(this.closest('tr'))">
+                            </label>
+                            <label>الخصم:
+                                <input type="number" min="0" step="1" class="eval-input eval-sub-input" value="${subPoints}" onchange="onEvalChange(this.closest('tr'))">
                             </label>
                         </div>
                         <div class="student-eval-box">
@@ -602,12 +596,13 @@
                 const key = row.dataset.studentKey;
                 const notebook = row.querySelector('.eval-notebook').checked;
                 const quran = row.querySelector('.eval-quran').checked;
-                const manualAdjust = Number(row.dataset.manualAdjust || 0);
+                const addPoints = clampNonNegInt(row.querySelector('.eval-add-input').value);
+                const subPoints = clampNonNegInt(row.querySelector('.eval-sub-input').value);
                 const hifz20 = clampGrade20(row.querySelector('.eval-hifz-input').value);
                 const murajaah20 = clampGrade20(row.querySelector('.eval-murajaah-input').value);
 
                 const record = {
-                    notebook, quran, manualAdjust,
+                    notebook, quran, addPoints, subPoints,
                     hifz20, murajaah20,
                     hifzRating: scoreToRating(hifz20),
                     murajaahRating: scoreToRating(murajaah20),
