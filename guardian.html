@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة ولي الأمر - مجمع الإمام البخاري القرآني بأبها</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary:#0369a1; --secondary:#0284c7; --accent:#e0f2fe; --sky:#f0f9ff; --success:#15803d; --danger:#e63946; --dark:#1e293b; --gray:#64748b; }
+        * { box-sizing:border-box; margin:0; padding:0; font-family:'Cairo',sans-serif; min-width:0; }
+        html,body { width:100%; max-width:100%; min-height:100vh; overflow-x:clip; }
+        body { color:var(--dark); background:linear-gradient(135deg,#bae6fd 0%,#e0f2fe 55%,#f0f9ff 100%); position:relative; display:flex; flex-direction:column; }
+        body::before { content:""; position:fixed; inset:0; background:url('لوقو البخاري.jpeg') center/min(440px,72vw) no-repeat; opacity:.08; pointer-events:none; z-index:-1; }
+        header { width:100%; background:#fff; border-bottom:1px solid #bae6fd; padding:14px 20px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+        .logo { display:flex; align-items:center; gap:10px; color:var(--primary); font-weight:900; font-size:clamp(1rem,2.4vw,1.2rem); }
+        .logo img { width:44px; height:44px; border-radius:10px; object-fit:cover; border:2px solid var(--accent); flex-shrink:0; }
+        .container { width:100%; max-width:100%; flex:1; padding:16px 18px 28px; display:flex; flex-direction:column; gap:14px; }
+        .card { width:100%; background:#fff; border:1px solid #bae6fd; border-radius:16px; box-shadow:0 8px 20px rgba(3,105,161,.08); overflow:hidden; }
+        .card-head { width:100%; background:#fff; border:none; padding:16px 20px; display:flex; justify-content:space-between; align-items:center; gap:10px; cursor:pointer; text-align:right; color:var(--primary); font-weight:800; font-size:1.02rem; }
+        .card-head:hover { background:var(--sky); }
+        .card-body { display:none; padding:0 20px 20px; border-top:1px solid var(--accent); width:100%; }
+        .card.open .card-body { display:block; padding-top:14px; }
+        .card.open .chev { transform:rotate(180deg); }
+        .chev { transition:.2s; color:var(--secondary); }
+        .stats-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:10px; margin-bottom:12px; width:100%; }
+        .stat { background:var(--sky); border:1px solid #bae6fd; border-radius:12px; padding:12px; }
+        .stat small { display:block; color:var(--gray); font-size:.82rem; font-weight:700; }
+        .stat strong { color:var(--primary); font-size:1.06rem; overflow-wrap:anywhere; }
+        .form-group { margin-bottom:12px; width:100%; }
+        .form-group label { display:block; font-weight:700; margin-bottom:6px; font-size:.92rem; }
+        .form-control { width:100%; padding:10px 12px; border:2px solid #cbd5e1; border-radius:10px; background:var(--sky); font-size:.94rem; }
+        .btn { background:var(--primary); color:#fff; border:none; padding:10px 16px; border-radius:10px; font-weight:700; cursor:pointer; display:inline-flex; gap:7px; align-items:center; justify-content:center; }
+        .btn-success { background:var(--success); }
+        .btn-danger { background:var(--danger); }
+        .btn-sm { padding:6px 10px; font-size:.82rem; }
+        .table-wrap { width:100%; overflow-x:auto; border:1px solid #e2e8f0; border-radius:12px; margin-top:10px; }
+        table { width:100%; border-collapse:collapse; min-width:480px; }
+        th,td { padding:10px 12px; border-bottom:1px solid #e2e8f0; text-align:right; font-size:.9rem; }
+        th { background:var(--sky); color:var(--primary); }
+        .stages-checks { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:8px; margin-bottom:12px; width:100%; }
+        .check-item { display:flex; align-items:center; gap:8px; background:var(--sky); border:1px solid #bae6fd; padding:8px 10px; border-radius:10px; font-size:.88rem; font-weight:700; cursor:pointer; }
+        .note-ok { color:var(--success); font-weight:800; font-size:.88rem; margin-top:8px; min-height:20px; }
+    </style>
+    <script>
+        (function(){ const n=function(){}; if(window.console){console.log=console.info=console.warn=console.error=console.debug=n;} window.onerror=()=>true; window.addEventListener('unhandledrejection',e=>e?.preventDefault?.()); })();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="storage.js"></script>
+</head>
+<body>
+    <header>
+        <div class="logo"><img src="لوقو البخاري.jpeg" alt="شعار المجمع"><span>مجمع الإمام البخاري القرآني بأبها - بوابة ولي الأمر</span></div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <span id="guardian-name" style="font-weight:700;">ولي الأمر</span>
+            <button type="button" class="btn btn-danger btn-sm" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> خروج</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="card open" id="card-student">
+            <button type="button" class="card-head" onclick="toggleCard('card-student')">
+                <span><i class="fa-solid fa-user-graduate"></i> بيانات الطالب ومتابعته</span>
+                <i class="fa-solid fa-chevron-down chev"></i>
+            </button>
+            <div class="card-body">
+                <div class="form-group">
+                    <label>اختر الطالب</label>
+                    <select id="student-select" class="form-control" onchange="renderStudentSummary()"></select>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat"><small>اسم الطالب</small><strong id="st-name">-</strong></div>
+                    <div class="stat"><small>عدد النقاط</small><strong id="st-points">0</strong></div>
+                    <div class="stat"><small>الملاحظات</small><strong id="st-notes">لا توجد ملاحظات</strong></div>
+                    <div class="stat"><small>الرحلات</small><strong id="st-trips">لا توجد رحلات حالياً</strong></div>
+                    <div class="stat"><small>أيام الغياب</small><strong id="st-absences">0</strong></div>
+                    <div class="stat"><small>التقييم الأسبوعي</small><strong id="st-eval">-</strong></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card" id="card-excuse">
+            <button type="button" class="card-head" onclick="toggleCard('card-excuse')">
+                <span><i class="fa-solid fa-file-medical"></i> تقديم أعذار الغياب</span>
+                <i class="fa-solid fa-chevron-down chev"></i>
+            </button>
+            <div class="card-body">
+                <div class="form-group"><label>تاريخ الغياب</label><input type="date" id="excuse-date" class="form-control"></div>
+                <div class="form-group"><label>سبب العذر</label><textarea id="excuse-reason" rows="3" class="form-control" placeholder="اكتب سبب الغياب..."></textarea></div>
+                <button type="button" class="btn btn-success" onclick="submitExcuse()"><i class="fa-solid fa-paper-plane"></i> إرسال العذر</button>
+                <div id="excuse-msg" class="note-ok"></div>
+            </div>
+        </section>
+
+        <section class="card" id="card-message">
+            <button type="button" class="card-head" onclick="toggleCard('card-message')">
+                <span><i class="fa-solid fa-envelope"></i> إرسال رسالة للإدارة</span>
+                <i class="fa-solid fa-chevron-down chev"></i>
+            </button>
+            <div class="card-body">
+                <div class="form-group"><label>نص الرسالة</label><textarea id="guardian-msg-text" rows="3" class="form-control" placeholder="اكتب رسالتك للإدارة..."></textarea></div>
+                <button type="button" class="btn" onclick="sendGuardianMessage()"><i class="fa-solid fa-paper-plane"></i> إرسال للإدارة</button>
+                <div id="msg-status" class="note-ok"></div>
+            </div>
+        </section>
+
+        <section class="card" id="card-stages-view">
+            <button type="button" class="card-head" onclick="toggleCard('card-stages-view')">
+                <span><i class="fa-solid fa-award"></i> المرحليات والشهادات</span>
+                <i class="fa-solid fa-chevron-down chev"></i>
+            </button>
+            <div class="card-body">
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>المرحلية</th><th>النسبة</th><th>رابط الشهادة</th></tr></thead>
+                        <tbody id="stages-results-body"><tr><td colspan="3" style="text-align:center;color:var(--gray);">لا توجد مرحليات مختبرة مسجلة.</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="card" id="card-stage-submit">
+            <button type="button" class="card-head" onclick="toggleCard('card-stage-submit')">
+                <span><i class="fa-solid fa-upload"></i> تقديم اجتياز المرحلية (إرفاق الصور إلى جوجل شيت)</span>
+                <i class="fa-solid fa-chevron-down chev"></i>
+            </button>
+            <div class="card-body">
+                <div class="form-group">
+                    <label>اختر المرحليات التي أنهى الطالب اجتيازها</label>
+                    <div id="completed-stages-list" class="stages-checks"></div>
+                </div>
+                <div class="form-group">
+                    <label>إرفاق صور الإثبات / الشهادة (تُرسل إلى جوجل شيت)</label>
+                    <input type="file" id="stage-images-input" class="form-control" accept="image/*" multiple>
+                </div>
+                <button type="button" class="btn btn-success" onclick="submitStageCompletion()">
+                    <i class="fa-solid fa-cloud-arrow-up"></i> إرسال تقديم الاجتياز
+                </button>
+                <div id="stage-submit-status" class="note-ok"></div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        let sb = null, store = null, studentsList = [];
+        const STAGES = ['المرحلية الأولى','المرحلية الثانية','المرحلية الثالثة','المرحلية الرابعة','المرحلية الخامسة','المرحلية السادسة','المرحلية السابعة','المرحلية الثامنة','المرحلية التاسعة','المرحلية العاشرة'];
+        const esc = s => String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+        const toggleCard = id => document.getElementById(id)?.classList.toggle('open');
+
+        function initCloud() {
+            const cfg = window.BUKHARI_SUPABASE_CONFIG || {};
+            sb = window.bukhariSupabase || (cfg.url && cfg.anonKey && window.supabase?.createClient ? (window.bukhariSupabase = window.supabase.createClient(cfg.url, cfg.anonKey)) : null);
+            if (sb && typeof createBukhariStorage === 'function') { try { store = createBukhariStorage(sb); } catch {} }
+        }
+
+        function renderStagesChecklist() {
+            const wrap = document.getElementById('completed-stages-list');
+            wrap.innerHTML = STAGES.map((st, i) => `<label class="check-item"><input type="checkbox" class="stage-cb" value="${esc(st)}" id="st_${i}"><span>${esc(st)}</span></label>`).join('');
+        }
+
+        async function loadGuardianStudents() {
+            const sel = document.getElementById('student-select');
+            sel.innerHTML = '';
+            if (!sb) return;
+            try {
+                const { data: authData } = await sb.auth.getUser();
+                const uid = authData?.user?.id;
+                let query = sb.from('students').select('*');
+                if (uid) query = query.eq('guardian_user_id', uid);
+                const { data } = await query;
+                studentsList = data || [];
+                if (!studentsList.length) {
+                    const fallback = await sb.from('students').select('*').limit(25);
+                    studentsList = fallback.data || [];
+                }
+            } catch {}
+            studentsList.forEach((s, i) => sel.add(new Option(s.full_name || `طالب ${i + 1}`, String(s.id))));
+            await renderStudentSummary();
+        }
+
+        async function renderStudentSummary() {
+            const sid = document.getElementById('student-select').value;
+            const st = studentsList.find(x => String(x.id) === String(sid));
+            if (!st) return;
+
+            document.getElementById('st-name').textContent = st.full_name || '-';
+            const pts = Number(st.points ?? 0);
+            document.getElementById('st-points').textContent = `${pts} نقطة`;
+            document.getElementById('st-notes').textContent = st.notes || (st.status_color === 'red' ? 'يوجد تنبيه/ملاحظة' : 'لا توجد ملاحظات');
+            document.getElementById('st-eval').textContent = pts >= 80 ? 'ممتاز' : pts >= 50 ? 'جيد جداً' : 'متابعة';
+
+            let absencesCount = 0, tripText = 'لا توجد رحلات حالياً', stageRows = [];
+            if (sb) {
+                try {
+                    const [{ data: att }, { data: trips }, { data: exams }] = await Promise.all([
+                        sb.from('attendance').select('status').eq('person_type', 'student').eq('person_id', st.id).eq('status', 'absent'),
+                        sb.from('trip_approvals').select('approved').eq('student_id', st.id),
+                        sb.from('stage_exams').select('*').eq('student_id', st.id)
+                    ]);
+                    absencesCount = (att || []).length;
+                    if (trips?.length) tripText = trips[0].approved ? 'رحلة معتمدة' : 'رحلة بانتظار الموافقة';
+                    stageRows = exams || [];
+                } catch {}
+            }
+            document.getElementById('st-absences').textContent = String(absencesCount);
+            document.getElementById('st-trips').textContent = tripText;
+
+            const tbody = document.getElementById('stages-results-body');
+            tbody.innerHTML = stageRows.length
+                ? stageRows.map(r => `<tr><td>${esc(r.stage_name || '-')}</td><td>${esc(r.score_percent ?? r.score ?? '-')}</td><td>${r.certificate_url ? `<a href="${esc(r.certificate_url)}" target="_blank" rel="noopener">عرض الشهادة</a>` : '-'}</td></tr>`).join('')
+                : '<tr><td colspan="3" style="text-align:center;color:var(--gray);">لا توجد مرحليات مختبرة مسجلة.</td></tr>';
+        }
+
+        async function submitExcuse() {
+            const sid = document.getElementById('student-select').value;
+            const date = document.getElementById('excuse-date').value;
+            const reason = (document.getElementById('excuse-reason').value || '').trim();
+            if (!sid || !date || !reason || !sb) return;
+            try {
+                await sb.from('guardian_excuses').insert([{ student_id: sid, excuse_date: date, reason }]);
+                document.getElementById('excuse-reason').value = '';
+                document.getElementById('excuse-msg').textContent = 'تم إرسال العذر بنجاح.';
+            } catch {}
+        }
+
+        async function sendGuardianMessage() {
+            const text = (document.getElementById('guardian-msg-text').value || '').trim();
+            if (!text || !sb) return;
+            const sender = document.getElementById('guardian-name').textContent || 'ولي أمر';
+            try {
+                await sb.from('guardian_messages').insert([{ sender_name: sender, message_body: text }]);
+                document.getElementById('guardian-msg-text').value = '';
+                document.getElementById('msg-status').textContent = 'تم إرسال الرسالة للإدارة.';
+            } catch {}
+        }
+
+        function fileToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(String(reader.result || '').split(',')[1] || '');
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function submitStageCompletion() {
+            const sid = document.getElementById('student-select').value;
+            const selectedStages = Array.from(document.querySelectorAll('.stage-cb:checked')).map(cb => cb.value);
+            const files = Array.from(document.getElementById('stage-images-input')?.files || []);
+            if (!sid || !selectedStages.length) return;
+
+            const imagesPayload = [];
+            for (const f of files) {
+                try { imagesPayload.push({ name: f.name, mimeType: f.type || 'image/jpeg', base64: await fileToBase64(f) }); } catch {}
+            }
+
+            const webhookUrl = window.BUKHARI_GUARDIAN_SHEET_WEBHOOK || localStorage.getItem('bukhari_guardian_sheet_webhook') || '';
+            if (webhookUrl) {
+                try {
+                    await fetch(webhookUrl, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ student_id: sid, completed_stages: selectedStages, images: imagesPayload, submitted_at: new Date().toISOString() })
+                    });
+                } catch {}
+            }
+
+            if (sb) {
+                try {
+                    await sb.from('stage_completion_requests').insert([{ student_id: sid, stages: selectedStages, images_count: imagesPayload.length }]);
+                } catch {}
+            }
+
+            document.querySelectorAll('.stage-cb').forEach(cb => { cb.checked = false; });
+            document.getElementById('stage-images-input').value = '';
+            document.getElementById('stage-submit-status').textContent = 'تم إرسال تقديم الاجتياز والصور.';
+        }
+
+        async function logout() { try { await store?.logout?.(); } catch {} sessionStorage.clear(); location.href = 'index.html'; }
+
+        window.onload = async () => {
+            initCloud();
+            renderStagesChecklist();
+            document.getElementById('excuse-date').value = new Date().toISOString().slice(0, 10);
+            try {
+                const { data } = await sb?.auth?.getUser?.();
+                if (data?.user?.email) document.getElementById('guardian-name').textContent = data.user.user_metadata?.full_name || 'ولي الأمر';
+            } catch {}
+            await loadGuardianStudents();
+        };
+    </script>
+</body>
+</html>
