@@ -42,7 +42,7 @@
         }
         .login-shell {
             width: 100%;
-            max-width: 680px;
+            max-width: 720px;
             background: #ffffff;
             border-radius: 22px;
             border: 1px solid #bae6fd;
@@ -94,6 +94,7 @@
             background: var(--sky-tint); color: var(--primary); font-weight: 700; font-size: 0.9rem; cursor: pointer;
         }
         .sub-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+        .form-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
         .form-group { margin-bottom: 14px; }
         .form-group label { display: block; margin-bottom: 6px; font-weight: 700; font-size: 0.92rem; }
         .form-control {
@@ -114,7 +115,10 @@
         .form-actions-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; flex-wrap: wrap; }
         .status-msg { margin-top: 10px; font-size: 0.92rem; font-weight: 700; color: var(--danger); min-height: 22px; }
         .status-msg.success { color: var(--success); }
-        @media (max-width: 600px) { .role-grid { grid-template-columns: 1fr; } .login-shell { padding: 24px 16px; } }
+        @media (max-width: 600px) {
+            .role-grid, .form-grid-2 { grid-template-columns: 1fr; }
+            .login-shell { padding: 24px 16px; }
+        }
     </style>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -153,7 +157,6 @@
                     </button>
                 </div>
 
-                <!-- تبويبات خاصة بولي الأمر: دخول / تسجيل طالب جديد -->
                 <div id="guardian-sub-tabs" class="sub-tabs hidden">
                     <button type="button" id="tab-guardian-login" class="sub-tab active" onclick="switchGuardianTab('login')">
                         دخول ولي الأمر
@@ -163,7 +166,6 @@
                     </button>
                 </div>
 
-                <!-- نموذج الدخول -->
                 <form id="login-form" onsubmit="handleLogin(event)">
                     <div class="form-group">
                         <label id="login-id-label" for="login-identifier">اسم المستخدم أو البريد الإلكتروني</label>
@@ -197,31 +199,83 @@
                     <div id="login-status" class="status-msg"></div>
                 </form>
 
-                <!-- نموذج تسجيل طالب جديد داخل خانة ولي الأمر -->
+                <!-- نموذج تسجيل طالب جديد -->
                 <form id="new-student-form" class="hidden" onsubmit="handleNewStudentRegister(event)">
-                    <div class="form-group">
-                        <label for="student-full-name">اسم الطالب الرباعي</label>
-                        <input type="text" id="student-full-name" class="form-control" required>
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="student-full-name">اسم الطالب</label>
+                            <input type="text" id="student-full-name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="student-id-number">رقم الهوية / الإقامة</label>
+                            <input type="text" id="student-id-number" class="form-control" inputmode="numeric" maxlength="10" placeholder="1xxxxxxxxx / 2xxxxxxxxx" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="guardian-phone">رقم ولي أمر الطالب</label>
+                            <input type="tel" id="guardian-phone" class="form-control" inputmode="tel" maxlength="15" placeholder="05xxxxxxxx" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="student-nationality">الجنسية</label>
+                            <input type="text" id="student-nationality" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="student-grade">المرحلة الدراسية</label>
+                            <input type="text" id="student-grade" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="student-birth-date">تاريخ الميلاد</label>
+                            <input type="date" id="student-birth-date" class="form-control" required>
+                        </div>
                     </div>
+
                     <div class="form-group">
-                        <label for="student-national-id">رقم هوية الطالب</label>
-                        <input type="text" id="student-national-id" class="form-control" inputmode="numeric" maxlength="10" placeholder="1xxxxxxxxx" required>
+                        <label for="student-psych-status">حالة الطالب النفسية</label>
+                        <select id="student-psych-status" class="form-control" onchange="toggleOtherField('psych')" required>
+                            <option value="">اختر...</option>
+                            <option value="سليم">سليم</option>
+                            <option value="أخرى">أخرى</option>
+                        </select>
+                        <input
+                            type="text"
+                            id="student-psych-other"
+                            class="form-control hidden"
+                            style="margin-top: 8px;"
+                            placeholder="اكتب تفاصيل الحالة النفسية..."
+                        >
                     </div>
+
                     <div class="form-group">
-                        <label for="guardian-phone">رقم جوال ولي الأمر</label>
-                        <input type="tel" id="guardian-phone" class="form-control" inputmode="tel" maxlength="15" placeholder="05xxxxxxxx" required>
+                        <label for="student-family-status">حالة الطالب الأسرية</label>
+                        <input type="text" id="student-family-status" class="form-control" placeholder="اكتب الحالة الأسرية..." required>
                     </div>
+
                     <div class="form-group">
-                        <label for="guardian-email">البريد الإلكتروني لولي الأمر (اختياري)</label>
-                        <input type="email" id="guardian-email" class="form-control" placeholder="example@mail.com">
+                        <label for="student-health-status">حالة الطالب الصحية</label>
+                        <select id="student-health-status" class="form-control" onchange="toggleOtherField('health')" required>
+                            <option value="">اختر...</option>
+                            <option value="سليم">سليم</option>
+                            <option value="أخرى">أخرى</option>
+                        </select>
+                        <input
+                            type="text"
+                            id="student-health-other"
+                            class="form-control hidden"
+                            style="margin-top: 8px;"
+                            placeholder="اكتب ما يعاني منه الطالب صحياً..."
+                        >
                     </div>
+
+                    <div class="form-group">
+                        <label for="guardian-email">البريد الإلكتروني</label>
+                        <input type="email" id="guardian-email" class="form-control" placeholder="example@mail.com" required>
+                    </div>
+
                     <button type="submit" id="register-student-btn" class="btn" style="width: 100%; justify-content: center;">
-                        <i class="fa-solid fa-user-plus"></i> إرسال طلب تسجيل طالب جديد
+                        <i class="fa-solid fa-paper-plane"></i> إرسال
                     </button>
                     <div id="register-status" class="status-msg"></div>
                 </form>
 
-                <!-- نموذج نسيت كلمة المرور -->
                 <form id="forgot-form" class="hidden" onsubmit="handleForgotPassword(event)">
                     <div class="form-group">
                         <label for="forgot-national-id">أدخل رقم الهوية لاستعادة كلمة المرور</label>
@@ -290,6 +344,24 @@
                 document.getElementById('entry-choice-screen').classList.remove('hidden');
             }
 
+            window.toggleOtherField = function (kind) {
+                if (kind === 'psych') {
+                    const sel = document.getElementById('student-psych-status');
+                    const inp = document.getElementById('student-psych-other');
+                    const isOther = sel.value === 'أخرى';
+                    inp.classList.toggle('hidden', !isOther);
+                    inp.required = isOther;
+                    if (!isOther) inp.value = '';
+                } else if (kind === 'health') {
+                    const sel = document.getElementById('student-health-status');
+                    const inp = document.getElementById('student-health-other');
+                    const isOther = sel.value === 'أخرى';
+                    inp.classList.toggle('hidden', !isOther);
+                    inp.required = isOther;
+                    if (!isOther) inp.value = '';
+                }
+            };
+
             window.selectLoginType = function (mode) {
                 selectedMode = mode;
                 document.getElementById('role-grid').classList.add('hidden');
@@ -327,6 +399,8 @@
                 document.getElementById('role-grid').classList.remove('hidden');
                 document.getElementById('login-form').reset();
                 document.getElementById('new-student-form').reset();
+                toggleOtherField('psych');
+                toggleOtherField('health');
                 document.getElementById('forgot-form').reset();
                 setStatus('login-status', '');
                 setStatus('register-status', '');
@@ -403,40 +477,67 @@
             window.handleNewStudentRegister = async function (event) {
                 event.preventDefault();
                 const btn = document.getElementById('register-student-btn');
+
                 const fullName = document.getElementById('student-full-name').value.trim();
-                const nationalId = document.getElementById('student-national-id').value.trim();
-                const phone = document.getElementById('guardian-phone').value.trim();
+                const idNumber = document.getElementById('student-id-number').value.trim();
+                const guardianPhone = document.getElementById('guardian-phone').value.trim();
+                const nationality = document.getElementById('student-nationality').value.trim();
+                const grade = document.getElementById('student-grade').value.trim();
+                const birthDate = document.getElementById('student-birth-date').value.trim();
+                const psychSelect = document.getElementById('student-psych-status').value;
+                const psychOther = document.getElementById('student-psych-other').value.trim();
+                const familyStatus = document.getElementById('student-family-status').value.trim();
+                const healthSelect = document.getElementById('student-health-status').value;
+                const healthOther = document.getElementById('student-health-other').value.trim();
                 const email = document.getElementById('guardian-email').value.trim();
 
-                if (!fullName || !isValidNationalId(nationalId) || phone.length < 9) {
-                    setStatus('register-status', 'يرجى التحقق من اسم الطالب ورقم الهوية ورقم الجوال.', false);
+                const psychFinal = psychSelect === 'أخرى' ? psychOther : psychSelect;
+                const healthFinal = healthSelect === 'أخرى' ? healthOther : healthSelect;
+
+                if (
+                    !fullName ||
+                    !isValidNationalId(idNumber) ||
+                    guardianPhone.length < 9 ||
+                    !nationality ||
+                    !grade ||
+                    !birthDate ||
+                    !psychFinal ||
+                    !familyStatus ||
+                    !healthFinal ||
+                    !email
+                ) {
+                    setStatus('register-status', 'يرجى تعبئة جميع الحقول المطلوبة بشكل صحيح.', false);
                     return;
                 }
 
                 btn.disabled = true;
-                setStatus('register-status', 'جاري إرسال طلب التسجيل...', true);
+                setStatus('register-status', 'جاري الإرسال...', true);
+
+                const payload = {
+                    full_name: fullName,
+                    id_number: idNumber,
+                    guardian_phone: guardianPhone,
+                    nationality,
+                    grade,
+                    birth_date: birthDate,
+                    psychological_status: psychFinal,
+                    family_status: familyStatus,
+                    health_status: healthFinal,
+                    email
+                };
 
                 try {
                     const sb = getSupabaseClient();
                     if (sb) {
                         if (sb.functions && typeof sb.functions.invoke === 'function') {
-                            try {
-                                await sb.functions.invoke('register-new-student', {
-                                    body: { full_name: fullName, national_id: nationalId, guardian_phone: phone, guardian_email: email }
-                                });
-                            } catch {}
+                            try { await sb.functions.invoke('register-new-student', { body: payload }); } catch {}
                         }
-                        try {
-                            await sb.from('student_registration_requests').insert({
-                                full_name: fullName,
-                                national_id: nationalId,
-                                guardian_phone: phone,
-                                guardian_email: email || null
-                            });
-                        } catch {}
+                        try { await sb.from('student_registration_requests').insert(payload); } catch {}
                     }
                     document.getElementById('new-student-form').reset();
-                    setStatus('register-status', 'تم استلام طلب تسجيل الطالب الجديد بنجاح وسيتم مراجعته من الإدارة.', true);
+                    toggleOtherField('psych');
+                    toggleOtherField('health');
+                    setStatus('register-status', 'شكرا لكم وعند قبول الطالب سوف يتم اعلامكم عبر رسالة جوال', true);
                 } catch {
                     setStatus('register-status', 'تعذر إرسال الطلب حالياً.', false);
                 } finally {
@@ -531,7 +632,6 @@
                         return;
                     }
 
-                    // دخول الموظف / الأدمن مباشرة بالبريد أو اسم المستخدم كما كان
                     const email = identifier.includes('@') ? identifier : `${identifier}@bukhari.local`;
                     const { data, error } = await sb.auth.signInWithPassword({ email, password });
                     if (error || !data || !data.user) {
