@@ -3,601 +3,224 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>بوابة مشرف الحلقة - مجمع الإمام البخاري القرآني بأبها</title>
+    <title>بوابة مشرف الحلقات - مجمع الإمام البخاري القرآني بأبها</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        :root {
-            --primary: #1b4332;
-            --secondary: #2d6a4f;
-            --accent: #d8f3dc;
-            --warning: #ffb703;
-            --danger: #e63946;
-            --light: #f8f9fa;
-            --dark: #212529;
-            --gray: #6c757d;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
-        body { background-color: #f0f2f5; color: var(--dark); min-height: 100vh; display: flex; flex-direction: column; }
-
-        header {
-            background-color: var(--primary);
-            color: white;
-            padding: 15px 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
-        .logo-area h1 { font-size: 1.3rem; display: flex; align-items: center; gap: 10px; }
-        .user-panel { display: flex; align-items: center; gap: 15px; }
-
-        .container { max-width: 1100px; margin: 25px auto; padding: 0 15px; flex: 1; width: 100%; }
-
-        .btn {
-            background-color: var(--secondary);
-            color: white;
-            border: none;
-            padding: 10px 16px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: 700;
-            font-size: 0.95rem;
-            transition: 0.2s;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .btn:hover:not(:disabled) { opacity: 0.9; transform: translateY(-1px); }
-        .btn:disabled { opacity: 0.65; cursor: not-allowed; }
-        .btn-danger { background-color: var(--danger); }
-
-        .card {
-            background: white;
-            border-radius: 14px;
-            padding: 22px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-            margin-bottom: 20px;
-        }
-        .card h3 {
-            color: var(--primary);
-            margin-bottom: 15px;
-            border-bottom: 2px solid var(--accent);
-            padding-bottom: 10px;
-            font-size: 1.15rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .form-group { margin-bottom: 15px; text-align: right; }
-        .form-group label { display: block; margin-bottom: 6px; font-weight: 600; color: var(--dark); font-size: 0.95rem; }
-        .form-control {
-            width: 100%;
-            padding: 10px 14px;
-            border: 2px solid #e9ecef;
-            border-radius: 8px;
-            font-size: 0.95rem;
-            background-color: #fff;
-        }
-        .form-control:focus { border-color: var(--secondary); outline: none; }
-
-        .data-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-        .data-table th, .data-table td { padding: 12px; text-align: right; border-bottom: 1px solid #dee2e6; font-size: 0.9rem; }
-        .data-table th { background-color: #f1f3f5; color: var(--primary); }
-
-        .color-dot {
-            display: inline-block;
-            width: 22px;
-            height: 22px;
-            border-radius: 50%;
-            border: 2px solid rgba(0, 0, 0, 0.12);
-            vertical-align: middle;
-        }
-        html, body {
-    max-width: 100%;
-    overflow-x: hidden;
-}
-
-header {
-    box-sizing: border-box;
-    max-width: 100%;
-}
-
-.logo-area,
-.user-panel,
-.container {
-    box-sizing: border-box;
-    max-width: 100%;
-}
-
-@media (max-width: 768px) {
-    header {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        padding: 12px 14px;
-    }
-
-    .logo-area {
-        width: 100%;
-    }
-
-    .logo-area h1 {
-        font-size: 1rem;
-        line-height: 1.45;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        flex-wrap: wrap;
-        word-break: break-word;
-    }
-
-    .header-logo-img {
-        width: 34px;
-        height: 34px;
-        flex-shrink: 0;
-        object-fit: contain;
-    }
-
-    .user-panel {
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        flex-wrap: wrap;
-    }
-
-    .container {
-        width: 100%;
-        max-width: 100%;
-        padding: 12px;
-    }
-}
+        :root { --primary:#0369a1; --secondary:#0284c7; --accent:#e0f2fe; --sky:#f0f9ff; --success:#15803d; --danger:#e63946; --dark:#1e293b; --gray:#64748b; }
+        * { box-sizing:border-box; margin:0; padding:0; font-family:'Cairo',sans-serif; }
+        body { min-height:100vh; color:var(--dark); background:linear-gradient(135deg,#bae6fd 0%,#e0f2fe 55%,#f0f9ff 100%); position:relative; overflow-x:hidden; }
+        body::before { content:""; position:fixed; inset:0; background:url('لوقو البخاري.jpeg') center/min(440px,72vw) no-repeat; opacity:.08; pointer-events:none; z-index:-1; }
+        header { background:#fff; border-bottom:1px solid #bae6fd; padding:14px 22px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+        .logo { display:flex; align-items:center; gap:10px; color:var(--primary); font-weight:900; font-size:1.15rem; }
+        .logo img { width:44px; height:44px; border-radius:10px; object-fit:cover; border:2px solid var(--accent); }
+        .container { max-width:1050px; margin:22px auto; padding:0 14px; display:grid; gap:16px; }
+        .card { background:#fff; border:1px solid #bae6fd; border-radius:16px; padding:20px; box-shadow:0 8px 20px rgba(3,105,161,.08); }
+        .card h3 { color:var(--primary); border-bottom:2px solid var(--accent); padding-bottom:8px; margin-bottom:14px; font-size:1.08rem; }
+        .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+        .form-group { margin-bottom:12px; }
+        .form-group label { display:block; font-weight:700; margin-bottom:6px; font-size:.92rem; }
+        .form-control { width:100%; padding:10px 12px; border:2px solid #cbd5e1; border-radius:10px; background:var(--sky); }
+        .btn { background:var(--primary); color:#fff; border:none; padding:9px 14px; border-radius:10px; font-weight:700; cursor:pointer; display:inline-flex; gap:7px; align-items:center; }
+        .btn:disabled { opacity:.5; cursor:not-allowed; }
+        .btn-danger { background:var(--danger); }
+        .btn-success { background:var(--success); }
+        .btn-sm { padding:6px 10px; font-size:.82rem; }
+        .table-wrap { overflow-x:auto; border:1px solid #e2e8f0; border-radius:12px; margin-top:10px; }
+        table { width:100%; border-collapse:collapse; min-width:520px; }
+        th,td { padding:10px 12px; border-bottom:1px solid #e2e8f0; text-align:right; font-size:.9rem; }
+        th { background:var(--sky); color:var(--primary); }
+        .link-btn { background:none; border:none; color:var(--primary); font-weight:800; text-decoration:underline; cursor:pointer; }
+        .badge-ok { background:#dcfce7; color:#166534; padding:3px 9px; border-radius:999px; font-size:.8rem; font-weight:800; }
+        .badge-no { background:#f1f5f9; color:var(--gray); padding:3px 9px; border-radius:999px; font-size:.8rem; }
+        .panel { display:none; margin-top:14px; padding:14px; border-radius:12px; background:var(--sky); border:1px solid #bae6fd; }
+        .panel.open { display:block; }
+        .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:8px; margin-bottom:12px; }
+        .box { background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:9px 11px; font-size:.86rem; }
+        .box small { display:block; color:var(--gray); }
     </style>
-
-<!-- تحميل مكتبة Supabase والملف السحابي -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
-<script src="storage.js"></script>
+    <script>
+        (function(){ const n=function(){}; if(window.console){console.log=console.info=console.warn=console.error=console.debug=n;} window.onerror=()=>true; window.addEventListener('unhandledrejection',e=>e?.preventDefault?.()); })();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="storage.js"></script>
 </head>
 <body>
-
     <header>
-        <div class="logo-area">
-            <h1><i class="fa-solid fa-mosque"></i> مجمع الإمام البخاري - بوابة مشرف الحلقة</h1>
-        </div>
-        <div class="user-panel">
-            <span id="header-user-name" style="font-weight: 700;">مشرف الحلقة</span>
-            <button type="button" class="btn btn-danger" style="padding: 6px 12px; font-size: 0.85rem;" onclick="logout()">
-                <i class="fa-solid fa-right-from-bracket"></i> خروج
-            </button>
+        <div class="logo"><img src="لوقو البخاري.jpeg" alt="شعار المجمع">مجمع الإمام البخاري القرآني بأبها - بوابة مشرف الحلقات</div>
+        <div class="row">
+            <span id="header-user-name" style="font-weight:700;">مشرف الحلقات</span>
+            <button type="button" class="btn btn-danger btn-sm" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> خروج</button>
         </div>
     </header>
 
-    <div class="container">
-
-        <!-- 1. تسجيل دوام مشرف الحلقة -->
-        <div class="card">
-            <h3><i class="fa-solid fa-fingerprint"></i> تسجيل دوام مشرف الحلقة</h3>
-            <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
-                <button type="button" id="supervisor-present-btn" class="btn" onclick="markSupervisorAttendance('present')">
-                    <i class="fa-solid fa-play"></i> بداية الدوام
-                </button>
-                <button type="button" id="supervisor-absent-btn" class="btn btn-danger" onclick="markSupervisorAttendance('absent')">
-                    <i class="fa-solid fa-stop"></i> نهاية الدوام
-                </button>
-                <span id="supervisor-attendance-status" style="font-weight: 700; color: var(--secondary);"></span>
+    <main class="container">
+        <section class="card">
+            <h3><i class="fa-solid fa-fingerprint"></i> تسجيل الدوام (الأحد - الأربعاء)</h3>
+            <div class="row">
+                <button type="button" id="start-btn" class="btn" onclick="recordShift('start')"><i class="fa-solid fa-play"></i> بداية الدوام</button>
+                <button type="button" id="end-btn" class="btn btn-danger" onclick="recordShift('end')"><i class="fa-solid fa-stop"></i> نهاية الدوام</button>
+                <span id="shift-status" style="font-weight:700;color:var(--primary);"></span>
             </div>
-        </div>
+        </section>
 
-        <!-- 2. اختيار الحلقة وعرض الطلاب (الاسم والنقاط واللون فقط) -->
-        <div class="card">
-            <h3><i class="fa-solid fa-users"></i> متابعة طلاب الحلقة</h3>
+        <section class="card">
+            <h3><i class="fa-solid fa-users"></i> متابعة الطلاب</h3>
             <div class="form-group">
                 <label>اختر الحلقة</label>
-                <select id="supervisor-halaqa-select" class="form-control" onchange="loadSelectedHalaqaStudents()">
-                    <option value="">-- اختر الحلقة --</option>
-                </select>
+                <select id="halaqa-select" class="form-control" onchange="loadStudents()"><option value="">-- جميع الحلقات --</option></select>
             </div>
-            <table class="data-table">
-                <thead>
-                    <tr>
-                        <th>اسم الطالب</th>
-                        <th>النقاط</th>
-                        <th>اللون</th>
-                    </tr>
-                </thead>
-                <tbody id="supervisor-students-body">
-                    <tr><td colspan="3" style="text-align: center; color: var(--gray);">يرجى اختيار الحلقة لعرض الطلاب.</td></tr>
-                </tbody>
-            </table>
-        </div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>اسم الطالب</th><th>الحلقة</th><th>الاستئذان</th></tr></thead>
+                    <tbody id="students-body"><tr><td colspan="3" style="text-align:center;color:var(--gray);">جارٍ التحميل...</td></tr></tbody>
+                </table>
+            </div>
+            <div id="details-panel" class="panel">
+                <div class="row" style="justify-content:space-between;margin-bottom:10px;">
+                    <strong style="color:var(--primary);">بيانات الطالب والاستئذان</strong>
+                    <button type="button" class="btn btn-danger btn-sm" onclick="closeDetails()">إغلاق</button>
+                </div>
+                <div id="details-grid" class="grid"></div>
+                <div class="row">
+                    <input type="text" id="exit-note" class="form-control" style="max-width:320px;" placeholder="ملاحظة / رقم ورقة الإدارة">
+                    <button type="button" class="btn btn-success btn-sm" onclick="setExitApproval(true)">تمت الموافقة من قبل الإدارة</button>
+                    <button type="button" class="btn btn-danger btn-sm" onclick="setExitApproval(false)">إلغاء الاستئذان</button>
+                </div>
+            </div>
+        </section>
 
-        <!-- 3. رسالة للإدارة -->
-        <div class="card">
+        <section class="card">
             <h3><i class="fa-solid fa-paper-plane"></i> رسالة للإدارة</h3>
-            <div class="form-group">
-                <label>اسم مشرف الحلقة</label>
-                <input type="text" id="supervisor-sender-name" class="form-control" placeholder="اكتب اسمك الثلاثي">
+            <div class="form-group"><label>اسم مشرف الحلقات</label><input type="text" id="sender-name" class="form-control" placeholder="اكتب اسمك الثلاثي"></div>
+            <div class="form-group"><label>نص الرسالة للإدارة</label><textarea id="msg-text" rows="3" class="form-control" placeholder="اكتب رسالتك للإدارة هنا..."></textarea></div>
+            <button type="button" class="btn" onclick="sendMessage()"><i class="fa-solid fa-paper-plane"></i> إرسال للإدارة</button>
+            <div class="table-wrap">
+                <table style="min-width:0;">
+                    <thead><tr><th>الرسالة</th><th>رد الإدارة</th><th>التاريخ</th></tr></thead>
+                    <tbody id="msgs-body"><tr><td colspan="3" style="text-align:center;color:var(--gray);">لا توجد رسائل سابقة.</td></tr></tbody>
+                </table>
             </div>
-            <div class="form-group">
-                <label>نص الرسالة للإدارة</label>
-                <textarea id="supervisor-message-text" rows="3" class="form-control" placeholder="اكتب رسالتك للإدارة هنا..."></textarea>
-            </div>
-            <button type="button" class="btn" onclick="sendSupervisorMessage()">
-                <i class="fa-solid fa-paper-plane"></i> إرسال للإدارة
-            </button>
-
-            <table class="data-table" style="margin-top: 18px;">
-                <thead>
-                    <tr>
-                        <th>الرسالة</th>
-                        <th>رد الإدارة</th>
-                        <th>التاريخ</th>
-                    </tr>
-                </thead>
-                <tbody id="supervisor-messages-history-body">
-                    <tr><td colspan="3" style="text-align: center; color: var(--gray);">لا توجد رسائل سابقة.</td></tr>
-                </tbody>
-            </table>
-        </div>
-
-    </div>
+        </section>
+    </main>
 
     <script>
-        let cloudStorage = null;
+        let sb = null, store = null, studentsCache = [], selectedStudent = null;
+        const esc = s => String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+        const todayKey = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+        const isOffDay = () => [4,5,6].includes(new Date().getDay());
 
-        function getSupabaseClient() {
-            if (window.bukhariSupabase) return window.bukhariSupabase;
-            if (window.supabaseClient) return window.supabaseClient;
-
+        function initCloud() {
             const cfg = window.BUKHARI_SUPABASE_CONFIG || {};
-            const url = cfg.url || localStorage.getItem('bukhari_supabase_url') || '';
-            const anonKey = cfg.anonKey || localStorage.getItem('bukhari_supabase_anon_key') || '';
-
-            if (url && anonKey && window.supabase && typeof window.supabase.createClient === 'function') {
-                window.bukhariSupabase = window.supabase.createClient(url, anonKey);
-                return window.bukhariSupabase;
-            }
-            return null;
+            sb = window.bukhariSupabase || (cfg.url && cfg.anonKey && window.supabase?.createClient ? (window.bukhariSupabase = window.supabase.createClient(cfg.url, cfg.anonKey)) : null);
+            if (sb && typeof createBukhariStorage === 'function') { try { store = createBukhariStorage(sb); } catch {} }
         }
 
-        function initCloudStorage() {
-            const sb = getSupabaseClient();
-            if (sb && typeof createBukhariStorage === 'function') {
-                try {
-                    cloudStorage = createBukhariStorage(sb);
-                    return cloudStorage;
-                } catch (e) {
-                    console.warn('تعذر تهيئة التخزين السحابي:', e);
-                }
-            }
-            return null;
+        function applyDayLock() { const off = isOffDay(); startBtn().disabled = off; endBtn().disabled = off; }
+        const startBtn = () => document.getElementById('start-btn');
+        const endBtn = () => document.getElementById('end-btn');
+        const activeName = () => (document.getElementById('sender-name').value || sessionStorage.getItem('current_user_name') || 'مشرف الحلقات').trim();
+
+        function renderShift() {
+            const k = todayKey(), u = activeName();
+            const s = localStorage.getItem(`sup_shift_start_${u}_${k}`), e = localStorage.getItem(`sup_shift_end_${u}_${k}`);
+            document.getElementById('shift-status').textContent = (s || e) ? [s && `بداية الدوام: ${s}`, e && `نهاية الدوام: ${e}`].filter(Boolean).join(' | ') : (isOffDay() ? 'اليوم إجازة (الخميس - السبت)' : 'لم يتم تسجيل الدوام اليوم.');
         }
 
-        function escapeHtml(text) {
-            return String(text || '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
+        async function recordShift(type) {
+            if (isOffDay()) return applyDayLock();
+            const t = new Date().toLocaleTimeString('ar-SA'), k = todayKey(), u = activeName();
+            try { await store?.recordOwnStaffAttendance?.('present', k); } catch {}
+            localStorage.setItem(`sup_shift_${type}_${u}_${k}`, t);
+            renderShift();
         }
 
-        function getLocalDateKey() {
-            const now = new Date();
-            const year = now.getFullYear();
-            const month = String(now.getMonth() + 1).padStart(2, '0');
-            const day = String(now.getDate()).padStart(2, '0');
-            return `${year}-${month}-${day}`;
+        async function loadHalaqat() {
+            const sel = document.getElementById('halaqa-select');
+            sel.innerHTML = '<option value="">-- جميع الحلقات --</option>';
+            if (!sb) return;
+            const { data } = await sb.from('halaqat').select('id,name').order('name');
+            (data || []).forEach(h => sel.add(new Option(h.name, h.id)));
         }
 
-        function colorCodeToHex(code) {
-            if (code === 'yellow') return '#eab308';
-            if (code === 'red') return '#dc2626';
-            return '#16a34a';
-        }
-
-        function arColorToHex(arColor) {
-            const v = String(arColor || '').trim();
-            if (v === 'أصفر' || v === 'yellow') return '#eab308';
-            if (v === 'أحمر' || v === 'red' || v === 'برتقالي' || v === 'orange') return '#dc2626';
-            return '#16a34a';
-        }
-
-        function getActiveSupervisorName() {
-            const inputName = document.getElementById('supervisor-sender-name');
-            if (inputName && inputName.value.trim()) {
-                return inputName.value.trim();
-            }
-            return sessionStorage.getItem('current_user_name') || localStorage.getItem('current_user_name') || 'مشرف الحلقة';
-        }
-
-        async function checkSupervisorAttendanceState() {
-            const userName = getActiveSupervisorName();
-            const todayKey = getLocalDateKey();
-            const key = `supervisor_attendance_${userName}_${todayKey}`;
-            let saved = localStorage.getItem(key);
-            const statusEl = document.getElementById('supervisor-attendance-status');
-
-            if (!saved && cloudStorage) {
-                try {
-                    const cloudAtt = await cloudStorage.getTodayOwnStaffAttendance(todayKey);
-                    if (cloudAtt && cloudAtt.status) {
-                        const label = cloudAtt.status === 'absent' ? 'نهاية الدوام' : 'بداية الدوام';
-                        const timeLabel = cloudAtt.created_at
-                            ? new Date(cloudAtt.created_at).toLocaleTimeString('ar-SA')
-                            : todayKey;
-                        saved = `${label} (${timeLabel})`;
-                        localStorage.setItem(key, saved);
-                    }
-                } catch (err) {
-                    console.warn('تعذر التحقق من حضور المشرف اليومي في السحابة:', err);
-                }
-            }
-
-            if (saved && statusEl) {
-                statusEl.textContent = `حالة اليوم: ${saved}`;
-            }
-        }
-
-        async function markSupervisorAttendance(mode) {
-            const userName = getActiveSupervisorName();
-            const todayKey = getLocalDateKey();
-            const nowTime = new Date().toLocaleTimeString('ar-SA');
-            const label = mode === 'absent' ? 'نهاية الدوام' : 'بداية الدوام';
-
-            if (cloudStorage) {
-                try {
-                    await cloudStorage.recordOwnStaffAttendance(mode === 'absent' ? 'absent' : 'present', todayKey);
-                } catch (err) {
-                    alert(err?.message || 'تعذر تسجيل الدوام في السحابة.');
-                    return;
-                }
-            }
-
-            localStorage.setItem(`supervisor_attendance_${userName}_${todayKey}`, `${label} (${nowTime})`);
-            const statusEl = document.getElementById('supervisor-attendance-status');
-            if (statusEl) statusEl.textContent = `حالة اليوم: ${label} (${nowTime})`;
-
-            if (typeof syncToCloud === 'function') {
-                syncToCloud(
-                    `تسجيل ${label} مشرف حلقة`,
-                    userName,
-                    `التاريخ: ${todayKey} | الوقت: ${nowTime}`,
-                    { sheet: typeof SHEETS_12 !== 'undefined' ? SHEETS_12.STAFF_ATTENDANCE : undefined }
-                );
-            }
-
-            alert(`تم تسجيل (${label}) بنجاح.`);
-        }
-
-        async function loadHalaqatOptions() {
-            const sel = document.getElementById('supervisor-halaqa-select');
-            if (!sel) return;
-            sel.innerHTML = '<option value="">-- اختر الحلقة --</option>';
-
-            if (cloudStorage) {
-                try {
-                    const list = await cloudStorage.monitorListHalaqat();
-                    list.forEach(h => {
-                        const opt = document.createElement('option');
-                        opt.value = String(h.id);
-                        opt.textContent = h.name;
-                        sel.appendChild(opt);
-                    });
-                    return;
-                } catch (err) {
-                    console.warn('تعذر جلب الحلقات من السحابة:', err);
-                }
-            }
-
-            const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
-            rings.forEach((r, idx) => {
-                if (!r || !r.name) return;
-                const opt = document.createElement('option');
-                opt.value = String(r.id ?? idx);
-                opt.textContent = r.name;
-                sel.appendChild(opt);
-            });
-        }
-
-        async function loadSelectedHalaqaStudents() {
-            const sel = document.getElementById('supervisor-halaqa-select');
-            const tbody = document.getElementById('supervisor-students-body');
-            const val = sel ? sel.value : '';
-
-            if (!val) {
-                tbody.innerHTML = `<tr><td colspan="3" style="text-align: center; color: var(--gray);">يرجى اختيار الحلقة لعرض الطلاب.</td></tr>`;
-                return;
-            }
-
-            if (cloudStorage) {
-                try {
-                    const students = await cloudStorage.monitorGetHalaqaStudents(Number(val));
-                    if (!students || students.length === 0) {
-                        tbody.innerHTML = `<tr><td colspan="3" style="text-align: center; color: var(--gray);">لا يوجد طلاب في هذه الحلقة.</td></tr>`;
-                        return;
-                    }
-                    tbody.innerHTML = students.map(st => {
-                        const hex = st.color_hex || colorCodeToHex(st.status_color);
-                        return `
-                            <tr>
-                                <td><strong>${escapeHtml(st.full_name)}</strong></td>
-                                <td>${Number(st.points ?? 0)}</td>
-                                <td><span class="color-dot" style="background-color: ${hex};"></span></td>
-                            </tr>
-                        `;
-                    }).join('');
-                    return;
-                } catch (err) {
-                    console.warn('تعذر جلب طلاب الحلقة من السحابة:', err);
-                }
-            }
-
-            const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
-            const ring = rings.find((r, idx) => String(r.id ?? idx) === String(val));
-            const stList = (ring && Array.isArray(ring.studentsData)) ? ring.studentsData : [];
-            if (stList.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="3" style="text-align: center; color: var(--gray);">لا يوجد طلاب في هذه الحلقة.</td></tr>`;
-                return;
-            }
-            tbody.innerHTML = stList.map(st => {
-                const hex = arColorToHex(st.status);
-                return `
-                    <tr>
-                        <td><strong>${escapeHtml(st.name)}</strong></td>
-                        <td>${Number(st.points ?? 0)}</td>
-                        <td><span class="color-dot" style="background-color: ${hex};"></span></td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
-        async function renderSupervisorMessagesHistory() {
-            const tbody = document.getElementById('supervisor-messages-history-body');
-            if (!tbody) return;
-
-            if (cloudStorage) {
-                try {
-                    const cloudMsgs = await cloudStorage.listMySentMessages();
-                    if (cloudMsgs && cloudMsgs.length > 0) {
-                        tbody.innerHTML = cloudMsgs.map(m => {
-                            const dt = m.created_at ? new Date(m.created_at).toLocaleString('ar-SA') : '-';
-                            return `
-                                <tr>
-                                    <td>${escapeHtml(m.message_body)}</td>
-                                    <td>${escapeHtml(m.reply_body || 'بانتظار رد الإدارة')}</td>
-                                    <td><small style="color: var(--gray);">${escapeHtml(dt)}</small></td>
-                                </tr>
-                            `;
-                        }).join('');
-                        return;
-                    }
-                } catch {}
-            }
-
-            const messages = JSON.parse(localStorage.getItem('teachers_messages') || '[]');
-            const currentName = getActiveSupervisorName();
-            const mine = messages.filter(m => !currentName || m.teacher === currentName);
-            if (mine.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="3" style="text-align: center; color: var(--gray);">لا توجد رسائل سابقة.</td></tr>`;
-                return;
-            }
-            tbody.innerHTML = mine.map(m => `
+        async function loadStudents() {
+            const tbody = document.getElementById('students-body');
+            if (!sb) { tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;">غير متصل بالسحابة.</td></tr>'; return; }
+            const hId = document.getElementById('halaqa-select').value;
+            const [{ data: halaqat }, { data: students }, { data: exits }] = await Promise.all([
+                sb.from('halaqat').select('id,name'),
+                hId ? sb.from('students').select('*').eq('halaqa_id', hId) : sb.from('students').select('*'),
+                sb.from('student_exit_permissions').select('*').eq('record_date', todayKey())
+            ]);
+            const hMap = Object.fromEntries((halaqat || []).map(h => [String(h.id), h.name]));
+            const eMap = Object.fromEntries((exits || []).map(x => [String(x.student_id), x]));
+            studentsCache = (students || []).map(s => ({ ...s, halaqaName: hMap[String(s.halaqa_id)] || 'غير محدد', exit: eMap[String(s.id)] || null }));
+            if (!studentsCache.length) { tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;color:var(--gray);">لا يوجد طلاب.</td></tr>'; return; }
+            tbody.innerHTML = studentsCache.map((s, i) => `
                 <tr>
-                    <td>${escapeHtml(m.text)}</td>
-                    <td>-</td>
-                    <td><small style="color: var(--gray);">${escapeHtml(m.time || '-')}</small></td>
-                </tr>
-            `).join('');
+                    <td><button type="button" class="link-btn" onclick="openDetails(${i})">${esc(s.full_name)}</button></td>
+                    <td>${esc(s.halaqaName)}</td>
+                    <td>${s.exit?.approved_by_admin ? '<span class="badge-ok">تمت الموافقة من قبل الإدارة</span>' : '<span class="badge-no">بدون استئذان</span>'} <button type="button" class="btn btn-sm" onclick="openDetails(${i})">فتح</button></td>
+                </tr>`).join('');
         }
 
-        async function sendSupervisorMessage() {
-            const senderName = getActiveSupervisorName() || 'مشرف الحلقة';
-            const textEl = document.getElementById('supervisor-message-text');
-            const text = textEl ? textEl.value.trim() : '';
+        function openDetails(i) {
+            const s = studentsCache[i]; if (!s) return; selectedStudent = s;
+            const items = [
+                ['الاسم', s.full_name], ['الحلقة', s.halaqaName], ['الهوية', s.id], ['رقم ولي الأمر', s.guardian_phone || '-'],
+                ['الجنسية', s.nationality || '-'], ['المرحلة', s.academic_stage || '-'], ['النقاط', s.points ?? 0],
+                ['الاستئذان', s.exit?.approved_by_admin ? 'تمت الموافقة من قبل الإدارة' : 'لا يوجد'], ['ملاحظة الإدارة', s.exit?.note || '-']
+            ];
+            document.getElementById('details-grid').innerHTML = items.map(([k,v]) => `<div class="box"><small>${esc(k)}</small><strong>${esc(v)}</strong></div>`).join('');
+            document.getElementById('exit-note').value = s.exit?.note || '';
+            document.getElementById('details-panel').classList.add('open');
+        }
+        const closeDetails = () => { selectedStudent = null; document.getElementById('details-panel').classList.remove('open'); };
 
-            if (!text) {
-                alert('يرجى كتابة نص الرسالة قبل الإرسال.');
-                return;
-            }
+        async function setExitApproval(approved) {
+            if (!selectedStudent || !sb) return;
+            const note = (document.getElementById('exit-note').value || '').trim() || (approved ? 'معتمد بورقة من الإدارة' : '');
+            await sb.from('student_exit_permissions').upsert({ student_id: selectedStudent.id, approved_by_admin: approved, note, record_date: todayKey() }, { onConflict: 'student_id' });
+            await loadStudents();
+        }
 
-            if (cloudStorage) {
-                try {
-                    await cloudStorage.sendMessageToAdministration(text, `رسالة من مشرف الحلقة ${senderName}`);
-                } catch (err) {
-                    alert(err?.message || 'تعذر إرسال الرسالة في السحابة.');
+        async function loadMessages() {
+            const tbody = document.getElementById('msgs-body');
+            try {
+                const msgs = await store?.listMySentMessages?.();
+                if (msgs?.length) {
+                    tbody.innerHTML = msgs.map(m => `<tr><td>${esc(m.message_body)}</td><td>${esc(m.reply_body || 'بانتظار رد الإدارة')}</td><td>${esc(m.created_at ? new Date(m.created_at).toLocaleString('ar-SA') : '-')}</td></tr>`).join('');
                     return;
                 }
-            }
-
-            const timeStr = new Date().toLocaleString('ar-SA');
-            const dateStr = typeof getLocalDateStr === 'function' ? getLocalDateStr() : new Date().toISOString().slice(0, 10);
-
-            const messages = JSON.parse(localStorage.getItem('teachers_messages') || '[]');
-            messages.unshift({
-                teacher: senderName,
-                text: text,
-                time: timeStr,
-                date: dateStr
-            });
-            localStorage.setItem('teachers_messages', JSON.stringify(messages.slice(0, 500)));
-
-            if (typeof syncToCloud === 'function') {
-                syncToCloud('رسالة مشرف حلقة', senderName, text, {
-                    sheet: typeof SHEETS_12 !== 'undefined' ? SHEETS_12.MESSAGES : 'messages',
-                    teacher: senderName,
-                    text: text,
-                    time: timeStr,
-                    date: dateStr
-                });
-            }
-
-            textEl.value = '';
-            await renderSupervisorMessagesHistory();
-            alert('تم إرسال الرسالة إلى الإدارة بنجاح.');
+            } catch {}
+            tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;color:var(--gray);">لا توجد رسائل سابقة.</td></tr>';
         }
 
-        window.onload = async function() {
-            const storage = initCloudStorage();
-            if (storage) {
-                try {
-                    const profile = await storage.getCurrentStaffProfile();
-                    const roleLower = String(profile.role || '').toLowerCase();
-                    if (roleLower === 'admin' || roleLower === 'general_manager' || roleLower === 'gm') {
-                        window.location.replace('system.html');
-                        return;
-                    }
-                    if (roleLower === 'supervisor') {
-                        window.location.replace('admin.html');
-                        return;
-                    }
-                    if (roleLower === 'teacher') {
-                        window.location.replace('teacher.html');
-                        return;
-                    }
-                    if (roleLower !== 'monitor') {
-                        window.location.replace('index.html');
-                        return;
-                    }
-                    sessionStorage.setItem('current_user_name', profile.full_name);
-                    sessionStorage.setItem('current_user_role', profile.role);
-                    localStorage.setItem('current_user_name', profile.full_name);
-                    localStorage.setItem('current_user_role', profile.role);
-                } catch {
-                    // السماح بالاستمرار في وضع التوافق المحلي عند عدم توفر جلسة سحابية مفعّلة
-                }
-            }
+        async function sendMessage() {
+            const text = (document.getElementById('msg-text').value || '').trim();
+            if (!text || !store?.sendMessageToAdministration) return;
+            await store.sendMessageToAdministration(text, `رسالة من مشرف الحلقات ${activeName()}`);
+            document.getElementById('msg-text').value = '';
+            await loadMessages();
+        }
 
-            const savedName = sessionStorage.getItem('current_user_name') || localStorage.getItem('current_user_name') || 'مشرف الحلقة';
-            document.getElementById('header-user-name').innerText = savedName;
-            const senderInput = document.getElementById('supervisor-sender-name');
-            if (senderInput && savedName && savedName !== 'مشرف الحلقة') {
-                senderInput.value = savedName;
-            }
+        async function logout() { try { await store?.logout?.(); } catch {} sessionStorage.clear(); location.href = 'index.html'; }
 
-            await checkSupervisorAttendanceState();
-            await loadHalaqatOptions();
-            await renderSupervisorMessagesHistory();
+        window.onload = async () => {
+            initCloud();
+            try {
+                const p = await store?.getCurrentStaffProfile?.();
+                const r = String(p?.role || '').toLowerCase();
+                if (r === 'admin' || r === 'general_manager' || r === 'gm') return location.replace('system.html');
+                if (r === 'supervisor') return location.replace('admin.html');
+                if (r === 'teacher') return location.replace('teacher.html');
+                if (r && r !== 'monitor') return location.replace('index.html');
+                if (p?.full_name) { sessionStorage.setItem('current_user_name', p.full_name); document.getElementById('sender-name').value = p.full_name; }
+            } catch {}
+            document.getElementById('header-user-name').textContent = sessionStorage.getItem('current_user_name') || 'مشرف الحلقات';
+            applyDayLock(); renderShift(); await loadHalaqat(); await loadStudents(); await loadMessages();
         };
-
-        async function logout() {
-            if (cloudStorage) {
-                try {
-                    await cloudStorage.logout();
-                } catch {}
-            }
-            sessionStorage.removeItem('current_user_role');
-            sessionStorage.removeItem('current_user_name');
-            localStorage.removeItem('current_user_role');
-            localStorage.removeItem('current_user_name');
-            window.location.href = 'index.html';
-        }
     </script>
 </body>
 </html>
