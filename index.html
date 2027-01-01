@@ -10,354 +10,403 @@
         :root {
             --primary: #0369a1;
             --secondary: #0284c7;
-            --light-blue: #e0f2fe;
+            --accent: #e0f2fe;
             --sky-tint: #f0f9ff;
             --danger: #e63946;
             --dark: #1e293b;
             --gray: #64748b;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
-     body {
-    background: linear-gradient(135deg, #bae6fd 0%, #e0f2fe 55%, #f0f9ff 100%);
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    color: var(--dark);
-    position: relative;
-    z-index: 0;
-}
+        body {
+            background: linear-gradient(135deg, #bae6fd 0%, #e0f2fe 55%, #f0f9ff 100%);
+            color: var(--dark);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: url('لوقو البخاري.jpeg');
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: min(460px, 75vw);
+            opacity: 0.08;
+            pointer-events: none;
+            z-index: 0;
+        }
 
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background-image: url('لوقو البخاري.jpeg');
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: min(460px, 75vw);
-    opacity: 0.08;
-    pointer-events: none;
-    z-index: -1;
-}
-
-.header-logo-img {
-    width: 44px;
-    height: 44px;
-    object-fit: contain;
-    background-color: #ffffff;
-    border-radius: 10px;
-    padding: 3px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.18);
-}
-        
-
-        .login-card {
-            background: #ffffff;
+        .login-shell {
             width: 100%;
-            max-width: 440px;
-            border-radius: 18px;
-            padding: 32px 28px;
+            max-width: 680px;
+            background: #ffffff;
+            border-radius: 22px;
             border: 1px solid #bae6fd;
-            box-shadow: 0 14px 35px rgba(3, 105, 161, 0.14);
-        }
-
-        .login-header {
+            box-shadow: 0 18px 42px rgba(3, 105, 161, 0.16);
+            padding: 32px 26px;
+            position: relative;
+            z-index: 1;
             text-align: center;
-            margin-bottom: 24px;
-        }
-        .login-header i {
-            font-size: 2.5rem;
-            color: var(--primary);
-            background: var(--light-blue);
-            width: 68px;
-            height: 68px;
-            line-height: 68px;
-            border-radius: 50%;
-            margin-bottom: 12px;
-        }
-        .login-header img {
-    width: 76px;
-    height: 76px;
-    object-fit: contain;
-    background-color: #ffffff;
-    border-radius: 14px;
-    padding: 4px;
-    margin-bottom: 10px;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
-}
-        .login-header h1 {
-            font-size: 1.4rem;
-            color: var(--primary);
-            font-weight: 900;
-        }
-        .login-header p {
-            color: var(--gray);
-            font-size: 0.92rem;
-            margin-top: 4px;
         }
 
-        .form-group {
-            margin-bottom: 16px;
-            text-align: right;
+        .brand-logo {
+            width: 92px;
+            height: 92px;
+            border-radius: 20px;
+            object-fit: cover;
+            border: 3px solid var(--accent);
+            margin: 0 auto 14px;
+            display: block;
+            background: #fff;
         }
+
+        /* شاشة الترحيب الأولية بدون أي أزرار */
+        #welcome-screen {
+            padding: 28px 10px;
+            animation: fadeIn 0.45s ease;
+        }
+        .welcome-title {
+            font-size: clamp(1.35rem, 3.2vw, 2rem);
+            font-weight: 900;
+            color: var(--primary);
+            line-height: 1.5;
+        }
+        .welcome-subtitle {
+            margin-top: 10px;
+            color: var(--gray);
+            font-size: 0.98rem;
+            font-weight: 600;
+        }
+        .welcome-loader {
+            width: 160px;
+            height: 5px;
+            background: var(--accent);
+            border-radius: 999px;
+            margin: 22px auto 0;
+            overflow: hidden;
+            position: relative;
+        }
+        .welcome-loader::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            width: 55%;
+            background: var(--secondary);
+            border-radius: 999px;
+            animation: slideBar 1.4s ease-in-out infinite;
+        }
+
+        @keyframes slideBar {
+            0% { transform: translateX(180%); }
+            100% { transform: translateX(-180%); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hidden { display: none !important; }
+
+        /* خانتا الاختيار */
+        .role-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 22px;
+        }
+        .role-card {
+            background: var(--sky-tint);
+            border: 2px solid #bae6fd;
+            border-radius: 16px;
+            padding: 24px 16px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 1.08rem;
+        }
+        .role-card:hover {
+            border-color: var(--secondary);
+            background: var(--accent);
+            transform: translateY(-2px);
+        }
+        .role-card i {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+        .role-card span.role-desc {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--gray);
+        }
+
+        /* نموذج الدخول بعد اختيار الخانة */
+        .auth-panel {
+            margin-top: 22px;
+            text-align: right;
+            border-top: 2px solid var(--accent);
+            padding-top: 20px;
+        }
+        .auth-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .auth-header h2 {
+            font-size: 1.15rem;
+            color: var(--primary);
+        }
+        .form-group { margin-bottom: 14px; }
         .form-group label {
             display: block;
             margin-bottom: 6px;
             font-weight: 700;
             font-size: 0.92rem;
-            color: var(--dark);
         }
         .form-control {
             width: 100%;
             padding: 11px 14px;
-            border: 2px solid #e2e8f0;
+            border: 2px solid #cbd5e1;
             border-radius: 10px;
+            background: var(--sky-tint);
             font-size: 0.95rem;
-            background-color: var(--sky-tint);
-            color: var(--dark);
-            transition: 0.2s;
         }
         .form-control:focus {
-            border-color: var(--secondary);
-            background-color: #ffffff;
             outline: none;
+            border-color: var(--secondary);
+            background: #fff;
         }
-
-        .password-wrapper {
-            position: relative;
-            display: flex;
-            align-items: center;
-        }
-        .password-wrapper .form-control {
-            padding-left: 44px;
-        }
-        .toggle-password-btn {
-            position: absolute;
-            left: 10px;
-            background: transparent;
+        .btn {
+            background: var(--primary);
+            color: #fff;
             border: none;
-            color: var(--gray);
+            padding: 11px 18px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.95rem;
             cursor: pointer;
-            font-size: 1rem;
-            padding: 6px;
             display: inline-flex;
             align-items: center;
-            justify-content: center;
-            transition: color 0.2s;
-        }
-        .toggle-password-btn:hover {
-            color: var(--primary);
-        }
-
-        .btn-login {
-            width: 100%;
-            background-color: var(--primary);
-            color: white;
-            border: none;
-            padding: 12px;
-            border-radius: 10px;
-            font-size: 1rem;
-            font-weight: 800;
-            cursor: pointer;
-            transition: 0.2s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
             gap: 8px;
+            transition: 0.2s;
+        }
+        .btn:hover { background: var(--secondary); }
+        .btn-back {
+            background: #e2e8f0;
+            color: var(--dark);
+            padding: 7px 12px;
+            font-size: 0.85rem;
+        }
+        .btn-back:hover { background: #cbd5e1; }
+        .status-msg {
             margin-top: 10px;
-        }
-        .btn-login:hover:not(:disabled) {
-            background-color: var(--secondary);
-            transform: translateY(-1px);
-        }
-        .btn-login:disabled {
-            opacity: 0.7;
-            cursor: not-allowed;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--danger);
+            min-height: 20px;
         }
 
-        .error-msg {
-            background-color: #f8d7da;
-            color: #842029;
-            padding: 10px 12px;
-            border-radius: 8px;
-            font-size: 0.88rem;
-            font-weight: 700;
-            margin-bottom: 14px;
-            display: none;
-            text-align: center;
+        @media (max-width: 600px) {
+            .role-grid { grid-template-columns: 1fr; }
+            .login-shell { padding: 24px 16px; }
         }
     </style>
 
-<!-- تحميل مكتبة Supabase والملف السحابي -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
-<script src="storage.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="storage.js"></script>
 </head>
 <body>
+    <main class="login-shell">
+        <img src="لوقو البخاري.jpeg" alt="لوقو مجمع الإمام البخاري" class="brand-logo">
 
-    <div class="login-card">
-        <div class="login-header">
-            <img src="لوقو البخاري.jpeg" alt="شعار مجمع الإمام البخاري القرآني بأبها">
-            <h1>مجمع الإمام البخاري القرآني بأبها</h1>
-           
-        </div>
+        <!-- 1) شاشة الترحيب أولاً قبل ظهور أي أزرار -->
+        <section id="welcome-screen" aria-live="polite">
+            <h1 class="welcome-title">مرحباً بكم في مجمع الإمام البخاري القرآني بأبها</h1>
+            <p class="welcome-subtitle">جاري تجهيز بوابة الدخول...</p>
+            <div class="welcome-loader"></div>
+        </section>
 
-        <div id="login-error" class="error-msg"></div>
+        <!-- 2) الخانتان بعد الترحيب -->
+        <section id="entry-choice-screen" class="hidden">
+            <h1 class="welcome-title" style="font-size: 1.45rem;">مرحباً بكم في مجمع الإمام البخاري القرآني بأبها</h1>
+            <p class="welcome-subtitle">اختر نوع الدخول للمتابعة</p>
 
-        <form id="login-form" onsubmit="handleLogin(event)">
-            <div class="form-group">
-                <label for="login-username">اسم المستخدم / المعرف الوظيفي</label>
-                <input type="text" id="login-username" class="form-control" placeholder="أدخل اسم المستخدم أو المعرف" autocomplete="username" required>
+            <div class="role-grid">
+                <button type="button" class="role-card" onclick="selectLoginType('guardian')">
+                    <i class="fa-solid fa-user-graduate"></i>
+                    <span>تسجيل ولي أمر طالب</span>
+                    <span class="role-desc">متابعة تقييم الطالب ونقاطه</span>
+                </button>
+                <button type="button" class="role-card" onclick="selectLoginType('staff')">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                    <span>تسجيل موظف</span>
+                    <span class="role-desc">بوابة المعلم والإدارة والإشراف</span>
+                </button>
             </div>
 
-            <div class="form-group">
-                <label for="login-password">كلمة المرور</label>
-                <div class="password-wrapper">
-                    <input type="password" id="login-password" class="form-control" placeholder="أدخل كلمة المرور" autocomplete="current-password" required>
-                    <button type="button" class="toggle-password-btn" onclick="togglePasswordVisibility()" title="إظهار أو إخفاء كلمة المرور" aria-label="إظهار أو إخفاء كلمة المرور">
-                        <i id="toggle-password-icon" class="fa-solid fa-eye"></i>
+            <!-- نموذج الدخول الخاص بالخانة المختارة -->
+            <div id="auth-panel" class="auth-panel hidden">
+                <div class="auth-header">
+                    <h2 id="auth-panel-title">تسجيل الدخول</h2>
+                    <button type="button" class="btn btn-back" onclick="resetChoice()">
+                        <i class="fa-solid fa-arrow-right"></i> تغيير الاختيار
                     </button>
                 </div>
-            </div>
 
-            <button type="submit" id="login-submit-btn" class="btn-login">
-                <i class="fa-solid fa-right-to-bracket"></i> دخول للنظام
-            </button>
-        </form>
-    </div>
+                <form id="login-form" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label id="login-id-label" for="login-identifier">رقم الجوال أو البريد الإلكتروني</label>
+                        <input type="text" id="login-identifier" class="form-control" required autocomplete="username">
+                    </div>
+                    <div id="password-group" class="form-group">
+                        <label for="login-password">كلمة المرور</label>
+                        <input type="password" id="login-password" class="form-control" required autocomplete="current-password">
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%; justify-content: center;">
+                        <i class="fa-solid fa-right-to-bracket"></i> دخول
+                    </button>
+                    <div id="login-status" class="status-msg"></div>
+                </form>
+            </div>
+        </section>
+    </main>
 
     <script>
+        let selectedMode = null;
+
+        function showChoiceScreen() {
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('entry-choice-screen').classList.remove('hidden');
+        }
+
+        function selectLoginType(mode) {
+            selectedMode = mode;
+            const panel = document.getElementById('auth-panel');
+            const title = document.getElementById('auth-panel-title');
+            const idLabel = document.getElementById('login-id-label');
+            const idInput = document.getElementById('login-identifier');
+            const pwGroup = document.getElementById('password-group');
+            const pwInput = document.getElementById('login-password');
+            const status = document.getElementById('login-status');
+
+            status.textContent = '';
+            panel.classList.remove('hidden');
+
+            if (mode === 'guardian') {
+                title.textContent = 'تسجيل ولي أمر طالب';
+                idLabel.textContent = 'رقم جوال ولي الأمر أو رقم هوية الطالب';
+                idInput.placeholder = '05xxxxxxxx';
+                pwGroup.classList.add('hidden');
+                pwInput.required = false;
+            } else {
+                title.textContent = 'تسجيل موظف';
+                idLabel.textContent = 'البريد الإلكتروني الوظيفي للموظف';
+                idInput.placeholder = 'teacher@example.com';
+                pwGroup.classList.remove('hidden');
+                pwInput.required = true;
+            }
+            idInput.focus();
+        }
+
+        function resetChoice() {
+            selectedMode = null;
+            document.getElementById('auth-panel').classList.add('hidden');
+            document.getElementById('login-status').textContent = '';
+        }
+
         function getSupabaseClient() {
             if (window.bukhariSupabase) return window.bukhariSupabase;
-            if (window.supabaseClient) return window.supabaseClient;
-
             const cfg = window.BUKHARI_SUPABASE_CONFIG || {};
-            const url = cfg.url || localStorage.getItem("bukhari_supabase_url") || "";
-            const anonKey = cfg.anonKey || localStorage.getItem("bukhari_supabase_anon_key") || "";
-
-            if (url && anonKey && window.supabase && typeof window.supabase.createClient === "function") {
+            const url = cfg.url || localStorage.getItem('bukhari_supabase_url') || '';
+            const anonKey = cfg.anonKey || localStorage.getItem('bukhari_supabase_anon_key') || '';
+            if (url && anonKey && window.supabase && typeof window.supabase.createClient === 'function') {
                 window.bukhariSupabase = window.supabase.createClient(url, anonKey);
                 return window.bukhariSupabase;
             }
             return null;
         }
 
-        function getStorageInstance() {
-            const sb = getSupabaseClient();
-            if (sb && typeof createBukhariStorage === "function") {
-                try {
-                    return createBukhariStorage(sb);
-                } catch (e) {
-                    console.warn("تعذر تهيئة createBukhariStorage:", e);
-                }
-            }
-            return null;
-        }
-
-        function togglePasswordVisibility() {
-            const input = document.getElementById("login-password");
-            const icon = document.getElementById("toggle-password-icon");
-            if (!input || !icon) return;
-
-            const isHidden = input.type === "password";
-            input.type = isHidden ? "text" : "password";
-            icon.classList.toggle("fa-eye", !isHidden);
-            icon.classList.toggle("fa-eye-slash", isHidden);
-        }
-
-        function showError(msg) {
-            const errBox = document.getElementById("login-error");
-            errBox.textContent = msg;
-            errBox.style.display = "block";
-        }
-
-        function hideError() {
-            const errBox = document.getElementById("login-error");
-            if (errBox) errBox.style.display = "none";
-        }
-
-        function setLoginLoading(isLoading) {
-            const btn = document.getElementById("login-submit-btn");
-            if (!btn) return;
-            btn.disabled = isLoading;
-            btn.dataset.origHtml = btn.dataset.origHtml || btn.innerHTML;
-            btn.innerHTML = isLoading
-                ? '<i class="fa-solid fa-spinner fa-spin"></i> جاري التحقق...'
-                : btn.dataset.origHtml;
-        }
-
-        // الأدمن والمدير العام لهما نفس الصلاحية والتوجيه
-        function redirectByRole(role) {
-            const r = String(role || "").trim().toLowerCase();
-            if (
-                r === "admin" ||
-                r === "general_manager" ||
-                r === "gm" ||
-                r === "مدير عام" ||
-                r === "manager" ||
-                r === "أدمن"
-            ) {
-                window.location.href = "system.html";
-            } else if (r === "supervisor" || r === "إداري") {
-                window.location.href = "admin.html";
-            } else if (r === "teacher" || r === "معلم") {
-                window.location.href = "teacher.html";
-            } else if (r === "monitor" || r === "مشرف حلقة" || r === "مشرف") {
-                window.location.href = "supervisor.html";
-            } else {
-                window.location.href = "system.html";
-            }
-        }
-
         async function handleLogin(event) {
             event.preventDefault();
-            hideError();
+            const status = document.getElementById('login-status');
+            const identifier = document.getElementById('login-identifier').value.trim();
+            const password = document.getElementById('login-password').value;
 
-            const username = document.getElementById("login-username").value.trim();
-            const password = document.getElementById("login-password").value;
-
-            if (!username || !password) {
-                showError("يرجى إدخال اسم المستخدم وكلمة المرور.");
+            if (!identifier) {
+                status.textContent = 'يرجى إدخال البيانات المطلوبة.';
                 return;
             }
 
-            setLoginLoading(true);
+            if (selectedMode === 'guardian') {
+                sessionStorage.setItem('guardian_identifier', identifier);
+                localStorage.setItem('guardian_identifier', identifier);
+                window.location.href = 'parent.html';
+                return;
+            }
+
+            const sb = getSupabaseClient();
+            if (!sb) {
+                status.textContent = 'تعذر الاتصال بخدمة المصادقة حالياً.';
+                return;
+            }
+
+            status.style.color = 'var(--primary)';
+            status.textContent = 'جاري التحقق من الحساب...';
+
             try {
-                const storage = getStorageInstance();
-                if (!storage) {
-                    showError("تعذر الاتصال بخدمة التحقق السحابية، تأكد من إعدادات الاتصال.");
+                const { data, error } = await sb.auth.signInWithPassword({ email: identifier, password });
+                if (error || !data?.user) {
+                    status.style.color = 'var(--danger)';
+                    status.textContent = 'بيانات الدخول غير صحيحة.';
                     return;
                 }
 
-                const { profile } = await storage.loginWithStaffId(username, password);
-                sessionStorage.setItem("current_user_name", profile.full_name);
-                sessionStorage.setItem("current_user_role", profile.role);
-                sessionStorage.setItem("current_staff_id", profile.staff_id);
-                redirectByRole(profile.role);
-            } catch (err) {
-                showError(err?.message || "بيانات الدخول غير صحيحة أو الحساب مجمّد.");
-            } finally {
-                setLoginLoading(false);
+                let role = 'teacher';
+                let fullName = data.user.email || 'المعلم';
+
+                if (typeof createBukhariStorage === 'function') {
+                    const storage = createBukhariStorage(sb);
+                    try {
+                        const profile = await storage.getCurrentStaffProfile();
+                        role = String(profile.role || 'teacher').toLowerCase();
+                        fullName = profile.full_name || fullName;
+                    } catch {}
+                }
+
+                sessionStorage.setItem('current_user_name', fullName);
+                sessionStorage.setItem('current_user_role', role);
+                localStorage.setItem('current_user_name', fullName);
+                localStorage.setItem('current_user_role', role);
+
+                if (role === 'admin' || role === 'general_manager' || role === 'gm') {
+                    window.location.replace('system.html');
+                } else if (role === 'supervisor') {
+                    window.location.replace('admin.html');
+                } else if (role === 'monitor') {
+                    window.location.replace('supervisor.html');
+                } else {
+                    window.location.replace('teacher.html');
+                }
+            } catch {
+                status.style.color = 'var(--danger)';
+                status.textContent = 'حدث خطأ أثناء تسجيل الدخول.';
             }
         }
 
-        window.addEventListener("DOMContentLoaded", async () => {
-            const storage = getStorageInstance();
-            if (!storage) return;
-
-            try {
-                const profile = await storage.getCurrentStaffProfile();
-                if (profile && profile.role) {
-                    sessionStorage.setItem("current_user_name", profile.full_name);
-                    sessionStorage.setItem("current_user_role", profile.role);
-                    sessionStorage.setItem("current_staff_id", profile.staff_id);
-                    redirectByRole(profile.role);
-                }
-            } catch {
-                // لا توجد جلسة نشطة بعد
-            }
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(showChoiceScreen, 1600);
         });
     </script>
 </body>
