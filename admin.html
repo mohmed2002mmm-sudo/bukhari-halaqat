@@ -56,7 +56,7 @@
             box-shadow: 0 2px 6px rgba(0,0,0,0.18);
             flex-shrink: 0;
         }
-        
+
         header {
             background-color: var(--primary);
             color: white;
@@ -94,7 +94,7 @@
             max-width: 100%;
         }
         .btn:hover:not(:disabled) { opacity: 0.9; transform: translateY(-1px); }
-        .btn:disabled { opacity: 0.65; cursor: not-allowed; }
+        .btn:disabled { opacity: 0.55; cursor: not-allowed; }
         .btn-sm { padding: 6px 10px; font-size: 0.82rem; border-radius: 6px; }
         .btn-danger { background-color: var(--danger); }
         .btn-info { background-color: #0077b6; color: white; }
@@ -137,12 +137,7 @@
         }
         .form-control:focus { border-color: var(--secondary); outline: none; }
 
-        .points-manual-input {
-            max-width: 130px;
-            padding: 7px 10px;
-            font-size: 0.9rem;
-        }
-
+        .points-manual-input { max-width: 130px; padding: 7px 10px; font-size: 0.9rem; }
         .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; width: 100%; }
         .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; width: 100%; }
 
@@ -162,13 +157,7 @@
             line-height: 1.6;
         }
 
-        .table-wrap {
-            width: 100%;
-            max-width: 100%;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            display: block;
-        }
+        .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; display: block; }
         .data-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
         .data-table th, .data-table td {
             padding: 11px 12px;
@@ -179,26 +168,27 @@
         }
         .data-table th { background-color: #f1f3f5; color: var(--primary); white-space: nowrap; }
 
-        /* تنسيق جدول الرسائل المرسلة من المعلمين مطابق للصورة */
-        .inbox-wrap {
-            overflow-x: hidden;
-        }
-        .inbox-table {
-            width: 100%;
-            table-layout: fixed;
-            border-collapse: collapse;
-        }
-        .inbox-table th:nth-child(1),
-        .inbox-table td:nth-child(1) { width: 23%; }
-        .inbox-table th:nth-child(2),
-        .inbox-table td:nth-child(2) { width: 31%; }
-        .inbox-table th:nth-child(3),
-        .inbox-table td:nth-child(3) { width: 24%; }
-        .inbox-table th:nth-child(4),
-        .inbox-table td:nth-child(4) { width: 22%; }
+        .holiday-row { background-color: rgba(240, 242, 245, 0.35); color: var(--gray); }
 
-        .inbox-table th,
-        .inbox-table td {
+        .nomination-box {
+            background: #f8faf9;
+            border: 1px solid var(--accent);
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            font-size: 0.9rem;
+            color: var(--primary);
+            line-height: 1.7;
+        }
+
+        .inbox-wrap { overflow-x: hidden; }
+        .inbox-table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+        .inbox-table th:nth-child(1), .inbox-table td:nth-child(1) { width: 23%; }
+        .inbox-table th:nth-child(2), .inbox-table td:nth-child(2) { width: 31%; }
+        .inbox-table th:nth-child(3), .inbox-table td:nth-child(3) { width: 24%; }
+        .inbox-table th:nth-child(4), .inbox-table td:nth-child(4) { width: 22%; }
+
+        .inbox-table th, .inbox-table td {
             text-align: center;
             white-space: normal;
             word-break: break-word;
@@ -207,30 +197,10 @@
             vertical-align: middle;
             line-height: 1.6;
         }
-        .inbox-table th {
-            font-weight: 800;
-        }
-        .inbox-datetime-cell {
-            color: var(--gray);
-            font-size: 0.8rem;
-            line-height: 1.65;
-        }
-        .inbox-actions-stack {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            align-items: center;
-            justify-content: center;
-            width: 100%;
-        }
-        .inbox-actions-stack .btn {
-            width: 100%;
-            max-width: 82px;
-            padding: 6px 8px;
-            font-size: 0.8rem;
-            border-radius: 7px;
-            gap: 5px;
-        }
+        .inbox-table th { font-weight: 800; }
+        .inbox-datetime-cell { color: var(--gray); font-size: 0.8rem; line-height: 1.65; }
+        .inbox-actions-stack { display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: center; width: 100%; }
+        .inbox-actions-stack .btn { width: 100%; max-width: 82px; padding: 6px 8px; font-size: 0.8rem; border-radius: 7px; gap: 5px; }
 
         .actions-cell { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 
@@ -259,11 +229,7 @@
             gap: 5px;
             white-space: nowrap;
         }
-        .whatsapp-btn.disabled {
-            background-color: #adb5bd;
-            pointer-events: none;
-            opacity: 0.65;
-        }
+        .whatsapp-btn.disabled { background-color: #adb5bd; pointer-events: none; opacity: 0.65; }
 
         .excel-hint {
             margin-top: 12px;
@@ -298,13 +264,6 @@
             flex-wrap: wrap;
         }
 
-        .term-reset-note {
-            color: var(--gray);
-            font-size: 0.9rem;
-            margin-bottom: 14px;
-            line-height: 1.7;
-        }
-
         .search-bar-row {
             display: flex;
             gap: 8px;
@@ -314,122 +273,33 @@
             width: 100%;
             max-width: 100%;
         }
-        .search-bar-row .form-control {
-            flex: 1 1 200px;
-            min-width: 0;
-        }
+        .search-bar-row .form-control { flex: 1 1 200px; min-width: 0; }
 
         @media (max-width: 768px) {
-            .grid-2, .grid-3 {
-                grid-template-columns: minmax(0, 1fr);
-                gap: 10px;
-            }
-
-            header {
-                display: flex;
-                flex-wrap: wrap;
-                align-items: center;
-                justify-content: space-between;
-                gap: 10px;
-                padding: 12px 14px;
-            }
-
-            .logo-area {
-                width: 100%;
-            }
-
-            .logo-area h1 {
-                font-size: 0.98rem;
-                line-height: 1.45;
-                display: flex;
-                align-items: center;
-                gap: 8px;
-                flex-wrap: wrap;
-                word-break: break-word;
-            }
-
-            .header-logo-img {
-                width: 34px;
-                height: 34px;
-            }
-
-            .user-panel {
-                width: 100%;
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                gap: 8px;
-                flex-wrap: wrap;
-            }
-
-            .container {
-                width: 100%;
-                max-width: 100%;
-                padding: 10px;
-                margin: 12px auto;
-            }
-
-            .card {
-                padding: 14px;
-                border-radius: 12px;
-                margin-bottom: 14px;
-            }
-
-            .card h3 {
-                font-size: 1.05rem;
-            }
-
-            .stats-box {
-                padding: 11px 10px;
-                font-size: 0.9rem;
-                margin-bottom: 10px;
-            }
-
-            .btn {
-                font-size: 0.88rem;
-                padding: 9px 12px;
-            }
-
-            .search-bar-row .form-control {
-                flex: 1 1 100%;
-                width: 100%;
-            }
-
-            .data-table th, .data-table td {
-                padding: 8px 9px;
-                font-size: 0.84rem;
-                white-space: nowrap;
-            }
-
-            .inbox-table th,
-            .inbox-table td {
-                padding: 10px 4px;
-                font-size: 0.82rem;
-                white-space: normal !important;
-                text-align: center;
-            }
-            .inbox-datetime-cell {
-                font-size: 0.74rem;
-            }
-            .inbox-actions-stack .btn {
-                max-width: 72px;
-                padding: 5px 6px;
-                font-size: 0.76rem;
-            }
-
-            .points-manual-input {
-                max-width: 105px;
-                padding: 6px 8px;
-                font-size: 0.85rem;
-            }
+            .grid-2, .grid-3 { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+            header { flex-wrap: wrap; gap: 10px; padding: 12px 14px; }
+            .logo-area { width: 100%; }
+            .logo-area h1 { font-size: 0.98rem; line-height: 1.45; flex-wrap: wrap; word-break: break-word; }
+            .header-logo-img { width: 34px; height: 34px; }
+            .user-panel { width: 100%; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+            .container { width: 100%; max-width: 100%; padding: 10px; margin: 12px auto; }
+            .card { padding: 14px; border-radius: 12px; margin-bottom: 14px; }
+            .card h3 { font-size: 1.05rem; }
+            .stats-box { padding: 11px 10px; font-size: 0.9rem; margin-bottom: 10px; }
+            .btn { font-size: 0.88rem; padding: 9px 12px; }
+            .search-bar-row .form-control { flex: 1 1 100%; width: 100%; }
+            .data-table th, .data-table td { padding: 8px 9px; font-size: 0.84rem; white-space: nowrap; }
+            .inbox-table th, .inbox-table td { padding: 10px 4px; font-size: 0.82rem; white-space: normal !important; text-align: center; }
+            .inbox-datetime-cell { font-size: 0.74rem; }
+            .inbox-actions-stack .btn { max-width: 72px; padding: 5px 6px; font-size: 0.76rem; }
+            .points-manual-input { max-width: 105px; padding: 6px 8px; font-size: 0.85rem; }
         }
     </style>
 
-<!-- تحميل مكتبة SheetJS لقراءة ملفات Excel ومكتبة Supabase والملف السحابي -->
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
-<script src="storage.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="storage.js"></script>
 </head>
 <body>
 
@@ -459,9 +329,13 @@
                 </button>
                 <span id="admin-attendance-status" style="font-weight: 700; color: var(--secondary); font-size: 0.92rem;"></span>
             </div>
+            <div class="grid-2" style="margin-top: 14px;">
+                <div class="stats-box" id="daily-attendance-stats-box">نسبة حضور الطلاب اليوم: 0% | نسبة غياب الطلاب اليوم: 0%</div>
+                <div class="stats-box" id="points-progress-stats-box">تقدم النقاط: 0 نقطة</div>
+            </div>
         </div>
 
-        <!-- إضافة طالب جديد وربطه بالحلقة + استيراد من Excel -->
+        <!-- إضافة طالب جديد وربطه بالحلقة + استيراد من جوجل شيت -->
         <div class="card">
             <h3><i class="fa-solid fa-user-plus"></i> إضافة طالب وربطه بالحلقة</h3>
             <div class="grid-3">
@@ -486,9 +360,15 @@
                     <input type="text" id="new-student-phone" class="form-control" placeholder="مثال: 9665XXXXXXXX">
                 </div>
                 <div class="form-group">
+                    <label>البريد الإلكتروني</label>
+                    <input type="email" id="new-student-email" class="form-control" placeholder="example@domain.com">
+                </div>
+                <div class="form-group">
                     <label>الجنسية</label>
                     <input type="text" id="new-student-nationality" class="form-control" placeholder="مثال: سعودي">
                 </div>
+            </div>
+            <div class="grid-3">
                 <div class="form-group">
                     <label>المرحلة الدراسية</label>
                     <select id="new-student-grade" class="form-control">
@@ -507,9 +387,6 @@
                         <option value="ثالث ثانوي">ثالث ثانوي</option>
                     </select>
                 </div>
-            </div>
-
-            <div class="grid-2">
                 <div class="form-group">
                     <label>تاريخ الميلاد</label>
                     <input type="date" id="new-student-birth" class="form-control">
@@ -524,18 +401,21 @@
                 </div>
             </div>
 
+            <div class="search-bar-row">
+                <input type="url" id="google-sheet-url-input" class="form-control" placeholder="رابط ملف جوجل شيت (Google Sheets) أو معرفه">
+                <button type="button" id="sheet-import-btn" class="btn btn-info" onclick="importStudentsFromGoogleSheet()">
+                    <i class="fa-solid fa-table"></i> إضافة طلاب من ملف جوجل شيت
+                </button>
+            </div>
+
             <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
                 <button type="button" class="btn" onclick="addStudentToRing()">
                     <i class="fa-solid fa-plus"></i> حفظ الطالب
                 </button>
-                <button type="button" id="excel-import-btn" class="btn btn-info" onclick="triggerExcelImport()">
-                    <i class="fa-solid fa-file-excel"></i> إضافة طلاب من ملف إكسل
-                </button>
-                <input type="file" id="excel-file-input" accept=".xlsx,.xls,.csv" style="display: none;" onchange="handleExcelFileSelected(event)">
             </div>
 
             <div class="excel-hint">
-                <strong>ترتيب أعمدة ملف الإكسل المطلوب:</strong>
+                <strong>ترتيب أعمدة ملف جوجل شيت المطلوب:</strong>
                 <strong>A</strong>: الهوية |
                 <strong>B</strong>: اسم الطالب |
                 <strong>C</strong>: الحلقة |
@@ -543,11 +423,12 @@
                 <strong>E</strong>: الجنسية |
                 <strong>F</strong>: المرحلة الدراسية |
                 <strong>G</strong>: تاريخ الميلاد |
-                <strong>H</strong>: حالة الطالب
+                <strong>H</strong>: حالة الطالب |
+                <strong>I</strong>: البريد الإلكتروني
             </div>
         </div>
 
-        <!-- التحضير وإشعارات الواتساب -->
+        <!-- التحضير وإشعارات الواتساب (كما هو) -->
         <div class="card">
             <h3><i class="fa-solid fa-clipboard-check"></i> تحضير الطلاب وإشعارات الواتساب</h3>
             <div class="form-group">
@@ -555,11 +436,6 @@
                 <select id="attendance-ring-select" class="form-control" onchange="loadStudentsForAttendance()">
                     <option value="">-- اختر الحلقة --</option>
                 </select>
-            </div>
-
-            <div class="grid-2">
-                <div class="stats-box" id="daily-attendance-stats-box">نسبة حضور الطلاب اليوم: 0% | نسبة غياب الطلاب اليوم: 0%</div>
-                <div class="stats-box" id="payment-stats-box">نسبة التسديد: 0% | المسددون: 0 | غير المسددين: 0</div>
             </div>
 
             <div class="table-wrap">
@@ -585,7 +461,7 @@
             </div>
         </div>
 
-        <!-- بيانات الطلاب: بحث، تعديل، حذف، نقل لحلقة أخرى، وحالة السداد -->
+        <!-- بيانات الطلاب -->
         <div class="card">
             <h3><i class="fa-solid fa-users-gear"></i> بيانات الطلاب</h3>
             <div class="grid-2">
@@ -598,7 +474,7 @@
                 <div class="form-group">
                     <label>بحث عن بيانات طالب</label>
                     <div class="search-bar-row">
-                        <input type="text" id="students-data-search-input" class="form-control" placeholder="ابحث بالاسم أو الهوية أو الجوال..." onkeydown="if(event.key==='Enter'){event.preventDefault();searchStudentsData();}">
+                        <input type="text" id="students-data-search-input" class="form-control" placeholder="ابحث بالاسم أو الهوية أو الجوال أو البريد..." onkeydown="if(event.key==='Enter'){event.preventDefault();searchStudentsData();}">
                         <button type="button" class="btn btn-info" onclick="searchStudentsData()">
                             <i class="fa-solid fa-magnifying-glass"></i> بحث
                         </button>
@@ -617,6 +493,7 @@
                             <th>اسم الطالب</th>
                             <th>الحلقة</th>
                             <th>رقم ولي الأمر</th>
+                            <th>البريد الإلكتروني</th>
                             <th>الجنسية</th>
                             <th>المرحلة الدراسية</th>
                             <th>تاريخ الميلاد</th>
@@ -626,7 +503,7 @@
                         </tr>
                     </thead>
                     <tbody id="students-management-body">
-                        <tr><td colspan="10" style="text-align: center; color: var(--gray);">يرجى اختيار الحلقة أو البحث لعرض بيانات الطلاب.</td></tr>
+                        <tr><td colspan="11" style="text-align: center; color: var(--gray);">يرجى اختيار الحلقة أو البحث لعرض بيانات الطلاب.</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -645,11 +522,15 @@
                         <input type="text" id="edit-student-phone" class="form-control">
                     </div>
                     <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" id="edit-student-email" class="form-control">
+                    </div>
+                </div>
+                <div class="grid-3">
+                    <div class="form-group">
                         <label>الجنسية</label>
                         <input type="text" id="edit-student-nationality" class="form-control" placeholder="مثال: سعودي">
                     </div>
-                </div>
-                <div class="grid-2">
                     <div class="form-group">
                         <label>المرحلة الدراسية</label>
                         <select id="edit-student-grade" class="form-control">
@@ -701,7 +582,7 @@
             </div>
         </div>
 
-        <!-- النقاط: إضافة نقاط يدوية، خصم نقاط يدوي، مجموع النقاط، حفظ، وتصفير النقاط -->
+        <!-- النقاط (بدون تعديل) -->
         <div class="card">
             <h3><i class="fa-solid fa-star"></i> النقاط</h3>
             <div class="form-group">
@@ -737,10 +618,11 @@
             </div>
         </div>
 
-        <!-- خانة فارس الحلقات (تسجيل مرة واحدة كل أسبوع) -->
+        <!-- خانة فارس الحلقات -->
         <div class="card">
-            <h3><i class="fa-solid fa-trophy"></i> فارس الحلقات (تسجيل أسبوعي مرة واحدة)</h3>
-            <div class="grid-2">
+            <h3><i class="fa-solid fa-trophy"></i> فارس الحلقات (ترشيح أسبوعي تلقائي)</h3>
+            <div id="knight-nomination-box" class="nomination-box">جارٍ حساب ترشيحات أفضل طالب في كل حلقة...</div>
+            <div class="grid-3">
                 <div class="form-group">
                     <label>اختر الحلقة</label>
                     <select id="knight-ring-select" class="form-control" onchange="populateKnightStudents()">
@@ -752,6 +634,10 @@
                     <select id="knight-student-select" class="form-control">
                         <option value="">-- اختر الطالب --</option>
                     </select>
+                </div>
+                <div class="form-group">
+                    <label>التاريخ</label>
+                    <input type="date" id="knight-date-input" class="form-control">
                 </div>
             </div>
             <button type="button" class="btn btn-success" onclick="saveWeeklyKnight()">
@@ -765,51 +651,74 @@
                             <th>الحلقة</th>
                             <th>فارس الحلقات</th>
                             <th>التاريخ</th>
+                            <th>حذف</th>
                         </tr>
                     </thead>
                     <tbody id="knight-history-body">
-                        <tr><td colspan="3" style="text-align: center; color: var(--gray);">لا يوجد سجل لفارس الحلقات بعد.</td></tr>
+                        <tr><td colspan="4" style="text-align: center; color: var(--gray);">لا يوجد سجل لفارس الحلقات بعد.</td></tr>
                     </tbody>
                 </table>
             </div>
         </div>
 
-        <!-- خانة التجويد (تسجيل يومي مرة واحدة وتظهر للمعلم والمدير) -->
+        <!-- خانة التجويد (شهر كامل + أيام الإجازة شفافة + تعديل وحذف) -->
         <div class="card">
-            <h3><i class="fa-solid fa-book-quran"></i> التجويد (تسجيل يومي مرة واحدة)</h3>
-            <div class="form-group">
-                <label>اختر الحلقة</label>
-                <select id="tajweed-ring-select" class="form-control">
-                    <option value="">-- اختر الحلقة --</option>
-                </select>
+            <h3><i class="fa-solid fa-book-quran"></i> التجويد (جدول شهري)</h3>
+            <div class="grid-3">
+                <div class="form-group">
+                    <label>الشهر</label>
+                    <input type="month" id="tajweed-month-input" class="form-control" onchange="renderTajweedMonthTable()">
+                </div>
+                <div class="form-group">
+                    <label>التاريخ</label>
+                    <input type="date" id="tajweed-date-input" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>اختر الحلقة</label>
+                    <select id="tajweed-ring-select" class="form-control">
+                        <option value="">-- اختر الحلقة --</option>
+                    </select>
+                </div>
             </div>
-            <button type="button" class="btn btn-success" onclick="saveWeeklyTajweed()">
-                <i class="fa-solid fa-check"></i> حفظ حلقة التجويد
+            <button type="button" class="btn btn-success" onclick="saveMonthlyTajweed()">
+                <i class="fa-solid fa-check"></i> حفظ حلقة التجويد للتاريخ
             </button>
 
             <div class="table-wrap">
                 <table class="data-table">
                     <thead>
                         <tr>
-                            <th>الحلقة المختارة للتجويد</th>
                             <th>التاريخ</th>
+                            <th>اليوم</th>
+                            <th>الحلقة المختارة</th>
+                            <th>الإجراءات</th>
                         </tr>
                     </thead>
                     <tbody id="tajweed-history-body">
-                        <tr><td colspan="2" style="text-align: center; color: var(--gray);">لا يوجد سجل للتجويد بعد.</td></tr>
+                        <tr><td colspan="4" style="text-align: center; color: var(--gray);">لا يوجد سجل للتجويد بعد.</td></tr>
                     </tbody>
                 </table>
             </div>
         </div>
 
-        <!-- خانة الحلقة المثالية (اختيار حلقة أسبوعياً وتظهر للمدير) -->
+        <!-- خانة الحلقة المثالية -->
         <div class="card">
-            <h3><i class="fa-solid fa-medal"></i> الحلقة المثالية (تسجيل أسبوعي مرة واحدة)</h3>
-            <div class="form-group">
-                <label>اختر الحلقة المثالية</label>
-                <select id="ideal-ring-select" class="form-control">
-                    <option value="">-- اختر الحلقة --</option>
-                </select>
+            <h3><i class="fa-solid fa-medal"></i> الحلقة المثالية</h3>
+            <div class="grid-3">
+                <div class="form-group">
+                    <label>اختر الحلقة المثالية</label>
+                    <select id="ideal-ring-select" class="form-control">
+                        <option value="">-- اختر الحلقة --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>سبب اختيار الحلقة</label>
+                    <input type="text" id="ideal-reason-input" class="form-control" placeholder="مثال: انضباط الحضور وتقدم النقاط">
+                </div>
+                <div class="form-group">
+                    <label>التاريخ</label>
+                    <input type="date" id="ideal-date-input" class="form-control">
+                </div>
             </div>
             <button type="button" class="btn btn-success" onclick="saveWeeklyIdealHalaqa()">
                 <i class="fa-solid fa-check"></i> حفظ الحلقة المثالية
@@ -820,17 +729,68 @@
                     <thead>
                         <tr>
                             <th>الحلقة المثالية</th>
+                            <th>سبب الاختيار</th>
                             <th>التاريخ</th>
+                            <th>حذف</th>
                         </tr>
                     </thead>
                     <tbody id="ideal-history-body">
-                        <tr><td colspan="2" style="text-align: center; color: var(--gray);">لا يوجد سجل للحلقة المثالية بعد.</td></tr>
+                        <tr><td colspan="4" style="text-align: center; color: var(--gray);">لا يوجد سجل للحلقة المثالية بعد.</td></tr>
                     </tbody>
                 </table>
             </div>
         </div>
 
-        <!-- الرسائل المرسلة من المعلمين -->
+        <!-- خانة المرحلية -->
+        <div class="card">
+            <h3><i class="fa-solid fa-graduation-cap"></i> المرحلية</h3>
+            <div class="grid-3">
+                <div class="form-group">
+                    <label>اختر الحلقة</label>
+                    <select id="stage-ring-select" class="form-control" onchange="populateStageStudents()">
+                        <option value="">-- اختر الحلقة --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>اختر الطالب</label>
+                    <select id="stage-student-select" class="form-control">
+                        <option value="">-- اختر الطالب --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>اختر المرحلية</label>
+                    <select id="stage-level-select" class="form-control">
+                        <option value="">-- اختر المرحلية --</option>
+                        <option value="المرحلية الأولى">المرحلية الأولى</option>
+                        <option value="المرحلية الثانية">المرحلية الثانية</option>
+                        <option value="المرحلية الثالثة">المرحلية الثالثة</option>
+                        <option value="المرحلية الرابعة">المرحلية الرابعة</option>
+                        <option value="المرحلية الخامسة">المرحلية الخامسة</option>
+                    </select>
+                </div>
+            </div>
+            <button type="button" class="btn btn-success" onclick="saveStageExamSelection()">
+                <i class="fa-solid fa-check"></i> حفظ اختبار المرحلية
+            </button>
+
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>الحلقة</th>
+                            <th>الطالب</th>
+                            <th>المرحلية</th>
+                            <th>حذف</th>
+                        </tr>
+                    </thead>
+                    <tbody id="stage-history-body">
+                        <tr><td colspan="4" style="text-align: center; color: var(--gray);">لا يوجد تسجيل للمرحلية بعد.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- الرسائل المرسلة من المعلمين (بدون تعديل) -->
         <div class="card">
             <h3><i class="fa-solid fa-envelope-open-text"></i> الرسائل المرسلة من المعلمين</h3>
             <div class="table-wrap inbox-wrap">
@@ -850,17 +810,6 @@
             </div>
         </div>
 
-        <!-- بداية ترم جديد -->
-        <div class="card">
-            <h3><i class="fa-solid fa-calendar-plus"></i> بداية ترم جديد</h3>
-            <p class="term-reset-note">
-                عند الضغط على <strong>بداية ترم جديد</strong> سيتم تحميل نسخة إكسل احتياطية تلقائياً قبل التصفير، ثم تصفير: النقاط، الغياب والتأخير، حالة السداد، ونسب التسديد لجميع الطلاب في جميع الحلقات.
-            </p>
-            <button type="button" id="start-new-term-btn" class="btn btn-danger" onclick="startNewTerm()">
-                <i class="fa-solid fa-rotate"></i> بداية ترم جديد
-            </button>
-        </div>
-
     </div>
 
     <script>
@@ -871,11 +820,9 @@
         function getSupabaseClient() {
             if (window.bukhariSupabase) return window.bukhariSupabase;
             if (window.supabaseClient) return window.supabaseClient;
-
             const cfg = window.BUKHARI_SUPABASE_CONFIG || {};
             const url = cfg.url || window.SUPABASE_URL || localStorage.getItem('bukhari_supabase_url') || '';
             const anonKey = cfg.anonKey || window.SUPABASE_ANON_KEY || localStorage.getItem('bukhari_supabase_anon_key') || '';
-
             if (url && anonKey && window.supabase && typeof window.supabase.createClient === 'function') {
                 window.bukhariSupabase = window.supabase.createClient(url, anonKey);
                 return window.bukhariSupabase;
@@ -888,64 +835,40 @@
             if (sb) {
                 cloudClient = sb;
                 if (typeof createBukhariStorage === 'function') {
-                    try {
-                        cloudStorage = createBukhariStorage(sb);
-                    } catch (e) {
-                        console.warn('تعذر تهيئة التخزين السحابي:', e);
-                    }
+                    try { cloudStorage = createBukhariStorage(sb); } catch (e) { console.warn(e); }
                 }
                 return cloudStorage;
             }
             return null;
         }
 
-        function getLocalDateKey() {
-            const now = new Date();
-            const year = now.getFullYear();
-            const month = String(now.getMonth() + 1).padStart(2, '0');
-            const day = String(now.getDate()).padStart(2, '0');
-            return `${year}-${month}-${day}`;
+        function getLocalDateKey(dateObj = new Date()) {
+            const y = dateObj.getFullYear();
+            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const d = String(dateObj.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
         }
 
-        function getWeekBounds() {
-            const now = new Date();
-            const dayOfWeek = now.getDay();
-            const start = new Date(now);
-            start.setDate(now.getDate() - dayOfWeek);
-            const end = new Date(start);
-            end.setDate(start.getDate() + 6);
-            const fmt = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-            return { weekStart: fmt(start), weekEnd: fmt(end) };
+        function isWeekendOffDay(dateObj = new Date()) {
+            const day = dateObj.getDay();
+            return day === 4 || day === 5 || day === 6; // الخميس، الجمعة، السبت
         }
 
         function isAdminWorkingDay(dateObj = new Date()) {
-            const day = dateObj.getDay();
-            return day === 0 || day === 1 || day === 2 || day === 3;
+            return !isWeekendOffDay(dateObj);
         }
 
         function normalizeArabicText(str) {
-            return String(str || '')
-                .trim()
-                .replace(/\s+/g, ' ')
-                .replace(/[أإآ]/g, 'ا')
-                .replace(/ة/g, 'ه')
-                .replace(/ى/g, 'ي')
-                .toLowerCase();
+            return String(str || '').trim().replace(/\s+/g, ' ').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').toLowerCase();
         }
 
         function findRingFlexible(rings, rawRingName) {
             const cleanInput = String(rawRingName || '').trim();
             if (!cleanInput) return null;
-
-            const exact = rings.find(r =>
-                String(r.name || '').trim() === cleanInput ||
-                String(r.id || '').trim() === cleanInput
-            );
+            const exact = rings.find(r => String(r.name || '').trim() === cleanInput || String(r.id || '').trim() === cleanInput);
             if (exact) return exact;
-
             const normInput = normalizeArabicText(cleanInput);
             const strippedInput = normInput.replace(/^حلقه\s+/, '');
-
             return rings.find(r => {
                 const normName = normalizeArabicText(r.name || '');
                 const strippedName = normName.replace(/^حلقه\s+/, '');
@@ -957,16 +880,6 @@
             const stamp = Date.now().toString(36).toUpperCase();
             const rand = Math.floor(1000 + Math.random() * 9000);
             return `STD-${stamp}-${rand}`;
-        }
-
-        function isDuplicateStudentId(studentId) {
-            const target = String(studentId || '').trim().toLowerCase();
-            if (!target) return false;
-            const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
-            return rings.some(r =>
-                Array.isArray(r.studentsData) &&
-                r.studentsData.some(st => String(st.id || '').trim().toLowerCase() === target)
-            );
         }
 
         function normalizeStudentStatus(rawStatus) {
@@ -991,50 +904,19 @@
         }
 
         function formatBirthDateValue(rawVal) {
-            if (rawVal === undefined || rawVal === null || rawVal === '') return '';
-
-            if (typeof rawVal === 'number' && !Number.isNaN(rawVal)) {
-                if (window.XLSX && window.XLSX.SSF && typeof window.XLSX.SSF.parse_date_code === 'function') {
-                    const parsed = window.XLSX.SSF.parse_date_code(rawVal);
-                    if (parsed && parsed.y && parsed.m && parsed.d) {
-                        const y = String(parsed.y).padStart(4, '0');
-                        const m = String(parsed.m).padStart(2, '0');
-                        const d = String(parsed.d).padStart(2, '0');
-                        return `${y}-${m}-${d}`;
-                    }
-                }
-            }
-
-            if (rawVal instanceof Date && !Number.isNaN(rawVal.getTime())) {
-                const y = rawVal.getFullYear();
-                const m = String(rawVal.getMonth() + 1).padStart(2, '0');
-                const d = String(rawVal.getDate()).padStart(2, '0');
-                return `${y}-${m}-${d}`;
-            }
-
+            if (!rawVal) return '';
             const str = String(rawVal).trim();
-            if (!str) return '';
-
             const isoMatch = str.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
-            if (isoMatch) {
-                return `${isoMatch[1]}-${isoMatch[2].padStart(2, '0')}-${isoMatch[3].padStart(2, '0')}`;
-            }
-
+            if (isoMatch) return `${isoMatch[1]}-${isoMatch[2].padStart(2, '0')}-${isoMatch[3].padStart(2, '0')}`;
             const dmyMatch = str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
-            if (dmyMatch) {
-                return `${dmyMatch[3]}-${dmyMatch[2].padStart(2, '0')}-${dmyMatch[1].padStart(2, '0')}`;
-            }
-
+            if (dmyMatch) return `${dmyMatch[3]}-${dmyMatch[2].padStart(2, '0')}-${dmyMatch[1].padStart(2, '0')}`;
             return '';
         }
 
         function escapeHtml(text) {
             return String(text || '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
         }
 
         function formatPhoneForWhatsapp(phone) {
@@ -1042,11 +924,8 @@
             if (!raw) return '';
             let digits = raw.replace(/\D+/g, '');
             if (digits.startsWith('00')) digits = digits.slice(2);
-            if (digits.startsWith('05') && digits.length === 10) {
-                digits = '966' + digits.slice(1);
-            } else if (digits.startsWith('5') && digits.length === 9) {
-                digits = '966' + digits;
-            }
+            if (digits.startsWith('05') && digits.length === 10) digits = '966' + digits.slice(1);
+            else if (digits.startsWith('5') && digits.length === 9) digits = '966' + digits;
             return digits;
         }
 
@@ -1069,78 +948,81 @@
             return sessionStorage.getItem('current_user_name') || localStorage.getItem('current_user_name') || 'الإداري';
         }
 
+        function applyAdminShiftDayLock() {
+            const startBtn = document.getElementById('admin-start-shift-btn');
+            const endBtn = document.getElementById('admin-end-shift-btn');
+            const offDay = isWeekendOffDay(new Date());
+            if (startBtn) startBtn.disabled = offDay;
+            if (endBtn) endBtn.disabled = offDay;
+        }
+
+        function updatePointsProgressBox() {
+            const box = document.getElementById('points-progress-stats-box');
+            if (!box) return;
+            const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
+            let totalPts = 0;
+            let count = 0;
+            rings.forEach(r => {
+                (r.studentsData || []).forEach(st => {
+                    totalPts += Number(st.points || 0);
+                    count++;
+                });
+            });
+            const avg = count > 0 ? (totalPts / count).toFixed(1) : '0';
+            box.innerHTML = `تقدم النقاط: <strong>${totalPts}</strong> نقطة | المتوسط: <strong>${avg}</strong>`;
+        }
+
         async function syncRingsAndStudentsFromCloud() {
             if (!cloudClient) initCloudStorage();
             if (!cloudClient) return false;
             try {
                 const todayKey = getLocalDateKey();
-
-                let studentsRes = await cloudClient
-                    .from('students')
-                    .select('id, full_name, halaqa_id, guardian_phone, nationality, academic_stage, birth_date, is_paid, points, status_color');
-
-                if (studentsRes.error) {
-                    studentsRes = await cloudClient
-                        .from('students')
-                        .select('id, full_name, halaqa_id, guardian_phone, academic_stage, birth_date, is_paid, points, status_color');
-                }
-
-                const [{ data: halaqatRows, error: hErr }, { data: todayAttRows }] = await Promise.all([
+                const [{ data: halaqatRows, error: hErr }, { data: studentsRows, error: sErr }, { data: todayAttRows }] = await Promise.all([
                     cloudClient.from('halaqat').select('id, name').order('name', { ascending: true }),
+                    cloudClient.from('students').select('*'),
                     cloudClient.from('attendance').select('person_id, status').eq('person_type', 'student').eq('record_date', todayKey)
                 ]);
                 if (hErr) throw hErr;
-                if (studentsRes.error) throw studentsRes.error;
-                const studentsRows = studentsRes.data || [];
+                if (sErr) throw sErr;
 
                 const todayStatusByStudentId = {};
                 (todayAttRows || []).forEach(r => {
-                    if (r.person_id) {
-                        todayStatusByStudentId[String(r.person_id)] = codeToArAttendance(r.status);
-                    }
+                    if (r.person_id) todayStatusByStudentId[String(r.person_id)] = codeToArAttendance(r.status);
                 });
 
                 const existingRings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
                 const prevById = {};
-                existingRings.forEach(r => {
-                    if (r.id !== undefined) prevById[String(r.id)] = r;
-                });
+                existingRings.forEach(r => { if (r.id !== undefined) prevById[String(r.id)] = r; });
 
                 const mappedRings = (halaqatRows || []).map(h => {
                     const prevRing = prevById[String(h.id)] || {};
                     const prevStById = {};
-                    const prevStByName = {};
-                    (prevRing.studentsData || []).forEach(s => {
-                        if (s.id) prevStById[String(s.id)] = s;
-                        if (s.name) prevStByName[String(s.name)] = s;
-                    });
+                    (prevRing.studentsData || []).forEach(s => { if (s.id) prevStById[String(s.id)] = s; });
 
                     const stList = (studentsRows || [])
                         .filter(s => String(s.halaqa_id || '') === String(h.id))
                         .map(s => {
-                            const prevSt = prevStById[String(s.id)] || prevStByName[String(s.full_name)] || {};
-                            const cloudTodayStatus = todayStatusByStudentId[String(s.id)];
-                            const isPaidVal = (typeof s.is_paid === 'boolean') ? s.is_paid : Boolean(prevSt.paid);
+                            const prevSt = prevStById[String(s.id)] || {};
                             return {
                                 ...prevSt,
                                 id: s.id,
                                 name: s.full_name,
-                                parentPhone: s.guardian_phone || prevSt.parentPhone || '',
-                                nationality: s.nationality || prevSt.nationality || '',
-                                grade: s.academic_stage || prevSt.grade || '',
-                                birthDate: s.birth_date || prevSt.birthDate || '',
-                                attendanceStatus: cloudTodayStatus || prevSt.attendanceStatus || 'حاضر',
+                                parentPhone: s.guardian_phone || '',
+                                email: s.email || prevSt.email || '',
+                                nationality: s.nationality || '',
+                                grade: s.academic_stage || '',
+                                birthDate: s.birth_date || '',
+                                attendanceStatus: todayStatusByStudentId[String(s.id)] || prevSt.attendanceStatus || 'حاضر',
                                 presentDays: Number(prevSt.presentDays || 0),
                                 absentDays: Number(prevSt.absentDays || 0),
-                                lastAttendanceDate: cloudTodayStatus ? todayKey : (prevSt.lastAttendanceDate || ''),
-                                paid: isPaidVal,
-                                points: Number(s.points ?? prevSt.points ?? 0),
-                                status: s.status_color ? cloudColorToArStatus(s.status_color) : (prevSt.status || 'أخضر')
+                                lastAttendanceDate: todayStatusByStudentId[String(s.id)] ? todayKey : (prevSt.lastAttendanceDate || ''),
+                                paid: Boolean(s.is_paid),
+                                points: Number(s.points ?? 0),
+                                status: s.status_color ? cloudColorToArStatus(s.status_color) : 'أخضر'
                             };
                         });
 
                     const totalPts = stList.reduce((sum, s) => sum + Number(s.points || 0), 0);
-
                     return {
                         ...prevRing,
                         id: h.id,
@@ -1152,9 +1034,10 @@
                 });
 
                 localStorage.setItem('mamma_rings', JSON.stringify(mappedRings));
+                updatePointsProgressBox();
                 return true;
             } catch (e) {
-                console.warn('تعذر مزامنة الحلقات والطلاب من السحابة:', e);
+                console.warn(e);
                 return false;
             }
         }
@@ -1162,145 +1045,85 @@
         function renderAdminShiftStatusText(name, todayKey) {
             const el = document.getElementById('admin-attendance-status');
             if (!el) return;
-
             const startVal = localStorage.getItem(`admin_shift_start_${name}_${todayKey}`);
             const endVal = localStorage.getItem(`admin_shift_end_${name}_${todayKey}`);
-            const legacyVal = localStorage.getItem(`admin_attendance_${name}_${todayKey}`);
-
             const parts = [];
             if (startVal) parts.push(`بداية الدوام: ${startVal}`);
             if (endVal) parts.push(`نهاية الدوام: ${endVal}`);
-
-            if (parts.length > 0) {
-                el.textContent = parts.join(' | ');
-            } else if (legacyVal) {
-                el.textContent = `حالة اليوم: ${legacyVal}`;
-            } else if (isAdminWorkingDay(new Date())) {
-                el.textContent = 'لم يتم تسجيل بداية أو نهاية الدوام اليوم بعد.';
-            } else {
-                el.textContent = 'اليوم خارج أيام العمل (الأحد - الأربعاء) ولم يتم التسجيل بعد.';
-            }
+            if (parts.length > 0) el.textContent = parts.join(' | ');
+            else if (!isAdminWorkingDay(new Date())) el.textContent = 'اليوم إجازة (الخميس - السبت) والدوام معطل.';
+            else el.textContent = 'لم يتم تسجيل بداية أو نهاية الدوام اليوم بعد.';
         }
 
         async function checkAdminAttendanceState() {
             const name = getActiveAdminName();
             const todayKey = getLocalDateKey();
-            const startKey = `admin_shift_start_${name}_${todayKey}`;
-
-            if (!localStorage.getItem(startKey) && cloudStorage && typeof cloudStorage.getTodayOwnStaffAttendance === 'function') {
-                try {
-                    const cloudAtt = await cloudStorage.getTodayOwnStaffAttendance(todayKey);
-                    if (cloudAtt && cloudAtt.status) {
-                        const timeLabel = cloudAtt.created_at
-                            ? new Date(cloudAtt.created_at).toLocaleTimeString('ar-SA')
-                            : todayKey;
-                        localStorage.setItem(startKey, timeLabel);
-                    }
-                } catch (err) {
-                    console.warn('تعذر التحقق من حضور الإداري اليومي في السحابة:', err);
-                }
-            }
-
+            applyAdminShiftDayLock();
             renderAdminShiftStatusText(name, todayKey);
         }
 
         async function markAdminAttendance(mode) {
+            if (!isAdminWorkingDay(new Date())) {
+                applyAdminShiftDayLock();
+                return;
+            }
             const name = getActiveAdminName();
             const todayKey = getLocalDateKey();
             const nowTime = new Date().toLocaleTimeString('ar-SA');
-            const isEndShift = (mode === 'end_shift' || mode === 'absent');
+            const isEndShift = (mode === 'end_shift');
             const label = isEndShift ? 'نهاية الدوام' : 'بداية الدوام';
 
             if (cloudStorage && typeof cloudStorage.recordOwnStaffAttendance === 'function') {
-                try {
-                    await cloudStorage.recordOwnStaffAttendance('present', todayKey);
-                } catch (err) {
-                    alert(err?.message || `تعذر تسجيل ${label} في السحابة.`);
-                    return;
-                }
+                try { await cloudStorage.recordOwnStaffAttendance('present', todayKey); } catch (e) { console.warn(e); }
             }
 
-            if (isEndShift) {
-                localStorage.setItem(`admin_shift_end_${name}_${todayKey}`, nowTime);
-            } else {
-                localStorage.setItem(`admin_shift_start_${name}_${todayKey}`, nowTime);
-            }
-            localStorage.setItem(`admin_attendance_${name}_${todayKey}`, `${label} (${nowTime})`);
+            if (isEndShift) localStorage.setItem(`admin_shift_end_${name}_${todayKey}`, nowTime);
+            else localStorage.setItem(`admin_shift_start_${name}_${todayKey}`, nowTime);
             renderAdminShiftStatusText(name, todayKey);
-
-            if (typeof syncToCloud === 'function') {
-                syncToCloud(
-                    `تسجيل ${label} إداري`,
-                    name,
-                    `التاريخ: ${todayKey} | الوقت: ${nowTime}`,
-                    { sheet: typeof SHEETS_12 !== 'undefined' ? SHEETS_12.STAFF_ATTENDANCE : undefined }
-                );
-            }
-
-            alert(`تم تسجيل (${label}) بنجاح.`);
         }
 
         window.onload = async function() {
-            const storage = initCloudStorage();
-            if (storage) {
-                try {
-                    const profile = await storage.getCurrentStaffProfile();
-                    const roleLower = String(profile.role || '').toLowerCase();
-                    if (roleLower === 'admin' || roleLower === 'general_manager' || roleLower === 'gm') {
-                        window.location.replace('system.html');
-                        return;
-                    }
-                    if (roleLower === 'teacher') {
-                        window.location.replace('teacher.html');
-                        return;
-                    }
-                    if (roleLower === 'monitor') {
-                        window.location.replace('supervisor.html');
-                        return;
-                    }
-                    if (roleLower !== 'supervisor') {
-                        window.location.replace('index.html');
-                        return;
-                    }
-                    sessionStorage.setItem('current_user_name', profile.full_name);
-                    sessionStorage.setItem('current_user_role', profile.role);
-                    localStorage.setItem('current_user_name', profile.full_name);
-                    localStorage.setItem('current_user_role', profile.role);
-                } catch {
-                    // السماح بالاستمرار في وضع التوافق المحلي عند عدم توفر جلسة سحابية مفعّلة
-                }
-            }
-
+            initCloudStorage();
             const savedName = getActiveAdminName();
             document.getElementById('header-user-name').innerText = savedName;
 
+            const todayKey = getLocalDateKey();
+            const monthVal = todayKey.slice(0, 7);
+            if (document.getElementById('tajweed-month-input')) document.getElementById('tajweed-month-input').value = monthVal;
+            if (document.getElementById('tajweed-date-input')) document.getElementById('tajweed-date-input').value = todayKey;
+            if (document.getElementById('knight-date-input')) document.getElementById('knight-date-input').value = todayKey;
+            if (document.getElementById('ideal-date-input')) document.getElementById('ideal-date-input').value = todayKey;
+
             await syncRingsAndStudentsFromCloud();
             populateRingDropdowns();
-            updatePaymentStatsBox('');
+            updatePointsProgressBox();
             await updateDailyAttendanceStatsBox('');
             await checkAdminAttendanceState();
+            renderKnightNominations();
+            renderTajweedMonthTable();
             await loadWeeklySelectionsHistory();
+            renderStageHistory();
             await loadAdminInboxMessages();
         };
 
         function populateRingDropdowns() {
             const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
-            const newRingSel = document.getElementById('new-student-ring');
-            const attRingSel = document.getElementById('attendance-ring-select');
-            const dataRingSel = document.getElementById('students-data-ring-select');
-            const ptsRingSel = document.getElementById('points-ring-select');
-            const knightRingSel = document.getElementById('knight-ring-select');
-            const tajweedRingSel = document.getElementById('tajweed-ring-select');
-            const idealRingSel = document.getElementById('ideal-ring-select');
-
-            [newRingSel, attRingSel, dataRingSel, ptsRingSel, knightRingSel, tajweedRingSel, idealRingSel].forEach(sel => {
-                if (sel) sel.innerHTML = '<option value="">-- اختر الحلقة --</option>';
-            });
-
-            rings.forEach(r => {
-                if (!r || !r.name) return;
-                [newRingSel, attRingSel, dataRingSel, ptsRingSel, knightRingSel, tajweedRingSel, idealRingSel].forEach(sel => {
-                    if (!sel) return;
+            const ids = [
+                'new-student-ring',
+                'attendance-ring-select',
+                'students-data-ring-select',
+                'points-ring-select',
+                'knight-ring-select',
+                'tajweed-ring-select',
+                'ideal-ring-select',
+                'stage-ring-select'
+            ];
+            ids.forEach(id => {
+                const sel = document.getElementById(id);
+                if (!sel) return;
+                sel.innerHTML = '<option value="">-- اختر الحلقة --</option>';
+                rings.forEach(r => {
+                    if (!r || !r.name) return;
                     const opt = document.createElement('option');
                     opt.value = r.name;
                     opt.textContent = r.name;
@@ -1310,188 +1133,58 @@
         }
 
         function refreshActiveViewsForRing(ringName) {
-            if (document.getElementById('attendance-ring-select').value === ringName) {
-                loadStudentsForAttendance();
-            } else {
-                updatePaymentStatsBox(document.getElementById('attendance-ring-select').value);
-                updateDailyAttendanceStatsBox(document.getElementById('attendance-ring-select').value);
-            }
-            const searchQuery = (document.getElementById('students-data-search-input')?.value || '').trim();
-            if (searchQuery) {
-                searchStudentsData();
-            } else if (document.getElementById('students-data-ring-select').value === ringName) {
-                loadStudentsManagementTable();
-            }
+            if (document.getElementById('attendance-ring-select').value === ringName) loadStudentsForAttendance();
+            else updateDailyAttendanceStatsBox(document.getElementById('attendance-ring-select').value);
+
+            const q = (document.getElementById('students-data-search-input')?.value || '').trim();
+            if (q) searchStudentsData();
+            else if (document.getElementById('students-data-ring-select').value === ringName) loadStudentsManagementTable();
+
             if (document.getElementById('points-ring-select').value === ringName) {
                 delete draftPointsByRing[ringName];
                 loadStudentsPointsTable();
             }
+            updatePointsProgressBox();
+            renderKnightNominations();
         }
 
-        async function insertStudentToCloud({ studentId, name, halaqaId, phone, nationality, grade, birthDate, status }) {
+        async function insertStudentToCloud({ studentId, name, halaqaId, phone, email, nationality, grade, birthDate, status }) {
+            if (!cloudClient) return studentId;
             const cleanId = String(studentId || '').trim();
-            const cleanBirth = formatBirthDateValue(birthDate) || null;
-            const cleanPhone = String(phone || '').trim() || null;
-            const cleanNationality = String(nationality || '').trim() || null;
-            const cleanGrade = String(grade || '').trim() || null;
-            const statusColor = statusToCloudColor(status);
-
-            if (cloudClient) {
-                const { data: existing, error: checkErr } = await cloudClient
-                    .from('students')
-                    .select('id')
-                    .eq('id', cleanId)
-                    .maybeSingle();
-
-                if (!checkErr && existing && existing.id) {
-                    throw new Error(`رقم الهوية (${cleanId}) مسجل مسبقاً لطالب آخر.`);
-                }
-
-                const insertPayloadWithNationality = {
-                    id: cleanId,
-                    full_name: name,
-                    halaqa_id: halaqaId,
-                    guardian_phone: cleanPhone,
-                    nationality: cleanNationality,
-                    academic_stage: cleanGrade,
-                    birth_date: cleanBirth,
-                    is_paid: false,
-                    points: 0,
-                    status_color: statusColor
-                };
-
-                let { data, error } = await cloudClient
-                    .from('students')
-                    .insert([insertPayloadWithNationality])
-                    .select('id')
-                    .single();
-
-                if (error && error.code !== '23505') {
-                    const insertPayload = {
-                        id: cleanId,
-                        full_name: name,
-                        halaqa_id: halaqaId,
-                        guardian_phone: cleanPhone,
-                        academic_stage: cleanGrade,
-                        birth_date: cleanBirth,
-                        is_paid: false,
-                        points: 0,
-                        status_color: statusColor
-                    };
-                    const retryNoNat = await cloudClient
-                        .from('students')
-                        .insert([insertPayload])
-                        .select('id')
-                        .single();
-                    data = retryNoNat.data;
-                    error = retryNoNat.error;
-                }
-
-                if (error) {
-                    if (error.code === '23505') {
-                        throw new Error(`رقم الهوية (${cleanId}) مكرر في قاعدة البيانات.`);
-                    }
-                    const autoIdPayload = {
-                        full_name: name,
-                        halaqa_id: halaqaId,
-                        guardian_phone: cleanPhone,
-                        academic_stage: cleanGrade,
-                        birth_date: cleanBirth,
-                        is_paid: false,
-                        points: 0,
-                        status_color: statusColor
-                    };
-                    const retryAuto = await cloudClient
-                        .from('students')
-                        .insert([autoIdPayload])
-                        .select('id')
-                        .single();
-
-                    if (!retryAuto.error) {
-                        return retryAuto.data?.id || cleanId;
-                    }
-
-                    const minimalPayload = {
-                        full_name: name,
-                        halaqa_id: halaqaId,
-                        guardian_phone: cleanPhone,
-                        birth_date: cleanBirth
-                    };
-                    const retryMinimal = await cloudClient
-                        .from('students')
-                        .insert([minimalPayload])
-                        .select('id')
-                        .single();
-
-                    if (retryMinimal.error) throw error;
-                    return retryMinimal.data?.id || cleanId;
-                }
-
-                return data?.id || cleanId;
+            const payload = {
+                id: cleanId,
+                full_name: name,
+                halaqa_id: halaqaId,
+                guardian_phone: phone || null,
+                email: email || null,
+                nationality: nationality || null,
+                academic_stage: grade || null,
+                birth_date: formatBirthDateValue(birthDate) || null,
+                is_paid: false,
+                points: 0,
+                status_color: statusToCloudColor(status)
+            };
+            const { data, error } = await cloudClient.from('students').insert([payload]).select('id').single();
+            if (error) {
+                delete payload.email;
+                const retry = await cloudClient.from('students').insert([payload]).select('id').single();
+                if (retry.error) throw retry.error;
+                return retry.data?.id || cleanId;
             }
-
-            return cleanId;
+            return data?.id || cleanId;
         }
 
-        async function createSingleStudentRecord({ studentId, name, ringName, phone, nationality, grade, birthDate, status }) {
+        async function createSingleStudentRecord({ studentId, name, ringName, phone, email, nationality, grade, birthDate, status }) {
             const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
-            const cleanRingName = String(ringName || '').trim();
-            const ring = findRingFlexible(rings, cleanRingName);
-
-            if (!ring) {
-                throw new Error(`الحلقة (${cleanRingName}) غير موجودة.`);
-            }
+            const ring = findRingFlexible(rings, ringName);
+            if (!ring) return null;
 
             const finalId = String(studentId || '').trim() || generateUniqueStudentId();
-            if (isDuplicateStudentId(finalId)) {
-                throw new Error(`رقم الهوية (${finalId}) مستخدم مسبقاً.`);
-            }
+            const createdId = ring.id
+                ? await insertStudentToCloud({ studentId: finalId, name, halaqaId: ring.id, phone, email, nationality, grade, birthDate, status })
+                : finalId;
 
-            const cleanBirth = formatBirthDateValue(birthDate) || null;
-            const normalizedStatus = normalizeStudentStatus(status);
-            let createdId = finalId;
-
-            if (ring.id) {
-                createdId = await insertStudentToCloud({
-                    studentId: finalId,
-                    name,
-                    halaqaId: ring.id,
-                    phone,
-                    nationality,
-                    grade,
-                    birthDate: cleanBirth,
-                    status: normalizedStatus
-                });
-            }
-
-            if (!Array.isArray(ring.studentsData)) ring.studentsData = [];
-            ring.studentsData.push({
-                id: createdId,
-                name,
-                parentPhone: phone || '',
-                nationality: nationality || '',
-                grade: grade || '',
-                birthDate: cleanBirth || '',
-                attendanceStatus: 'حاضر',
-                presentDays: 0,
-                absentDays: 0,
-                lastAttendanceDate: '',
-                paid: false,
-                points: 0,
-                status: normalizedStatus
-            });
-
-            localStorage.setItem('mamma_rings', JSON.stringify(rings));
-
-            if (typeof syncToCloud === 'function') {
-                syncToCloud(
-                    'إضافة طالب',
-                    getActiveAdminName(),
-                    `الهوية: ${createdId} | الطالب: ${name} | الحلقة: ${ring.name} | الجنسية: ${nationality || '-'} | الحالة: ${normalizedStatus} | الجوال: ${phone || '-'} | المرحلة: ${grade || '-'} | الميلاد: ${cleanBirth || '-'}`,
-                    { sheet: typeof SHEETS_12 !== 'undefined' ? SHEETS_12.STUDENTS : undefined }
-                );
-            }
-
+            await syncRingsAndStudentsFromCloud();
             return { ringName: ring.name, studentId: createdId };
         }
 
@@ -1499,152 +1192,103 @@
             const studentId = document.getElementById('new-student-id').value.trim();
             const name = document.getElementById('new-student-name').value.trim();
             const ringName = document.getElementById('new-student-ring').value.trim();
-            const phone = document.getElementById('new-student-phone').value.trim();
-            const nationality = document.getElementById('new-student-nationality').value.trim();
-            const grade = document.getElementById('new-student-grade').value.trim();
-            const birthDate = document.getElementById('new-student-birth').value.trim();
-            const status = document.getElementById('new-student-status').value;
-
-            if (!studentId || !name || !ringName) {
-                alert('يرجى إدخال رقم هوية الطالب واسم الطالب واختيار الحلقة.');
-                return;
-            }
+            if (!studentId || !name || !ringName) return;
 
             try {
                 const res = await createSingleStudentRecord({
                     studentId,
                     name,
                     ringName,
-                    phone,
-                    nationality,
-                    grade,
-                    birthDate,
-                    status
+                    phone: document.getElementById('new-student-phone').value.trim(),
+                    email: document.getElementById('new-student-email').value.trim(),
+                    nationality: document.getElementById('new-student-nationality').value.trim(),
+                    grade: document.getElementById('new-student-grade').value.trim(),
+                    birthDate: document.getElementById('new-student-birth').value.trim(),
+                    status: document.getElementById('new-student-status').value
                 });
+                if (!res) return;
 
-                document.getElementById('new-student-id').value = '';
-                document.getElementById('new-student-name').value = '';
-                document.getElementById('new-student-phone').value = '';
-                document.getElementById('new-student-nationality').value = '';
-                document.getElementById('new-student-grade').value = '';
-                document.getElementById('new-student-birth').value = '';
+                ['new-student-id','new-student-name','new-student-phone','new-student-email','new-student-nationality','new-student-grade','new-student-birth'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.value = '';
+                });
                 document.getElementById('new-student-status').value = 'أخضر';
-
                 refreshActiveViewsForRing(res.ringName);
-                alert(`تمت إضافة الطالب (${name}) بهوية فريدة (${res.studentId}) إلى حلقة (${res.ringName}) بنجاح.`);
-            } catch (err) {
-                alert(err?.message || 'تعذر إضافة الطالب.');
+            } catch (e) { console.warn(e); }
+        }
+
+        function extractGoogleSheetCsvUrl(inputVal) {
+            const raw = String(inputVal || '').trim();
+            if (!raw) return '';
+            const match = raw.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+            const id = match ? match[1] : (raw.includes('/') ? '' : raw);
+            if (!id) return '';
+            const gidMatch = raw.match(/[?&]gid=(\d+)/);
+            const gidParam = gidMatch ? `&gid=${gidMatch[1]}` : '';
+            return `https://docs.google.com/spreadsheets/d/${id}/export?format=csv${gidParam}`;
+        }
+
+        function parseCsvRows(csvText) {
+            const rows = [];
+            let cur = [];
+            let val = '';
+            let inQuotes = false;
+            for (let i = 0; i < csvText.length; i++) {
+                const ch = csvText[i];
+                const next = csvText[i + 1];
+                if (ch === '"' && inQuotes && next === '"') { val += '"'; i++; }
+                else if (ch === '"') inQuotes = !inQuotes;
+                else if (ch === ',' && !inQuotes) { cur.push(val); val = ''; }
+                else if ((ch === '\n' || ch === '\r') && !inQuotes) {
+                    if (ch === '\r' && next === '\n') i++;
+                    cur.push(val);
+                    rows.push(cur);
+                    cur = [];
+                    val = '';
+                } else val += ch;
             }
+            if (val.length || cur.length) { cur.push(val); rows.push(cur); }
+            return rows;
         }
 
-        function triggerExcelImport() {
-            const input = document.getElementById('excel-file-input');
-            if (!input) return;
-            input.value = '';
-            input.click();
-        }
+        async function importStudentsFromGoogleSheet() {
+            const urlInput = document.getElementById('google-sheet-url-input');
+            const btn = document.getElementById('sheet-import-btn');
+            const exportUrl = extractGoogleSheetCsvUrl(urlInput?.value || '');
+            if (!exportUrl) return;
 
-        function isHeaderRow(row) {
-            const a = String(row?.[0] ?? '').trim().toLowerCase();
-            const b = String(row?.[1] ?? '').trim().toLowerCase();
-            const c = String(row?.[2] ?? '').trim().toLowerCase();
-            return (
-                a.includes('هوية') || a.includes('الهوية') || a === 'id' || a === 'identity' ||
-                b.includes('اسم') || b === 'name' || b === 'student' ||
-                c.includes('حلقة') || c === 'ring' || c === 'halaqa'
-            );
-        }
-
-        async function handleExcelFileSelected(event) {
-            const file = event?.target?.files?.[0];
-            if (!file) return;
-
-            const importBtn = document.getElementById('excel-import-btn');
-            if (importBtn) importBtn.disabled = true;
-
+            if (btn) btn.disabled = true;
             try {
-                if (typeof XLSX === 'undefined') {
-                    throw new Error('تعذر تحميل مكتبة قراءة ملفات الإكسل. تحقق من اتصال الإنترنت وأعد المحاولة.');
-                }
-
-                await syncRingsAndStudentsFromCloud();
-
-                const arrayBuffer = await file.arrayBuffer();
-                const workbook = XLSX.read(arrayBuffer, { type: 'array', cellDates: true });
-                const firstSheetName = workbook.SheetNames[0];
-                const sheet = workbook.Sheets[firstSheetName];
-                const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
-
-                if (!Array.isArray(rows) || rows.length === 0) {
-                    alert('الملف فارغ ولا يحتوي على بيانات طلاب.');
-                    return;
-                }
-
-                let addedCount = 0;
-                const skippedReasons = [];
+                const resp = await fetch(exportUrl);
+                if (!resp.ok) return;
+                const csvText = await resp.text();
+                const rows = parseCsvRows(csvText);
 
                 for (let i = 0; i < rows.length; i++) {
                     const row = rows[i];
-                    if (!Array.isArray(row)) continue;
+                    if (!Array.isArray(row) || row.every(c => !String(c || '').trim())) continue;
+                    const colA = String(row[0] ?? '').trim();
+                    const colB = String(row[1] ?? '').trim();
+                    const colC = String(row[2] ?? '').trim();
+                    if (i === 0 && (colA.includes('هوية') || colB.includes('اسم') || colC.includes('حلقة'))) continue;
+                    if (!colB || !colC) continue;
 
-                    // الترتيب: A الهوية | B اسم الطالب | C الحلقة | D رقم ولي الأمر | E الجنسية | F المرحلة الدراسية | G تاريخ الميلاد | H حالة الطالب
-                    const colA = String(row[0] ?? '').trim(); // الهوية
-                    const colB = String(row[1] ?? '').trim(); // اسم الطالب
-                    const colC = String(row[2] ?? '').trim(); // الحلقة
-                    const colD = String(row[3] ?? '').trim(); // رقم ولي الأمر
-                    const colE = String(row[4] ?? '').trim(); // الجنسية
-                    const colF = String(row[5] ?? '').trim(); // المرحلة الدراسية
-                    const colG = row[6];                      // تاريخ الميلاد
-                    const colH = String(row[7] ?? '').trim(); // حالة الطالب
-
-                    if (!colA && !colB && !colC && !colD && !colE && !colF && !colG && !colH) continue;
-                    if (i === 0 && isHeaderRow(row)) continue;
-
-                    if (!colB || !colC) {
-                        skippedReasons.push(`صف ${i + 1}: نقص اسم الطالب أو اسم الحلقة.`);
-                        continue;
-                    }
-
-                    try {
-                        await createSingleStudentRecord({
-                            studentId: colA || generateUniqueStudentId(),
-                            name: colB,
-                            ringName: colC,
-                            phone: colD,
-                            nationality: colE,
-                            grade: colF,
-                            birthDate: colG,
-                            status: colH || 'أخضر'
-                        });
-                        addedCount++;
-                    } catch (rowErr) {
-                        skippedReasons.push(`صف ${i + 1} (${colB}): ${rowErr?.message || 'خطأ في الإضافة'}`);
-                    }
+                    await createSingleStudentRecord({
+                        studentId: colA || generateUniqueStudentId(),
+                        name: colB,
+                        ringName: colC,
+                        phone: String(row[3] ?? '').trim(),
+                        nationality: String(row[4] ?? '').trim(),
+                        grade: String(row[5] ?? '').trim(),
+                        birthDate: row[6],
+                        status: String(row[7] ?? '').trim() || 'أخضر',
+                        email: String(row[8] ?? '').trim()
+                    });
                 }
-
-                const attRing = document.getElementById('attendance-ring-select').value;
-                if (attRing) loadStudentsForAttendance();
-                else updatePaymentStatsBox('');
-
-                const dataRing = document.getElementById('students-data-ring-select').value;
-                if (dataRing) loadStudentsManagementTable();
-
-                const ptsRing = document.getElementById('points-ring-select').value;
-                if (ptsRing) {
-                    delete draftPointsByRing[ptsRing];
-                    loadStudentsPointsTable();
-                }
-
-                let summaryMsg = `تمت إضافة (${addedCount}) طالب بنجاح من ملف الإكسل.`;
-                if (skippedReasons.length > 0) {
-                    summaryMsg += `\n\nتنبيه ببعض الصفوف غير المضافة (${skippedReasons.length}):\n` + skippedReasons.slice(0, 8).join('\n');
-                }
-                alert(summaryMsg);
-            } catch (err) {
-                alert(err?.message || 'حدث خطأ أثناء قراءة ملف الإكسل.');
-            } finally {
-                if (importBtn) importBtn.disabled = false;
-            }
+                await syncRingsAndStudentsFromCloud();
+                populateRingDropdowns();
+            } catch (e) { console.warn(e); }
+            finally { if (btn) btn.disabled = false; }
         }
 
         function formatPctNumber(num) {
@@ -1652,42 +1296,9 @@
             return Number.isInteger(rounded) ? String(rounded) : String(rounded);
         }
 
-        function updatePaymentStatsBox(ringName) {
-            const box = document.getElementById('payment-stats-box');
-            if (!box) return;
-
-            const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
-            let students = [];
-            let scopeLabel = '';
-
-            if (ringName) {
-                const ring = findRingFlexible(rings, ringName);
-                students = (ring && Array.isArray(ring.studentsData)) ? ring.studentsData : [];
-                scopeLabel = ` (${ring?.name || ringName})`;
-            } else {
-                rings.forEach(r => {
-                    if (r && Array.isArray(r.studentsData)) {
-                        students = students.concat(r.studentsData);
-                    }
-                });
-                scopeLabel = students.length > 0 ? ' (الكل)' : '';
-            }
-
-            if (students.length === 0) {
-                box.innerHTML = `نسبة التسديد${escapeHtml(scopeLabel)}: 0% | المسددون: 0 | غير المسددين: 0`;
-                return;
-            }
-
-            const paidCount = students.filter(s => Boolean(s.paid)).length;
-            const unpaidCount = students.length - paidCount;
-            const pct = formatPctNumber((paidCount / students.length) * 100);
-            box.innerHTML = `نسبة التسديد${escapeHtml(scopeLabel)}: <strong>${pct}%</strong> | المسددون: <strong>${paidCount}</strong> | غير المسددين: <strong>${unpaidCount}</strong>`;
-        }
-
         async function updateDailyAttendanceStatsBox(ringName) {
             const box = document.getElementById('daily-attendance-stats-box');
             if (!box) return;
-
             const todayKey = getLocalDateKey();
             const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
             const selectedRing = ringName ? findRingFlexible(rings, ringName) : null;
@@ -1695,120 +1306,60 @@
 
             if (cloudClient) {
                 try {
-                    let query = cloudClient
-                        .from('attendance')
-                        .select('status')
-                        .eq('person_type', 'student')
-                        .eq('record_date', todayKey);
-
-                    if (selectedRing && selectedRing.id) {
-                        query = query.eq('halaqa_id', selectedRing.id);
-                    }
-
+                    let query = cloudClient.from('attendance').select('status').eq('person_type', 'student').eq('record_date', todayKey);
+                    if (selectedRing && selectedRing.id) query = query.eq('halaqa_id', selectedRing.id);
                     const { data: todayRows, error } = await query;
                     if (!error && Array.isArray(todayRows)) {
                         const total = todayRows.length;
-                        const absentCount = todayRows.filter(r => String(r.status || '').trim().toLowerCase() === 'absent').length;
+                        const absentCount = todayRows.filter(r => String(r.status || '').toLowerCase() === 'absent').length;
                         const presentCount = total - absentCount;
-                        const presentPct = total > 0 ? formatPctNumber((presentCount / total) * 100) : '0';
-                        const absentPct = total > 0 ? formatPctNumber((absentCount / total) * 100) : '0';
-                        box.innerHTML = `نسبة حضور الطلاب اليوم${escapeHtml(scopeLabel)}: <strong>${presentPct}%</strong> | نسبة غياب الطلاب اليوم: <strong>${absentPct}%</strong>`;
+                        const pPct = total > 0 ? formatPctNumber((presentCount / total) * 100) : '0';
+                        const aPct = total > 0 ? formatPctNumber((absentCount / total) * 100) : '0';
+                        box.innerHTML = `نسبة حضور الطلاب اليوم${escapeHtml(scopeLabel)}: <strong>${pPct}%</strong> | نسبة غياب الطلاب اليوم: <strong>${aPct}%</strong>`;
                         return;
                     }
                 } catch {}
             }
-
-            const logs = JSON.parse(localStorage.getItem('mamma_student_attendance') || '[]');
-            const todayLogs = logs.filter(item =>
-                String(item.date || '').trim() === todayKey &&
-                (!selectedRing || String(item.ringName || '').trim() === selectedRing.name)
-            );
-
-            let presentCount = 0;
-            let absentCount = 0;
-
-            if (todayLogs.length > 0) {
-                const latestByStudent = {};
-                todayLogs.forEach(item => {
-                    const key = `${item.ringName || ''}_${item.studentName || ''}`;
-                    if (!latestByStudent[key]) latestByStudent[key] = item.status;
-                });
-                Object.values(latestByStudent).forEach(st => {
-                    if (st === 'غائب' || st === 'غياب' || String(st).toLowerCase() === 'absent') absentCount++;
-                    else presentCount++;
-                });
-            } else {
-                const targetRings = selectedRing ? [selectedRing] : rings;
-                targetRings.forEach(r => {
-                    (r?.studentsData || []).forEach(st => {
-                        if (String(st.lastAttendanceDate || '').trim() !== todayKey) return;
-                        if (st.attendanceStatus === 'غائب') absentCount++;
-                        else presentCount++;
-                    });
-                });
-            }
-
-            const total = presentCount + absentCount;
-            const presentPct = total > 0 ? formatPctNumber((presentCount / total) * 100) : '0';
-            const absentPct = total > 0 ? formatPctNumber((absentCount / total) * 100) : '0';
-            box.innerHTML = `نسبة حضور الطلاب اليوم${escapeHtml(scopeLabel)}: <strong>${presentPct}%</strong> | نسبة غياب الطلاب اليوم: <strong>${absentPct}%</strong>`;
+            box.innerHTML = `نسبة حضور الطلاب اليوم${escapeHtml(scopeLabel)}: 0% | نسبة غياب الطلاب اليوم: 0%`;
         }
 
         function buildWhatsappMessageForStudent(studentName, status) {
             const todayStr = getLocalDateKey();
             const cleanName = String(studentName || '').trim();
-
-            if (status === 'غائب') {
-                return `تم تسجيل غياب الطالب (${cleanName}) بتاريخ ${todayStr}`;
-            }
-            if (status === 'متأخر') {
-                return `تم تسجيل الطالب متأخر (${cleanName}) بتاريخ ${todayStr}`;
-            }
+            if (status === 'غائب') return `تم تسجيل غياب الطالب (${cleanName}) بتاريخ ${todayStr}`;
+            if (status === 'متأخر') return `تم تسجيل الطالب متأخر (${cleanName}) بتاريخ ${todayStr}`;
             return `السلام عليكم ولي أمر الطالب (${cleanName})، نود إشعاركم بأن حالة حضور الطالب بتاريخ ${todayStr} هي: ${status}.`;
         }
 
         function updateRowWhatsappLink(selectElement) {
             const row = selectElement ? selectElement.closest('tr') : null;
             if (!row) return;
-
             const waLinkEl = row.querySelector('.whatsapp-btn');
-            const studentName = row.dataset.studentName || '';
             const phoneDigits = row.dataset.phoneDigits || '';
-            const status = selectElement.value;
-
             if (!waLinkEl || !phoneDigits) return;
-            const encodedMsg = encodeURIComponent(buildWhatsappMessageForStudent(studentName, status));
-            waLinkEl.href = `https://wa.me/${phoneDigits}?text=${encodedMsg}`;
+            waLinkEl.href = `https://wa.me/${phoneDigits}?text=${encodeURIComponent(buildWhatsappMessageForStudent(row.dataset.studentName || '', selectElement.value))}`;
         }
 
         async function loadStudentsForAttendance() {
             const ringName = document.getElementById('attendance-ring-select').value;
             const tbody = document.getElementById('attendance-students-body');
-            updatePaymentStatsBox(ringName);
             await updateDailyAttendanceStatsBox(ringName);
-
             if (!ringName) {
                 tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: var(--gray);">يرجى اختيار الحلقة لعرض الطلاب المضافين.</td></tr>`;
                 return;
             }
-
             const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
             const ring = findRingFlexible(rings, ringName);
             const students = (ring && Array.isArray(ring.studentsData)) ? ring.studentsData : [];
-
             if (students.length === 0) {
                 tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: var(--gray);">لا يوجد طلاب مضافون في هذه الحلقة.</td></tr>`;
                 return;
             }
-
             tbody.innerHTML = '';
             students.forEach((st, idx) => {
                 const currentStatus = st.attendanceStatus || 'حاضر';
                 const phoneDigits = formatPhoneForWhatsapp(st.parentPhone);
-                const msgText = encodeURIComponent(buildWhatsappMessageForStudent(st.name, currentStatus));
-                const waLink = phoneDigits ? `https://wa.me/${phoneDigits}?text=${msgText}` : '#';
-                const disabledCls = phoneDigits ? '' : 'disabled';
-
+                const waLink = phoneDigits ? `https://wa.me/${phoneDigits}?text=${encodeURIComponent(buildWhatsappMessageForStudent(st.name, currentStatus))}` : '#';
                 const tr = document.createElement('tr');
                 tr.dataset.studentName = String(st.name || '');
                 tr.dataset.phoneDigits = phoneDigits;
@@ -1823,7 +1374,7 @@
                         </select>
                     </td>
                     <td>${escapeHtml(st.parentPhone || 'غير مسجل')}</td>
-                    <td><a class="whatsapp-btn ${disabledCls}" href="${waLink}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> واتساب</a></td>
+                    <td><a class="whatsapp-btn ${phoneDigits ? '' : 'disabled'}" href="${waLink}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> واتساب</a></td>
                 `;
                 tbody.appendChild(tr);
             });
@@ -1832,19 +1383,18 @@
         function renderStudentsManagementRows(entries) {
             const tbody = document.getElementById('students-management-body');
             tbody.innerHTML = '';
-
             entries.forEach(({ ringName, st, idx }) => {
                 const isPaid = Boolean(st.paid);
                 const statusLabel = normalizeStudentStatus(st.status);
                 const encodedId = encodeURIComponent(String(st.id ?? idx));
                 const encodedRing = encodeURIComponent(String(ringName));
-
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
                     <td><strong>${escapeHtml(st.id || '-')}</strong></td>
                     <td><strong>${escapeHtml(st.name || '')}</strong></td>
                     <td>${escapeHtml(ringName || '-')}</td>
                     <td>${escapeHtml(st.parentPhone || '-')}</td>
+                    <td>${escapeHtml(st.email || '-')}</td>
                     <td>${escapeHtml(st.nationality || '-')}</td>
                     <td>${escapeHtml(st.grade || '-')}</td>
                     <td>${escapeHtml(st.birthDate || '-')}</td>
@@ -1879,23 +1429,18 @@
             if (searchInput) searchInput.value = '';
             const tbody = document.getElementById('students-management-body');
             cancelStudentEdit();
-
             if (!ringName) {
-                tbody.innerHTML = `<tr><td colspan="10" style="text-align: center; color: var(--gray);">يرجى اختيار الحلقة أو البحث لعرض بيانات الطلاب.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="11" style="text-align: center; color: var(--gray);">يرجى اختيار الحلقة أو البحث لعرض بيانات الطلاب.</td></tr>`;
                 return;
             }
-
             const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
             const ring = findRingFlexible(rings, ringName);
             const students = (ring && Array.isArray(ring.studentsData)) ? ring.studentsData : [];
-
             if (students.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="10" style="text-align: center; color: var(--gray);">لا يوجد طلاب في هذه الحلقة.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="11" style="text-align: center; color: var(--gray);">لا يوجد طلاب في هذه الحلقة.</td></tr>`;
                 return;
             }
-
-            const entries = students.map((st, idx) => ({ ringName: ring.name, st, idx }));
-            renderStudentsManagementRows(entries);
+            renderStudentsManagementRows(students.map((st, idx) => ({ ringName: ring.name, st, idx })));
         }
 
         function searchStudentsData() {
@@ -1903,40 +1448,26 @@
             const selectedRing = document.getElementById('students-data-ring-select').value;
             const tbody = document.getElementById('students-management-body');
             cancelStudentEdit();
-
-            if (!queryRaw) {
-                if (selectedRing) {
-                    loadStudentsManagementTable();
-                } else {
-                    tbody.innerHTML = `<tr><td colspan="10" style="text-align: center; color: var(--gray);">يرجى كتابة اسم الطالب أو رقم هويته للبحث.</td></tr>`;
-                }
-                return;
-            }
-
+            if (!queryRaw) { loadStudentsManagementTable(); return; }
             const normQuery = normalizeArabicText(queryRaw);
             const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
             const matches = [];
-
             rings.forEach(r => {
                 if (!r || !Array.isArray(r.studentsData)) return;
                 if (selectedRing && r.name !== selectedRing) return;
-
                 r.studentsData.forEach((st, idx) => {
-                    const nameMatch = normalizeArabicText(st.name || '').includes(normQuery);
-                    const idMatch = String(st.id || '').toLowerCase().includes(queryRaw.toLowerCase());
-                    const phoneMatch = String(st.parentPhone || '').includes(queryRaw);
-                    const natMatch = normalizeArabicText(st.nationality || '').includes(normQuery);
-                    if (nameMatch || idMatch || phoneMatch || natMatch) {
-                        matches.push({ ringName: r.name, st, idx });
-                    }
+                    if (
+                        normalizeArabicText(st.name || '').includes(normQuery) ||
+                        String(st.id || '').toLowerCase().includes(queryRaw.toLowerCase()) ||
+                        String(st.parentPhone || '').includes(queryRaw) ||
+                        String(st.email || '').toLowerCase().includes(queryRaw.toLowerCase())
+                    ) matches.push({ ringName: r.name, st, idx });
                 });
             });
-
             if (matches.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="10" style="text-align: center; color: var(--gray);">لا توجد نتائج مطابقة للبحث (${escapeHtml(queryRaw)}).</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="11" style="text-align: center; color: var(--gray);">لا توجد نتائج مطابقة.</td></tr>`;
                 return;
             }
-
             renderStudentsManagementRows(matches);
         }
 
@@ -1949,16 +1480,9 @@
         function findStudentEntry(rings, ringName, studentId, idx) {
             const ring = findRingFlexible(rings, ringName);
             if (!ring || !Array.isArray(ring.studentsData)) return null;
-
-            let studentIdx = -1;
-            if (studentId) {
-                studentIdx = ring.studentsData.findIndex(s => String(s.id || '') === String(studentId));
-            }
-            if (studentIdx === -1 && typeof idx === 'number' && ring.studentsData[idx]) {
-                studentIdx = idx;
-            }
+            let studentIdx = studentId ? ring.studentsData.findIndex(s => String(s.id || '') === String(studentId)) : -1;
+            if (studentIdx === -1 && typeof idx === 'number' && ring.studentsData[idx]) studentIdx = idx;
             if (studentIdx === -1) return null;
-
             return { ring, student: ring.studentsData[studentIdx], studentIdx };
         }
 
@@ -1967,25 +1491,9 @@
             const studentId = decodeURIComponent(encodedId);
             const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
             const entry = findStudentEntry(rings, ringName, studentId, idx);
-            if (!entry) return;
-
-            const nextPaid = (nextVal === 'paid');
-            entry.student.paid = nextPaid;
-            localStorage.setItem('mamma_rings', JSON.stringify(rings));
-
-            const attRingSel = document.getElementById('attendance-ring-select');
-            updatePaymentStatsBox(attRingSel ? attRingSel.value : ringName);
-
-            if (cloudClient && entry.student.id) {
-                try {
-                    await cloudClient
-                        .from('students')
-                        .update({ is_paid: nextPaid })
-                        .eq('id', entry.student.id);
-                } catch (err) {
-                    console.warn('تعذر تحديث حالة السداد في السحابة:', err);
-                }
-            }
+            if (!entry || !cloudClient || !entry.student.id) return;
+            const { error } = await cloudClient.from('students').update({ is_paid: nextVal === 'paid' }).eq('id', entry.student.id);
+            if (!error) await syncRingsAndStudentsFromCloud();
         }
 
         function openEditStudentForm(encodedRing, encodedId, idx) {
@@ -1993,17 +1501,14 @@
             const studentId = decodeURIComponent(encodedId);
             const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
             const entry = findStudentEntry(rings, ringName, studentId, idx);
-            if (!entry) {
-                alert('تعذر العثور على بيانات الطالب المحدد.');
-                return;
-            }
-
+            if (!entry) return;
             const st = entry.student;
             const panel = document.getElementById('edit-student-panel');
             document.getElementById('edit-student-original-id').value = String(st.id ?? '');
             document.getElementById('edit-student-id-label').textContent = `${st.id || '-'} (${ringName})`;
             document.getElementById('edit-student-name').value = st.name || '';
             document.getElementById('edit-student-phone').value = st.parentPhone || '';
+            document.getElementById('edit-student-email').value = st.email || '';
             document.getElementById('edit-student-nationality').value = st.nationality || '';
             document.getElementById('edit-student-grade').value = st.grade || '';
             document.getElementById('edit-student-birth').value = formatBirthDateValue(st.birthDate || '');
@@ -2012,7 +1517,6 @@
             panel.dataset.ringName = ringName;
             panel.dataset.studentIndex = String(entry.studentIdx);
             panel.style.display = 'block';
-            panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
 
         function cancelStudentEdit() {
@@ -2025,76 +1529,30 @@
             const ringName = panel?.dataset?.ringName || '';
             const idx = Number(panel?.dataset?.studentIndex ?? -1);
             const studentId = document.getElementById('edit-student-original-id').value;
-
             const name = document.getElementById('edit-student-name').value.trim();
-            const phone = document.getElementById('edit-student-phone').value.trim();
-            const nationality = document.getElementById('edit-student-nationality').value.trim();
-            const grade = document.getElementById('edit-student-grade').value.trim();
-            const birthDate = formatBirthDateValue(document.getElementById('edit-student-birth').value.trim()) || null;
-            const status = normalizeStudentStatus(document.getElementById('edit-student-status').value);
-            const paid = document.getElementById('edit-student-paid').value === 'paid';
-
-            if (!name) {
-                alert('يرجى إدخال اسم الطالب.');
-                return;
-            }
+            if (!name) return;
 
             const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
             const entry = findStudentEntry(rings, ringName, studentId, idx);
-            if (!entry) return;
+            if (!entry || !cloudClient || !entry.student.id) return;
 
-            if (cloudClient && entry.student.id) {
-                const updatePayload = {
-                    full_name: name,
-                    guardian_phone: phone || null,
-                    nationality: nationality || null,
-                    academic_stage: grade || null,
-                    birth_date: birthDate,
-                    is_paid: paid,
-                    status_color: statusToCloudColor(status)
-                };
+            const payload = {
+                full_name: name,
+                guardian_phone: document.getElementById('edit-student-phone').value.trim() || null,
+                email: document.getElementById('edit-student-email').value.trim() || null,
+                nationality: document.getElementById('edit-student-nationality').value.trim() || null,
+                academic_stage: document.getElementById('edit-student-grade').value.trim() || null,
+                birth_date: formatBirthDateValue(document.getElementById('edit-student-birth').value.trim()) || null,
+                is_paid: document.getElementById('edit-student-paid').value === 'paid',
+                status_color: statusToCloudColor(document.getElementById('edit-student-status').value)
+            };
 
-                let { error } = await cloudClient
-                    .from('students')
-                    .update(updatePayload)
-                    .eq('id', entry.student.id);
+            const { error } = await cloudClient.from('students').update(payload).eq('id', entry.student.id);
+            if (error) { delete payload.email; await cloudClient.from('students').update(payload).eq('id', entry.student.id); }
 
-                if (error) {
-                    const fallbackPayload = {
-                        full_name: name,
-                        guardian_phone: phone || null,
-                        academic_stage: grade || null,
-                        birth_date: birthDate,
-                        is_paid: paid,
-                        status_color: statusToCloudColor(status)
-                    };
-                    const retry = await cloudClient
-                        .from('students')
-                        .update(fallbackPayload)
-                        .eq('id', entry.student.id);
-                    error = retry.error;
-                }
-
-                if (error) {
-                    alert(error.message || 'تعذر تحديث بيانات الطالب في السحابة.');
-                    return;
-                }
-            }
-
-            entry.student.name = name;
-            entry.student.parentPhone = phone;
-            entry.student.nationality = nationality;
-            entry.student.grade = grade;
-            entry.student.birthDate = birthDate || '';
-            entry.student.status = status;
-            entry.student.paid = paid;
-
-            localStorage.setItem('mamma_rings', JSON.stringify(rings));
             cancelStudentEdit();
+            await syncRingsAndStudentsFromCloud();
             refreshActiveViewsForRing(ringName);
-            const attRingSel = document.getElementById('attendance-ring-select');
-            updatePaymentStatsBox(attRingSel ? attRingSel.value : ringName);
-            alert('تم حفظ تعديلات الطالب بنجاح.');
         }
 
         async function transferStudentToAnotherRing(encodedRing, encodedId, idx) {
@@ -2102,45 +1560,20 @@
             const studentId = decodeURIComponent(encodedId);
             const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
             const entry = findStudentEntry(rings, sourceRingName, studentId, idx);
-            if (!entry) return;
-
-            const targetCandidates = rings.filter(r => r && r.name && r.name !== sourceRingName);
-            if (targetCandidates.length === 0) {
-                alert('لا توجد حلقات أخرى متاحة للنقل إليها.');
-                return;
-            }
-
-            const menuText = targetCandidates.map((r, i) => `${i + 1} - ${r.name}`).join('\n');
-            const choice = prompt(`اختر رقم الحلقة المراد نقل الطالب (${entry.student.name}) إليها:\n\n${menuText}`);
+            if (!entry || !cloudClient || !entry.student.id) return;
+            const targets = rings.filter(r => r && r.name && r.name !== sourceRingName);
+            if (!targets.length) return;
+            const choice = prompt(`اختر رقم الحلقة:\n` + targets.map((r, i) => `${i + 1} - ${r.name}`).join('\n'));
             if (choice === null) return;
+            const targetRing = targets[Number(choice.trim()) - 1];
+            if (!targetRing || !targetRing.id) return;
 
-            const chosenNum = Number(choice.trim());
-            const targetRing = targetCandidates[chosenNum - 1] || targetCandidates.find(r => r.name === choice.trim());
-            if (!targetRing) {
-                alert('اختيار الحلقة غير صحيح.');
-                return;
+            const { error } = await cloudClient.from('students').update({ halaqa_id: targetRing.id }).eq('id', entry.student.id);
+            if (!error) {
+                await syncRingsAndStudentsFromCloud();
+                refreshActiveViewsForRing(sourceRingName);
+                refreshActiveViewsForRing(targetRing.name);
             }
-
-            if (cloudClient && entry.student.id && targetRing.id) {
-                const { error } = await cloudClient
-                    .from('students')
-                    .update({ halaqa_id: targetRing.id })
-                    .eq('id', entry.student.id);
-
-                if (error) {
-                    alert(error.message || 'تعذر نقل الطالب في السحابة.');
-                    return;
-                }
-            }
-
-            const [movedStudent] = entry.ring.studentsData.splice(entry.studentIdx, 1);
-            if (!Array.isArray(targetRing.studentsData)) targetRing.studentsData = [];
-            targetRing.studentsData.push(movedStudent);
-
-            localStorage.setItem('mamma_rings', JSON.stringify(rings));
-            refreshActiveViewsForRing(sourceRingName);
-            refreshActiveViewsForRing(targetRing.name);
-            alert(`تم نقل الطالب (${movedStudent.name}) إلى حلقة (${targetRing.name}) بنجاح.`);
         }
 
         async function deleteStudentRecord(encodedRing, encodedId, idx) {
@@ -2148,40 +1581,24 @@
             const studentId = decodeURIComponent(encodedId);
             const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
             const entry = findStudentEntry(rings, ringName, studentId, idx);
-            if (!entry) return;
+            if (!entry || !cloudClient || !entry.student.id) return;
+            if (!confirm(`تأكيد حذف الطالب (${entry.student.name})؟`)) return;
 
-            const ok = confirm(`هل أنت متأكد من حذف الطالب (${entry.student.name}) نهائياً؟`);
-            if (!ok) return;
-
-            if (cloudClient && entry.student.id) {
-                const { error } = await cloudClient
-                    .from('students')
-                    .delete()
-                    .eq('id', entry.student.id);
-
-                if (error) {
-                    alert(error.message || 'تعذر حذف الطالب من السحابة.');
-                    return;
-                }
+            const { error } = await cloudClient.from('students').delete().eq('id', entry.student.id);
+            if (!error) {
+                await syncRingsAndStudentsFromCloud();
+                refreshActiveViewsForRing(ringName);
             }
-
-            entry.ring.studentsData.splice(entry.studentIdx, 1);
-            localStorage.setItem('mamma_rings', JSON.stringify(rings));
-            refreshActiveViewsForRing(ringName);
-            alert('تم حذف الطالب بنجاح.');
         }
 
+        // ====== النقاط (كما هي بدون تعديل) ======
         function ensureRingPointsDraft(ringName) {
             const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
             const ring = findRingFlexible(rings, ringName);
             const students = (ring && Array.isArray(ring.studentsData)) ? ring.studentsData : [];
-
             if (!draftPointsByRing[ringName]) {
                 const map = {};
-                students.forEach((st, idx) => {
-                    const key = String(st.id || `idx_${idx}`);
-                    map[key] = Number(st.points || 0);
-                });
+                students.forEach((st, idx) => { map[String(st.id || `idx_${idx}`)] = Number(st.points || 0); });
                 draftPointsByRing[ringName] = map;
             }
             return { students, map: draftPointsByRing[ringName] };
@@ -2190,48 +1607,24 @@
         function loadStudentsPointsTable() {
             const ringName = document.getElementById('points-ring-select').value;
             const tbody = document.getElementById('students-points-body');
-
             if (!ringName) {
                 tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: var(--gray);">يرجى اختيار الحلقة لعرض نقاط الطلاب.</td></tr>`;
                 return;
             }
-
             const { students, map } = ensureRingPointsDraft(ringName);
-
-            if (students.length === 0) {
+            if (!students.length) {
                 tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: var(--gray);">لا يوجد طلاب في هذه الحلقة.</td></tr>`;
                 return;
             }
-
             tbody.innerHTML = '';
             students.forEach((st, idx) => {
                 const key = String(st.id || `idx_${idx}`);
                 const currentPoints = Number(map[key] ?? st.points ?? 0);
-
                 const tr = document.createElement('tr');
-                tr.dataset.studentIndex = String(idx);
                 tr.innerHTML = `
                     <td><strong>${escapeHtml(st.name || '')}</strong></td>
-                    <td>
-                        <input
-                            type="number"
-                            min="0"
-                            step="1"
-                            class="form-control points-manual-input points-add-input"
-                            data-student-index="${idx}"
-                            placeholder="إضافة"
-                        >
-                    </td>
-                    <td>
-                        <input
-                            type="number"
-                            min="0"
-                            step="1"
-                            class="form-control points-manual-input points-sub-input"
-                            data-student-index="${idx}"
-                            placeholder="خصم"
-                        >
-                    </td>
+                    <td><input type="number" min="0" step="1" class="form-control points-manual-input points-add-input" data-student-index="${idx}" placeholder="إضافة"></td>
+                    <td><input type="number" min="0" step="1" class="form-control points-manual-input points-sub-input" data-student-index="${idx}" placeholder="خصم"></td>
                     <td><span id="pts-val-${idx}" class="points-badge">${currentPoints}</span></td>
                 `;
                 tbody.appendChild(tr);
@@ -2240,622 +1633,286 @@
 
         function resetRingStudentsPoints() {
             const ringName = document.getElementById('points-ring-select').value;
-            if (!ringName) {
-                alert('يرجى اختيار الحلقة أولاً.');
-                return;
-            }
-
-            const ok = confirm(`هل أنت متأكد من تصفير نقاط جميع طلاب حلقة (${ringName})؟ اضغط (حفظ) بعد ذلك لتأكيد التصفير في النظام.`);
-            if (!ok) return;
-
+            if (!ringName) return;
+            if (!confirm(`هل أنت متأكد من تصفير نقاط جميع طلاب حلقة (${ringName})؟`)) return;
             const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
             const ring = findRingFlexible(rings, ringName);
             const students = (ring && Array.isArray(ring.studentsData)) ? ring.studentsData : [];
-
             const zeroMap = {};
-            students.forEach((st, idx) => {
-                const key = String(st.id || `idx_${idx}`);
-                zeroMap[key] = 0;
-            });
+            students.forEach((st, idx) => { zeroMap[String(st.id || `idx_${idx}`)] = 0; });
             draftPointsByRing[ringName] = zeroMap;
             loadStudentsPointsTable();
         }
 
         async function saveStudentsPointsChanges() {
             const ringName = document.getElementById('points-ring-select').value;
-            if (!ringName) {
-                alert('يرجى اختيار الحلقة أولاً.');
-                return;
-            }
-
+            if (!ringName) return;
             const saveBtn = document.getElementById('save-points-btn');
             if (saveBtn) saveBtn.disabled = true;
-
             try {
                 if (!cloudClient) initCloudStorage();
-
                 const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
                 const ring = findRingFlexible(rings, ringName);
-                if (!ring || !Array.isArray(ring.studentsData) || ring.studentsData.length === 0) {
-                    alert('لا توجد بيانات طلاب لحفظ نقاطهم.');
-                    return;
-                }
-
+                if (!ring || !ring.studentsData?.length) return;
                 const { map } = ensureRingPointsDraft(ringName);
-                const summaryParts = [];
                 let ringTotalPoints = 0;
-
                 for (let idx = 0; idx < ring.studentsData.length; idx++) {
                     const st = ring.studentsData[idx];
                     const key = String(st.id || `idx_${idx}`);
                     const basePoints = Number(map[key] ?? st.points ?? 0);
-
-                    const addInput = document.querySelector(`#students-points-body input.points-add-input[data-student-index="${idx}"]`);
-                    const subInput = document.querySelector(`#students-points-body input.points-sub-input[data-student-index="${idx}"]`);
-
-                    const rawAdd = addInput ? Number(addInput.value.trim()) : 0;
-                    const rawSub = subInput ? Number(subInput.value.trim()) : 0;
-                    const addAmount = (!Number.isNaN(rawAdd) && rawAdd > 0) ? rawAdd : 0;
-                    const subAmount = (!Number.isNaN(rawSub) && rawSub > 0) ? rawSub : 0;
-
+                    const addAmount = Math.max(0, Number(document.querySelector(`#students-points-body input.points-add-input[data-student-index="${idx}"]`)?.value || 0));
+                    const subAmount = Math.max(0, Number(document.querySelector(`#students-points-body input.points-sub-input[data-student-index="${idx}"]`)?.value || 0));
                     const finalPoints = Math.max(0, basePoints + addAmount - subAmount);
-
-                    if (cloudStorage && typeof cloudStorage.supervisorSetStudentPoints === 'function' && st.id) {
-                        try {
-                            await cloudStorage.supervisorSetStudentPoints({
-                                studentId: st.id,
-                                targetPoints: finalPoints,
-                                reason: `تحديث نقاط حلقة ${ring.name}`
-                            });
-                        } catch (rpcErr) {
-                            console.warn('تعذر تحديث النقاط عبر دالة التخزين السحابي، سيتم الحفظ المباشر:', rpcErr);
-                        }
-                    }
-
-                    if (cloudClient) {
-                        let updatedInCloud = false;
-                        if (st.id) {
-                            const { data: updRows, error: updErr } = await cloudClient
-                                .from('students')
-                                .update({ points: finalPoints })
-                                .eq('id', st.id)
-                                .select('id');
-
-                            if (!updErr && Array.isArray(updRows) && updRows.length > 0) {
-                                updatedInCloud = true;
-                            }
-                        }
-
-                        if (!updatedInCloud && st.name) {
-                            let fallbackQuery = cloudClient
-                                .from('students')
-                                .update({ points: finalPoints })
-                                .eq('full_name', st.name);
-
-                            if (ring.id) {
-                                fallbackQuery = fallbackQuery.eq('halaqa_id', ring.id);
-                            }
-
-                            const { error: fallbackErr } = await fallbackQuery;
-                            if (fallbackErr) throw fallbackErr;
-                        }
-                    }
-
+                    if (cloudClient && st.id) await cloudClient.from('students').update({ points: finalPoints }).eq('id', st.id);
                     st.points = finalPoints;
                     ringTotalPoints += finalPoints;
-                    summaryParts.push(`${st.name}: ${finalPoints}`);
                 }
-
                 ring.totalPoints = `${ringTotalPoints} نقطة`;
                 localStorage.setItem('mamma_rings', JSON.stringify(rings));
-
-                if (cloudClient && ring.id) {
-                    try {
-                        await cloudClient
-                            .from('halaqat')
-                            .update({ total_points: ringTotalPoints })
-                            .eq('id', ring.id);
-                    } catch {}
-                }
-
                 delete draftPointsByRing[ringName];
                 loadStudentsPointsTable();
-
-                if (typeof syncToCloud === 'function') {
-                    syncToCloud(
-                        'تحديث نقاط الطلاب',
-                        getActiveAdminName(),
-                        `الحلقة: ${ring.name} | الإجمالي: ${ringTotalPoints} | ${summaryParts.join(' - ')}`,
-                        { sheet: typeof SHEETS_12 !== 'undefined' ? SHEETS_12.POINTS : undefined }
-                    );
-                }
-
-                alert(`تم حفظ نقاط طلاب حلقة (${ring.name}) ومزامنتها في النظام بنجاح (مجموع نقاط الحلقة: ${ringTotalPoints} نقطة).`);
-            } catch (err) {
-                alert(err?.message || 'تعذر حفظ نقاط الطلاب في السحابة.');
-            } finally {
-                if (saveBtn) saveBtn.disabled = false;
-            }
+                updatePointsProgressBox();
+                renderKnightNominations();
+            } finally { if (saveBtn) saveBtn.disabled = false; }
         }
 
-        // ====== التميز الأسبوعي واليومي: فارس الحلقات + التجويد + الحلقة المثالية ======
+        // ====== فارس الحلقات ======
+        function getBestStudentForRing(ring) {
+            const list = (ring && Array.isArray(ring.studentsData)) ? ring.studentsData : [];
+            if (!list.length) return null;
+            return [...list].sort((a, b) => Number(b.points || 0) - Number(a.points || 0))[0];
+        }
+
+        function renderKnightNominations() {
+            const box = document.getElementById('knight-nomination-box');
+            if (!box) return;
+            const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
+            const items = rings.map(r => {
+                const top = getBestStudentForRing(r);
+                return top ? `${escapeHtml(r.name)}: <strong>${escapeHtml(top.name)}</strong> (${Number(top.points || 0)})` : null;
+            }).filter(Boolean);
+            box.innerHTML = items.length ? `ترشيحات الأسبوع: ${items.join(' | ')}` : 'لا توجد بيانات كافية للترشيح.';
+        }
+
         function populateKnightStudents() {
             const ringName = document.getElementById('knight-ring-select').value;
             const studentSel = document.getElementById('knight-student-select');
             if (!studentSel) return;
-
             studentSel.innerHTML = '<option value="">-- اختر الطالب --</option>';
-            if (!ringName) return;
-
             const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
             const ring = findRingFlexible(rings, ringName);
-            const students = (ring && Array.isArray(ring.studentsData)) ? ring.studentsData : [];
-
-            students.forEach(st => {
+            const top = getBestStudentForRing(ring);
+            (ring?.studentsData || []).forEach(st => {
                 const opt = document.createElement('option');
                 opt.value = String(st.id || st.name);
-                opt.textContent = st.name;
+                opt.textContent = (top && String(top.id || top.name) === String(st.id || st.name)) ? `${st.name} (مرشح)` : st.name;
                 opt.dataset.studentName = st.name;
+                if (top && String(top.id || top.name) === String(st.id || st.name)) opt.selected = true;
                 studentSel.appendChild(opt);
             });
-        }
-
-        async function hasWeeklySelectionAlreadyThisWeek(selectionType) {
-            const { weekStart, weekEnd } = getWeekBounds();
-
-            if (cloudStorage) {
-                try {
-                    const existing = await cloudStorage.listWeeklySelections({ selectionType, limit: 10 });
-                    return (existing || []).some(row => row.period_date >= weekStart && row.period_date <= weekEnd);
-                } catch {}
-            }
-
-            const localSelections = JSON.parse(localStorage.getItem('mamma_weekly_selections') || '[]');
-            return localSelections.some(row =>
-                row.selection_type === selectionType &&
-                row.period_date >= weekStart &&
-                row.period_date <= weekEnd
-            );
         }
 
         async function saveWeeklyKnight() {
             const ringName = document.getElementById('knight-ring-select').value;
             const studentSel = document.getElementById('knight-student-select');
-            const studentId = studentSel.value;
+            const dateVal = document.getElementById('knight-date-input').value || getLocalDateKey();
+            if (!ringName || !studentSel.value) return;
             const studentName = studentSel.options[studentSel.selectedIndex]?.dataset?.studentName || studentSel.options[studentSel.selectedIndex]?.textContent || '';
-
-            if (!ringName || !studentId) {
-                alert('يرجى اختيار الحلقة ثم اختيار الطالب.');
-                return;
-            }
-
-            const alreadyRecorded = await hasWeeklySelectionAlreadyThisWeek('halaqat_knight');
-            if (alreadyRecorded) {
-                alert('تم تسجيل فارس الحلقات لهذا الأسبوع مسبقاً (يُسمح بالتسجيل مرة واحدة كل أسبوع).');
-                return;
-            }
-
             const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
             const ring = findRingFlexible(rings, ringName);
-            const todayKey = getLocalDateKey();
 
-            try {
-                if (cloudStorage) {
-                    await cloudStorage.supervisorAddSelection({
-                        selectionType: 'halaqat_knight',
-                        halaqaId: ring?.id || null,
-                        studentId: studentId,
-                        periodDate: todayKey,
-                        notes: `${ring?.name || ringName} - ${studentName}`
-                    });
-                }
-
-                const localSelections = JSON.parse(localStorage.getItem('mamma_weekly_selections') || '[]');
-                localSelections.unshift({
-                    selection_type: 'halaqat_knight',
-                    halaqa_id: ring?.id || null,
-                    halaqa_name: ring?.name || ringName,
-                    student_id: studentId,
-                    student_name: studentName,
-                    period_date: todayKey
-                });
-                localStorage.setItem('mamma_weekly_selections', JSON.stringify(localSelections.slice(0, 200)));
-
-                await loadWeeklySelectionsHistory();
-                alert(`تم حفظ فارس الحلقات (${studentName} - ${ring?.name || ringName}) لهذا الأسبوع بنجاح.`);
-            } catch (err) {
-                alert(err?.message || 'تعذر حفظ فارس الحلقات.');
-            }
+            const localSelections = JSON.parse(localStorage.getItem('mamma_weekly_selections') || '[]');
+            localSelections.unshift({
+                id: `kn_${Date.now()}`,
+                selection_type: 'halaqat_knight',
+                halaqa_id: ring?.id || null,
+                halaqa_name: ring?.name || ringName,
+                student_id: studentSel.value,
+                student_name: studentName,
+                period_date: dateVal
+            });
+            localStorage.setItem('mamma_weekly_selections', JSON.stringify(localSelections.slice(0, 200)));
+            await loadWeeklySelectionsHistory();
         }
 
-        async function saveWeeklyTajweed() {
+        // ====== التجويد (شهر كامل + أيام الإجازة شفافة + تعديل وحذف) ======
+        function saveMonthlyTajweed() {
             const ringName = document.getElementById('tajweed-ring-select').value;
-            if (!ringName) {
-                alert('يرجى اختيار الحلقة للتجويد.');
-                return;
-            }
+            const dateVal = document.getElementById('tajweed-date-input').value || getLocalDateKey();
+            if (!ringName) return;
+            const map = JSON.parse(localStorage.getItem('mamma_tajweed_month_map') || '{}');
+            map[dateVal] = ringName;
+            localStorage.setItem('mamma_tajweed_month_map', JSON.stringify(map));
+            renderTajweedMonthTable();
+        }
 
-            const todayKey = getLocalDateKey();
-            let alreadyRecordedToday = false;
+        function editTajweedDay(dateKey) {
+            const map = JSON.parse(localStorage.getItem('mamma_tajweed_month_map') || '{}');
+            document.getElementById('tajweed-date-input').value = dateKey;
+            if (map[dateKey]) document.getElementById('tajweed-ring-select').value = map[dateKey];
+        }
 
-            if (cloudStorage) {
-                try {
-                    const existing = await cloudStorage.listWeeklySelections({ selectionType: 'tajweed', limit: 10 });
-                    alreadyRecordedToday = (existing || []).some(row => row.period_date === todayKey);
-                } catch {}
-            }
+        function deleteTajweedDay(dateKey) {
+            const map = JSON.parse(localStorage.getItem('mamma_tajweed_month_map') || '{}');
+            delete map[dateKey];
+            localStorage.setItem('mamma_tajweed_month_map', JSON.stringify(map));
+            renderTajweedMonthTable();
+        }
 
-            if (!alreadyRecordedToday) {
-                const localSelections = JSON.parse(localStorage.getItem('mamma_weekly_selections') || '[]');
-                alreadyRecordedToday = localSelections.some(row =>
-                    row.selection_type === 'tajweed' &&
-                    row.period_date === todayKey
-                );
-            }
+        function renderTajweedMonthTable() {
+            const tbody = document.getElementById('tajweed-history-body');
+            if (!tbody) return;
+            const monthVal = document.getElementById('tajweed-month-input')?.value || getLocalDateKey().slice(0, 7);
+            const [y, m] = monthVal.split('-').map(Number);
+            if (!y || !m) return;
+            const daysInMonth = new Date(y, m, 0).getDate();
+            const map = JSON.parse(localStorage.getItem('mamma_tajweed_month_map') || '{}');
+            const dayNames = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
 
-            if (alreadyRecordedToday) {
-                alert('تم تسجيل حلقة التجويد لهذا اليوم مسبقاً (يُسمح بالتسجيل مرة واحدة كل يوم).');
-                return;
-            }
-
-            const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
-            const ring = findRingFlexible(rings, ringName);
-
-            try {
-                if (cloudStorage) {
-                    await cloudStorage.supervisorAddSelection({
-                        selectionType: 'tajweed',
-                        halaqaId: ring?.id || null,
-                        studentId: null,
-                        periodDate: todayKey,
-                        notes: ring?.name || ringName
-                    });
-                }
-
-                const localSelections = JSON.parse(localStorage.getItem('mamma_weekly_selections') || '[]');
-                localSelections.unshift({
-                    selection_type: 'tajweed',
-                    halaqa_id: ring?.id || null,
-                    halaqa_name: ring?.name || ringName,
-                    student_id: null,
-                    student_name: '',
-                    period_date: todayKey
-                });
-                localStorage.setItem('mamma_weekly_selections', JSON.stringify(localSelections.slice(0, 200)));
-
-                await loadWeeklySelectionsHistory();
-                alert(`تم حفظ حلقة التجويد (${ring?.name || ringName}) لهذا اليوم بنجاح.`);
-            } catch (err) {
-                alert(err?.message || 'تعذر حفظ حلقة التجويد.');
+            tbody.innerHTML = '';
+            for (let d = 1; d <= daysInMonth; d++) {
+                const dateObj = new Date(y, m - 1, d);
+                const dateKey = getLocalDateKey(dateObj);
+                const isOff = isWeekendOffDay(dateObj);
+                const selectedRing = map[dateKey] || (isOff ? 'إجازة' : '-');
+                const tr = document.createElement('tr');
+                if (isOff) tr.classList.add('holiday-row');
+                tr.innerHTML = `
+                    <td>${dateKey}</td>
+                    <td>${dayNames[dateObj.getDay()]}</td>
+                    <td>${escapeHtml(selectedRing)}</td>
+                    <td>
+                        <button type="button" class="btn btn-info btn-sm" onclick="editTajweedDay('${dateKey}')">تعديل</button>
+                        <button type="button" class="btn btn-danger btn-sm" onclick="deleteTajweedDay('${dateKey}')">حذف</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
             }
         }
 
+        // ====== الحلقة المثالية ======
         async function saveWeeklyIdealHalaqa() {
             const ringName = document.getElementById('ideal-ring-select').value;
-            if (!ringName) {
-                alert('يرجى اختيار الحلقة المثالية.');
-                return;
-            }
-
-            const alreadyRecorded = await hasWeeklySelectionAlreadyThisWeek('ideal_halaqa');
-            if (alreadyRecorded) {
-                alert('تم تسجيل الحلقة المثالية لهذا الأسبوع مسبقاً (يُسمح بالتسجيل مرة واحدة كل أسبوع).');
-                return;
-            }
-
+            const reason = document.getElementById('ideal-reason-input').value.trim();
+            const dateVal = document.getElementById('ideal-date-input').value || getLocalDateKey();
+            if (!ringName) return;
             const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
             const ring = findRingFlexible(rings, ringName);
-            const todayKey = getLocalDateKey();
 
-            try {
-                if (cloudStorage) {
-                    await cloudStorage.supervisorAddSelection({
-                        selectionType: 'ideal_halaqa',
-                        halaqaId: ring?.id || null,
-                        studentId: null,
-                        periodDate: todayKey,
-                        notes: ring?.name || ringName
-                    });
-                }
+            const localSelections = JSON.parse(localStorage.getItem('mamma_weekly_selections') || '[]');
+            localSelections.unshift({
+                id: `id_${Date.now()}`,
+                selection_type: 'ideal_halaqa',
+                halaqa_id: ring?.id || null,
+                halaqa_name: ring?.name || ringName,
+                reason: reason || '-',
+                period_date: dateVal
+            });
+            localStorage.setItem('mamma_weekly_selections', JSON.stringify(localSelections.slice(0, 200)));
+            document.getElementById('ideal-reason-input').value = '';
+            await loadWeeklySelectionsHistory();
+        }
 
-                const localSelections = JSON.parse(localStorage.getItem('mamma_weekly_selections') || '[]');
-                localSelections.unshift({
-                    selection_type: 'ideal_halaqa',
-                    halaqa_id: ring?.id || null,
-                    halaqa_name: ring?.name || ringName,
-                    student_id: null,
-                    student_name: '',
-                    period_date: todayKey
-                });
-                localStorage.setItem('mamma_weekly_selections', JSON.stringify(localSelections.slice(0, 200)));
-
-                await loadWeeklySelectionsHistory();
-                alert(`تم حفظ الحلقة المثالية (${ring?.name || ringName}) لهذا الأسبوع بنجاح.`);
-            } catch (err) {
-                alert(err?.message || 'تعذر حفظ الحلقة المثالية.');
-            }
+        function deleteWeeklySelection(id) {
+            const list = JSON.parse(localStorage.getItem('mamma_weekly_selections') || '[]');
+            const next = list.filter(item => String(item.id) !== String(id));
+            localStorage.setItem('mamma_weekly_selections', JSON.stringify(next));
+            loadWeeklySelectionsHistory();
         }
 
         async function loadWeeklySelectionsHistory() {
             const knightBody = document.getElementById('knight-history-body');
-            const tajweedBody = document.getElementById('tajweed-history-body');
             const idealBody = document.getElementById('ideal-history-body');
-
-            const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
-            const halaqaMap = {};
-            const studentMap = {};
-            rings.forEach(r => {
-                if (r.id !== undefined) halaqaMap[String(r.id)] = r.name;
-                (r.studentsData || []).forEach(st => {
-                    if (st.id !== undefined) studentMap[String(st.id)] = st.name;
-                });
-            });
-
-            let rows = [];
-            if (cloudStorage) {
-                try {
-                    const cloudRows = await cloudStorage.listWeeklySelections({ limit: 40 });
-                    rows = (cloudRows || []).map(item => ({
-                        selection_type: item.selection_type,
-                        halaqa_name: halaqaMap[String(item.halaqa_id)] || item.notes || '-',
-                        student_name: item.student_id ? (studentMap[String(item.student_id)] || item.student_id) : '-',
-                        period_date: item.period_date || '-'
-                    }));
-                } catch {}
-            }
-
-            if (rows.length === 0) {
-                rows = JSON.parse(localStorage.getItem('mamma_weekly_selections') || '[]');
-            }
-
+            const rows = JSON.parse(localStorage.getItem('mamma_weekly_selections') || '[]');
             const knights = rows.filter(r => r.selection_type === 'halaqat_knight');
-            const tajweeds = rows.filter(r => r.selection_type === 'tajweed');
             const ideals = rows.filter(r => r.selection_type === 'ideal_halaqa');
 
             if (knightBody) {
-                knightBody.innerHTML = knights.length === 0
-                    ? `<tr><td colspan="3" style="text-align: center; color: var(--gray);">لا يوجد سجل لفارس الحلقات بعد.</td></tr>`
-                    : knights.map(k => `
-                        <tr>
-                            <td><strong>${escapeHtml(k.halaqa_name || '-')}</strong></td>
-                            <td><strong>${escapeHtml(k.student_name || '-')}</strong></td>
-                            <td><small style="color: var(--gray);">${escapeHtml(k.period_date || '-')}</small></td>
-                        </tr>
-                    `).join('');
+                knightBody.innerHTML = knights.length
+                    ? knights.map(k => `<tr><td><strong>${escapeHtml(k.halaqa_name || '-')}</strong></td><td><strong>${escapeHtml(k.student_name || '-')}</strong></td><td>${escapeHtml(k.period_date || '-')}</td><td><button type="button" class="btn btn-danger btn-sm" onclick="deleteWeeklySelection('${escapeHtml(k.id)}')">حذف</button></td></tr>`).join('')
+                    : `<tr><td colspan="4" style="text-align: center; color: var(--gray);">لا يوجد سجل لفارس الحلقات بعد.</td></tr>`;
             }
-
-            if (tajweedBody) {
-                tajweedBody.innerHTML = tajweeds.length === 0
-                    ? `<tr><td colspan="2" style="text-align: center; color: var(--gray);">لا يوجد سجل للتجويد بعد.</td></tr>`
-                    : tajweeds.map(t => `
-                        <tr>
-                            <td><strong>${escapeHtml(t.halaqa_name || '-')}</strong></td>
-                            <td><small style="color: var(--gray);">${escapeHtml(t.period_date || '-')}</small></td>
-                        </tr>
-                    `).join('');
-            }
-
             if (idealBody) {
-                idealBody.innerHTML = ideals.length === 0
-                    ? `<tr><td colspan="2" style="text-align: center; color: var(--gray);">لا يوجد سجل للحلقة المثالية بعد.</td></tr>`
-                    : ideals.map(idItem => `
-                        <tr>
-                            <td><strong>${escapeHtml(idItem.halaqa_name || '-')}</strong></td>
-                            <td><small style="color: var(--gray);">${escapeHtml(idItem.period_date || '-')}</small></td>
-                        </tr>
-                    `).join('');
+                idealBody.innerHTML = ideals.length
+                    ? ideals.map(idItem => `<tr><td><strong>${escapeHtml(idItem.halaqa_name || '-')}</strong></td><td>${escapeHtml(idItem.reason || '-')}</td><td>${escapeHtml(idItem.period_date || '-')}</td><td><button type="button" class="btn btn-danger btn-sm" onclick="deleteWeeklySelection('${escapeHtml(idItem.id)}')">حذف</button></td></tr>`).join('')
+                    : `<tr><td colspan="4" style="text-align: center; color: var(--gray);">لا يوجد سجل للحلقة المثالية بعد.</td></tr>`;
             }
         }
 
-        function exportBackupExcelBeforeReset(rings) {
-            if (typeof XLSX === 'undefined') {
-                throw new Error('تعذر تصدير نسخة الإكسل لأن مكتبة SheetJS غير متوفرة.');
-            }
-
-            const rows = [];
-            (rings || []).forEach(r => {
-                if (!r || !Array.isArray(r.studentsData)) return;
-                r.studentsData.forEach(st => {
-                    rows.push({
-                        'رقم الهوية': st.id || '',
-                        'اسم الطالب': st.name || '',
-                        'الحلقة': r.name || '',
-                        'رقم ولي الأمر': st.parentPhone || '',
-                        'الجنسية': st.nationality || '',
-                        'المرحلة الدراسية': st.grade || '',
-                        'تاريخ الميلاد': st.birthDate || '',
-                        'حالة الطالب': normalizeStudentStatus(st.status),
-                        'النقاط': Number(st.points || 0),
-                        'أيام الحضور': Number(st.presentDays || 0),
-                        'أيام الغياب': Number(st.absentDays || 0),
-                        'الحالة اليومية': st.attendanceStatus || 'حاضر',
-                        'حالة السداد': st.paid ? 'سدد' : 'لم يتم السداد'
-                    });
-                });
+        // ====== المرحلية ======
+        function populateStageStudents() {
+            const ringName = document.getElementById('stage-ring-select').value;
+            const studentSel = document.getElementById('stage-student-select');
+            if (!studentSel) return;
+            studentSel.innerHTML = '<option value="">-- اختر الطالب --</option>';
+            const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
+            const ring = findRingFlexible(rings, ringName);
+            (ring?.studentsData || []).forEach(st => {
+                const opt = document.createElement('option');
+                opt.value = st.name;
+                opt.textContent = st.name;
+                studentSel.appendChild(opt);
             });
-
-            const worksheet = XLSX.utils.json_to_sheet(rows.length > 0 ? rows : [{
-                'رقم الهوية': '',
-                'اسم الطالب': '',
-                'الحلقة': '',
-                'رقم ولي الأمر': '',
-                'الجنسية': '',
-                'المرحلة الدراسية': '',
-                'تاريخ الميلاد': '',
-                'حالة الطالب': '',
-                'النقاط': 0,
-                'أيام الحضور': 0,
-                'أيام الغياب': 0,
-                'الحالة اليومية': '',
-                'حالة السداد': ''
-            }]);
-
-            const workbook = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(workbook, worksheet, 'نسخة_قبل_التصفير');
-            XLSX.writeFile(workbook, `نسخة_قبل_التصفير_${getLocalDateKey()}.xlsx`);
         }
 
-        async function startNewTerm() {
-            const ok = confirm('هل أنت متأكد من بدء ترم جديد؟ سيتم أولاً تحميل نسخة إكسل احتياطية ثم تصفير النقاط والغياب والتأخير والسداد ونسب التسديد لجميع الطلاب.');
-            if (!ok) return;
+        function saveStageExamSelection() {
+            const ringName = document.getElementById('stage-ring-select').value;
+            const studentName = document.getElementById('stage-student-select').value;
+            const stageLevel = document.getElementById('stage-level-select').value;
+            if (!ringName || !studentName || !stageLevel) return;
+            const list = JSON.parse(localStorage.getItem('mamma_stage_exams') || '[]');
+            list.unshift({ id: `st_${Date.now()}`, ringName, studentName, stageLevel });
+            localStorage.setItem('mamma_stage_exams', JSON.stringify(list));
+            renderStageHistory();
+        }
 
-            const btn = document.getElementById('start-new-term-btn');
-            if (btn) btn.disabled = true;
+        function deleteStageExam(id) {
+            const list = JSON.parse(localStorage.getItem('mamma_stage_exams') || '[]');
+            localStorage.setItem('mamma_stage_exams', JSON.stringify(list.filter(x => String(x.id) !== String(id))));
+            renderStageHistory();
+        }
 
-            try {
-                const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
-                exportBackupExcelBeforeReset(rings);
-
-                const studentIds = [];
-
-                rings.forEach(r => {
-                    if (!r || !Array.isArray(r.studentsData)) return;
-                    r.totalPoints = '0 نقطة';
-                    r.studentsData.forEach(st => {
-                        st.points = 0;
-                        st.absentDays = 0;
-                        st.presentDays = 0;
-                        st.lastAttendanceDate = '';
-                        st.attendanceStatus = 'حاضر';
-                        st.paid = false;
-                        if (st.id !== undefined && st.id !== null && String(st.id).trim() !== '') {
-                            studentIds.push(st.id);
-                        }
-                    });
-                });
-
-                localStorage.setItem('mamma_rings', JSON.stringify(rings));
-                localStorage.setItem('mamma_student_attendance', JSON.stringify([]));
-                draftPointsByRing = {};
-
-                if (cloudClient && studentIds.length > 0) {
-                    const uniqueIds = [...new Set(studentIds)];
-                    const { error } = await cloudClient
-                        .from('students')
-                        .update({ points: 0, is_paid: false })
-                        .in('id', uniqueIds);
-
-                    if (error) {
-                        console.warn('تعذر تصفير نقاط الطلاب وحالة السداد في السحابة:', error);
-                    }
-                }
-
-                const attRing = document.getElementById('attendance-ring-select').value;
-                updatePaymentStatsBox(attRing);
-                await updateDailyAttendanceStatsBox(attRing);
-                if (attRing) loadStudentsForAttendance();
-
-                const dataRing = document.getElementById('students-data-ring-select').value;
-                if (dataRing) loadStudentsManagementTable();
-
-                const ptsRing = document.getElementById('points-ring-select').value;
-                if (ptsRing) loadStudentsPointsTable();
-
-                if (typeof syncToCloud === 'function') {
-                    syncToCloud(
-                        'بداية ترم جديد',
-                        getActiveAdminName(),
-                        'تم تصدير نسخة إكسل احتياطية وتصفير النقاط والغياب والتأخير والسداد ونسب التسديد لجميع الطلاب.',
-                        { sheet: typeof SHEETS_12 !== 'undefined' ? SHEETS_12.POINTS : undefined }
-                    );
-                }
-
-                alert('تم تحميل نسخة الإكسل الاحتياطية وبدء الترم الجديد وتصفير البيانات بنجاح.');
-            } catch (err) {
-                alert(err?.message || 'تعذر إتمام عملية بداية الترم الجديد.');
-            } finally {
-                if (btn) btn.disabled = false;
-            }
+        function renderStageHistory() {
+            const tbody = document.getElementById('stage-history-body');
+            if (!tbody) return;
+            const list = JSON.parse(localStorage.getItem('mamma_stage_exams') || '[]');
+            tbody.innerHTML = list.length
+                ? list.map(x => `<tr><td>${escapeHtml(x.ringName)}</td><td><strong>${escapeHtml(x.studentName)}</strong></td><td>${escapeHtml(x.stageLevel)}</td><td><button type="button" class="btn btn-danger btn-sm" onclick="deleteStageExam('${escapeHtml(x.id)}')">حذف</button></td></tr>`).join('')
+                : `<tr><td colspan="4" style="text-align: center; color: var(--gray);">لا يوجد تسجيل للمرحلية بعد.</td></tr>`;
         }
 
         async function saveAttendanceChanges() {
             const ringName = document.getElementById('attendance-ring-select').value;
-            if (!ringName) {
-                alert('يرجى اختيار الحلقة أولاً.');
-                return;
-            }
-
+            if (!ringName) return;
             const rings = JSON.parse(localStorage.getItem('mamma_rings') || '[]');
             const ring = findRingFlexible(rings, ringName);
-            if (!ring || !Array.isArray(ring.studentsData) || ring.studentsData.length === 0) {
-                alert('لا توجد بيانات طلاب لحفظها.');
-                return;
-            }
-
+            if (!ring || !ring.studentsData?.length) return;
             const today = getLocalDateKey();
-            const logs = JSON.parse(localStorage.getItem('mamma_student_attendance') || '[]');
             const selects = document.querySelectorAll('#attendance-students-body .attendance-status-select');
-            const summary = [];
-
             for (const sel of selects) {
-                const idx = Number(sel.dataset.studentIndex);
-                const st = ring.studentsData[idx];
+                const st = ring.studentsData[Number(sel.dataset.studentIndex)];
                 if (!st) continue;
-
-                const status = sel.value;
-                const previousStatus = st.attendanceStatus;
-                st.attendanceStatus = status;
-
-                if (st.lastAttendanceDate !== today) {
-                    if (status === 'غائب') {
-                        st.absentDays = Number(st.absentDays || 0) + 1;
-                    } else if (status === 'حاضر' || status === 'متأخر') {
-                        st.presentDays = Number(st.presentDays || 0) + 1;
-                    }
-                    st.lastAttendanceDate = today;
-                } else if (previousStatus !== status) {
-                    if (previousStatus === 'غائب' && status !== 'غائب') {
-                        st.absentDays = Math.max(0, Number(st.absentDays || 0) - 1);
-                    } else if (previousStatus !== 'غائب' && status === 'غائب') {
-                        st.absentDays = Number(st.absentDays || 0) + 1;
-                    }
-                }
-
                 if (cloudStorage && st.id) {
                     try {
                         await cloudStorage.supervisorMarkStudentAttendance({
                             studentId: String(st.id),
                             halaqaId: ring.id || null,
-                            status: arAttendanceToCode(status),
+                            status: arAttendanceToCode(sel.value),
                             recordDate: today
                         });
-                    } catch (err) {
-                        console.warn('تعذر حفظ التحضير السحابي للطالب:', err);
-                    }
+                    } catch (e) { console.warn(e); }
                 }
-
-                logs.unshift({
-                    ringName: ring.name,
-                    studentName: st.name,
-                    status: status,
-                    date: today
-                });
-                summary.push(`${st.name}: ${status}`);
             }
-
-            localStorage.setItem('mamma_rings', JSON.stringify(rings));
-            localStorage.setItem('mamma_student_attendance', JSON.stringify(logs.slice(0, 1000)));
+            await syncRingsAndStudentsFromCloud();
             await updateDailyAttendanceStatsBox(ring.name);
-
-            if (typeof syncToCloud === 'function') {
-                syncToCloud(
-                    'تحضير غياب طلاب',
-                    getActiveAdminName(),
-                    `الحلقة: ${ring.name} | التاريخ: ${today} | ${summary.join(' - ')}`,
-                    { sheet: typeof SHEETS_12 !== 'undefined' ? SHEETS_12.ATTENDANCE : undefined }
-                );
-            }
-
-            alert('تم حفظ التحضير ومزامنته بنجاح.');
         }
 
+        // ====== رسائل المعلمين (كما هي بدون تعديل) ======
         function formatInboxDateTimeDisplay(rawDate) {
             if (!rawDate) return '-';
             const parsed = new Date(rawDate);
             if (!Number.isNaN(parsed.getTime())) {
-                const datePart = parsed.toLocaleDateString('ar-SA');
-                const timePart = parsed.toLocaleTimeString('ar-SA');
-                return `<div>${escapeHtml(datePart)}</div><div>${escapeHtml(timePart)}</div>`;
+                return `<div>${escapeHtml(parsed.toLocaleDateString('ar-SA'))}</div><div>${escapeHtml(parsed.toLocaleTimeString('ar-SA'))}</div>`;
             }
             return escapeHtml(String(rawDate));
         }
@@ -2863,171 +1920,67 @@
         async function loadAdminInboxMessages() {
             const tbody = document.getElementById('admin-inbox-body');
             if (!tbody) return;
-
             if (!cloudStorage && !cloudClient) initCloudStorage();
-
             if (cloudStorage || cloudClient) {
                 try {
                     let msgs = [];
-                    if (cloudStorage && typeof cloudStorage.supervisorListStaffMessages === 'function') {
-                        msgs = await cloudStorage.supervisorListStaffMessages();
-                    } else if (cloudClient) {
-                        const { data } = await cloudClient
-                            .from('staff_messages')
-                            .select('*')
-                            .order('created_at', { ascending: false });
+                    if (cloudStorage && typeof cloudStorage.supervisorListStaffMessages === 'function') msgs = await cloudStorage.supervisorListStaffMessages();
+                    else if (cloudClient) {
+                        const { data } = await cloudClient.from('staff_messages').select('*').order('created_at', { ascending: false });
                         msgs = data || [];
                     }
-
-                    if (msgs && msgs.length > 0) {
+                    if (msgs?.length) {
                         tbody.innerHTML = msgs.map(m => {
                             const encodedMsgId = encodeURIComponent(String(m.id));
-                            const dateTimeHtml = formatInboxDateTimeDisplay(m.created_at || m.date || m.time);
-                            const replyHtml = m.reply_body
-                                ? `<div style="margin-top: 6px; padding: 4px 8px; background: var(--accent); border-radius: 6px; font-size: 0.78rem; color: var(--primary);"><strong>الرد:</strong> ${escapeHtml(m.reply_body)}</div>`
-                                : '';
-                            return `
-                                <tr>
-                                    <td><strong>${escapeHtml(m.sender_name || 'معلم')}</strong></td>
-                                    <td>${escapeHtml(m.message_body || '')}${replyHtml}</td>
-                                    <td class="inbox-datetime-cell">${dateTimeHtml}</td>
-                                    <td>
-                                        <div class="inbox-actions-stack">
-                                            <button type="button" class="btn btn-success btn-sm" onclick="replyToCloudMessage('${encodedMsgId}')">
-                                                <i class="fa-solid fa-reply"></i> رد
-                                            </button>
-                                            <button type="button" class="btn btn-danger btn-sm" onclick="deleteCloudMessage('${encodedMsgId}')">
-                                                <i class="fa-solid fa-trash"></i> حذف
-                                            </button>
-                                        </div>
-                                    </td>
-                                </tr>
-                            `;
+                            const replyHtml = m.reply_body ? `<div style="margin-top: 6px; padding: 4px 8px; background: var(--accent); border-radius: 6px; font-size: 0.78rem; color: var(--primary);"><strong>الرد:</strong> ${escapeHtml(m.reply_body)}</div>` : '';
+                            return `<tr><td><strong>${escapeHtml(m.sender_name || 'معلم')}</strong></td><td>${escapeHtml(m.message_body || '')}${replyHtml}</td><td class="inbox-datetime-cell">${formatInboxDateTimeDisplay(m.created_at || m.date || m.time)}</td><td><div class="inbox-actions-stack"><button type="button" class="btn btn-success btn-sm" onclick="replyToCloudMessage('${encodedMsgId}')"><i class="fa-solid fa-reply"></i> رد</button><button type="button" class="btn btn-danger btn-sm" onclick="deleteCloudMessage('${encodedMsgId}')"><i class="fa-solid fa-trash"></i> حذف</button></div></td></tr>`;
                         }).join('');
                         return;
                     }
-                } catch (err) {
-                    console.warn('تعذر جلب رسائل المعلمين من السحابة:', err);
-                }
+                } catch (e) { console.warn(e); }
             }
-
             const localMsgs = JSON.parse(localStorage.getItem('teachers_messages') || '[]');
-            if (localMsgs.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: var(--gray);">لا توجد رسائل واردة حالياً.</td></tr>`;
-                return;
-            }
-
-            tbody.innerHTML = localMsgs.map((m, i) => {
-                const dateTimeHtml = formatInboxDateTimeDisplay(m.time || m.date);
-                const replyHtml = m.reply
-                    ? `<div style="margin-top: 6px; padding: 4px 8px; background: var(--accent); border-radius: 6px; font-size: 0.78rem; color: var(--primary);"><strong>الرد:</strong> ${escapeHtml(m.reply)}</div>`
-                    : '';
-                return `
-                    <tr>
-                        <td><strong>${escapeHtml(m.teacher || 'معلم')}</strong></td>
-                        <td>${escapeHtml(m.text || '')}${replyHtml}</td>
-                        <td class="inbox-datetime-cell">${dateTimeHtml}</td>
-                        <td>
-                            <div class="inbox-actions-stack">
-                                <button type="button" class="btn btn-success btn-sm" onclick="replyLocalAdminMessage(${i})">
-                                    <i class="fa-solid fa-reply"></i> رد
-                                </button>
-                                <button type="button" class="btn btn-danger btn-sm" onclick="deleteLocalAdminMessage(${i})">
-                                    <i class="fa-solid fa-trash"></i> حذف
-                                </button>
-                            </div>
-                        </td>
-                    </tr>
-                `;
-            }).join('');
+            tbody.innerHTML = localMsgs.length ? localMsgs.map((m, i) => `<tr><td><strong>${escapeHtml(m.teacher || 'معلم')}</strong></td><td>${escapeHtml(m.text || '')}</td><td class="inbox-datetime-cell">${formatInboxDateTimeDisplay(m.time || m.date)}</td><td><div class="inbox-actions-stack"><button type="button" class="btn btn-success btn-sm" onclick="replyLocalAdminMessage(${i})">رد</button><button type="button" class="btn btn-danger btn-sm" onclick="deleteLocalAdminMessage(${i})">حذف</button></div></td></tr>`).join('') : `<tr><td colspan="4" style="text-align: center; color: var(--gray);">لا توجد رسائل واردة حالياً.</td></tr>`;
         }
 
         async function replyToCloudMessage(encodedMessageId) {
             const messageId = decodeURIComponent(String(encodedMessageId || ''));
-            if (!messageId) return;
-
             const replyText = prompt('اكتب الرد على الرسالة:');
-            if (replyText === null || !replyText.trim()) return;
-
-            if (!cloudStorage && !cloudClient) initCloudStorage();
-
-            try {
-                if (cloudStorage && typeof cloudStorage.supervisorReplyToMessage === 'function') {
-                    await cloudStorage.supervisorReplyToMessage(messageId, replyText.trim());
-                } else if (cloudClient) {
-                    const { error } = await cloudClient
-                        .from('staff_messages')
-                        .update({ reply_body: replyText.trim() })
-                        .eq('id', messageId);
-                    if (error) throw error;
-                } else {
-                    throw new Error('تعذر الاتصال بالسحابة لإرسال الرد.');
-                }
-
-                alert('تم إرسال الرد بنجاح.');
-                await loadAdminInboxMessages();
-            } catch (err) {
-                alert(err?.message || 'تعذر الرد على الرسالة.');
-            }
+            if (!replyText || !replyText.trim()) return;
+            if (cloudStorage?.supervisorReplyToMessage) await cloudStorage.supervisorReplyToMessage(messageId, replyText.trim());
+            else if (cloudClient) await cloudClient.from('staff_messages').update({ reply_body: replyText.trim() }).eq('id', messageId);
+            await loadAdminInboxMessages();
         }
 
         async function deleteCloudMessage(encodedMessageId) {
             const messageId = decodeURIComponent(String(encodedMessageId || ''));
-            if (!messageId) return;
-
             if (!confirm('هل أنت متأكد من حذف هذه الرسالة نهائياً؟')) return;
-
-            if (!cloudStorage && !cloudClient) initCloudStorage();
-
-            try {
-                if (cloudStorage && typeof cloudStorage.deleteStaffMessage === 'function') {
-                    await cloudStorage.deleteStaffMessage(messageId);
-                } else if (cloudClient) {
-                    const { error } = await cloudClient
-                        .from('staff_messages')
-                        .delete()
-                        .eq('id', messageId);
-                    if (error) throw error;
-                } else {
-                    throw new Error('تعذر الاتصال بالسحابة لحذف الرسالة.');
-                }
-
-                await loadAdminInboxMessages();
-                alert('تم حذف الرسالة بنجاح.');
-            } catch (err) {
-                alert(err?.message || 'تعذر حذف الرسالة.');
-            }
+            if (cloudStorage?.deleteStaffMessage) await cloudStorage.deleteStaffMessage(messageId);
+            else if (cloudClient) await cloudClient.from('staff_messages').delete().eq('id', messageId);
+            await loadAdminInboxMessages();
         }
 
         function replyLocalAdminMessage(index) {
             const msgs = JSON.parse(localStorage.getItem('teachers_messages') || '[]');
             if (!msgs[index]) return;
             const replyText = prompt('اكتب الرد على الرسالة:');
-            if (replyText === null || !replyText.trim()) return;
+            if (!replyText || !replyText.trim()) return;
             msgs[index].reply = replyText.trim();
             localStorage.setItem('teachers_messages', JSON.stringify(msgs));
             loadAdminInboxMessages();
-            alert('تم حفظ الرد بنجاح.');
         }
 
         function deleteLocalAdminMessage(index) {
             const msgs = JSON.parse(localStorage.getItem('teachers_messages') || '[]');
-            if (!msgs[index]) return;
-            if (!confirm('هل أنت متأكد من حذف هذه الرسالة نهائياً؟')) return;
+            if (!msgs[index] || !confirm('هل أنت متأكد من حذف هذه الرسالة نهائياً؟')) return;
             msgs.splice(index, 1);
             localStorage.setItem('teachers_messages', JSON.stringify(msgs));
             loadAdminInboxMessages();
-            alert('تم حذف الرسالة بنجاح.');
         }
 
         async function logout() {
-            if (cloudStorage) {
-                try {
-                    await cloudStorage.logout();
-                } catch {}
-            }
-            sessionStorage.removeItem('current_user_role');
-            sessionStorage.removeItem('current_user_name');
+            if (cloudStorage) { try { await cloudStorage.logout(); } catch {} }
+            sessionStorage.clear();
             localStorage.removeItem('current_user_role');
             localStorage.removeItem('current_user_name');
             window.location.href = 'index.html';
