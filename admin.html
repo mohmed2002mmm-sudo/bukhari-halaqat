@@ -200,6 +200,16 @@
         .whatsapp-btn.disabled { background-color: #cbd5e1; pointer-events: none; opacity: 0.7; }
 
         .edit-box { margin-top: 14px; background: var(--sky-tint); border: 1.5px solid #bae6fd; border-radius: 14px; padding: 14px; }
+        .edit-box.fullscreen-edit {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            margin: 0;
+            border-radius: 0;
+            overflow-y: auto;
+            padding: 24px;
+            background: #f0f9ff;
+        }
         .edit-box h4 { color: var(--primary); margin-bottom: 12px; font-size: 0.98rem; }
         .search-bar-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
         .search-bar-row .form-control { flex: 1 1 200px; }
@@ -292,6 +302,7 @@
                 <div class="stack-form">
                     <div class="form-group"><label>رقم هوية الطالب</label><input type="text" id="new-student-id" class="form-control"></div>
                     <div class="form-group"><label>اسم الطالب</label><input type="text" id="new-student-name" class="form-control"></div>
+                    <div class="form-group"><label>كلمة المرور</label><input type="password" id="new-student-password" class="form-control"></div>
                     <div class="form-group"><label>الحلقة</label><select id="new-student-ring" class="form-control"></select></div>
                     <div class="form-group"><label>رقم ولي الأمر</label><input type="text" id="new-student-phone" class="form-control"></div>
                     <div class="form-group"><label>البريد الإلكتروني</label><input type="email" id="new-student-email" class="form-control"></div>
@@ -396,6 +407,7 @@
                     <input type="hidden" id="edit-student-original-id">
                     <div class="stack-form">
                         <div class="form-group"><label>اسم الطالب</label><input type="text" id="edit-student-name" class="form-control"></div>
+                        <div class="form-group"><label>كلمة المرور</label><input type="password" id="edit-student-password" class="form-control"></div>
                         <div class="form-group"><label>رقم ولي الأمر</label><input type="text" id="edit-student-phone" class="form-control"></div>
                         <div class="form-group"><label>البريد الإلكتروني</label><input type="email" id="edit-student-email" class="form-control"></div>
                         <div class="form-group"><label>الجنسية</label><input type="text" id="edit-student-nationality" class="form-control"></div>
@@ -875,6 +887,7 @@
                             ...ps,
                             id: s.id,
                             name: s.full_name,
+                            password: s.password || ps.password || '',
                             parentPhone: s.guardian_phone || '',
                             email: s.email || ps.email || '',
                             nationality: s.nationality || '',
@@ -988,6 +1001,7 @@
             const cleanId = String(info.studentId || '').trim();
             const payload = {
                 id: cleanId, full_name: info.name, halaqa_id: info.halaqaId,
+                password: info.password || null,
                 guardian_phone: info.phone || null, email: info.email || null,
                 nationality: info.nationality || null, academic_stage: info.grade || null,
                 birth_date: formatBirthDateValue(info.birthDate) || null,
@@ -996,9 +1010,12 @@
             const { data, error } = await cloudClient.from('students').insert([payload]).select('id').single();
             if (error) {
                 delete payload.email;
-                const retry = await cloudClient.from('students').insert([payload]).select('id').single();
-                if (retry.error) throw retry.error;
-                return retry.data?.id || cleanId;
+                const retry1 = await cloudClient.from('students').insert([payload]).select('id').single();
+                if (!retry1.error) return retry1.data?.id || cleanId;
+                delete payload.password;
+                const retry2 = await cloudClient.from('students').insert([payload]).select('id').single();
+                if (retry2.error) throw retry2.error;
+                return retry2.data?.id || cleanId;
             }
             return data?.id || cleanId;
         }
@@ -1016,11 +1033,12 @@
         async function addStudentToRing() {
             const studentId = document.getElementById('new-student-id').value.trim();
             const name = document.getElementById('new-student-name').value.trim();
+            const password = document.getElementById('new-student-password').value;
             const ringName = document.getElementById('new-student-ring').value.trim();
             if (!studentId || !name || !ringName) return;
             try {
                 await createSingleStudentRecord({
-                    studentId, name, ringName,
+                    studentId, name, password, ringName,
                     phone: document.getElementById('new-student-phone').value.trim(),
                     email: document.getElementById('new-student-email').value.trim(),
                     nationality: document.getElementById('new-student-nationality').value.trim(),
@@ -1028,7 +1046,7 @@
                     birthDate: document.getElementById('new-student-birth').value.trim(),
                     status: document.getElementById('new-student-status').value
                 });
-                ['new-student-id','new-student-name','new-student-phone','new-student-email','new-student-nationality','new-student-grade','new-student-birth'].forEach(id => {
+                ['new-student-id','new-student-name','new-student-password','new-student-phone','new-student-email','new-student-nationality','new-student-grade','new-student-birth'].forEach(id => {
                     const el = document.getElementById(id); if (el) el.value = '';
                 });
                 refreshAllTables();
@@ -1249,6 +1267,7 @@
             document.getElementById('edit-student-original-id').value = st.id || '';
             document.getElementById('edit-student-id-label').textContent = `${st.id || '-'} (${ringName})`;
             document.getElementById('edit-student-name').value = st.name || '';
+            document.getElementById('edit-student-password').value = st.password || '';
             document.getElementById('edit-student-phone').value = st.parentPhone || '';
             document.getElementById('edit-student-email').value = st.email || '';
             document.getElementById('edit-student-nationality').value = st.nationality || '';
@@ -1256,17 +1275,24 @@
             document.getElementById('edit-student-birth').value = formatBirthDateValue(st.birthDate || '');
             document.getElementById('edit-student-status').value = normalizeStudentStatus(st.status);
             document.getElementById('edit-student-paid').value = st.paid ? 'paid' : 'unpaid';
-            p.dataset.ringName = ringName; p.dataset.studentIndex = String(entry.studentIdx); p.style.display = 'block';
+            p.dataset.ringName = ringName; p.dataset.studentIndex = String(entry.studentIdx);
+            p.classList.add('fullscreen-edit');
+            p.style.display = 'block';
         }
 
-        function cancelStudentEdit() { const p = document.getElementById('edit-student-panel'); if (p) p.style.display = 'none'; }
+        function cancelStudentEdit() {
+            const p = document.getElementById('edit-student-panel');
+            if (p) { p.classList.remove('fullscreen-edit'); p.style.display = 'none'; }
+        }
 
         async function saveStudentEdit() {
             const p = document.getElementById('edit-student-panel');
             const entry = findStudentEntry(JSON.parse(localStorage.getItem('mamma_rings') || '[]'), p.dataset.ringName, document.getElementById('edit-student-original-id').value, Number(p.dataset.studentIndex));
             if (!entry || !cloudClient || !entry.student.id) return;
+            const pwdVal = document.getElementById('edit-student-password').value;
             const payload = {
                 full_name: document.getElementById('edit-student-name').value.trim(),
+                password: pwdVal || null,
                 guardian_phone: document.getElementById('edit-student-phone').value.trim() || null,
                 email: document.getElementById('edit-student-email').value.trim() || null,
                 nationality: document.getElementById('edit-student-nationality').value.trim() || null,
@@ -1276,7 +1302,14 @@
                 status_color: statusToCloudColor(document.getElementById('edit-student-status').value)
             };
             const { error } = await cloudClient.from('students').update(payload).eq('id', entry.student.id);
-            if (error) { delete payload.email; await cloudClient.from('students').update(payload).eq('id', entry.student.id); }
+            if (error) {
+                delete payload.email;
+                const retry1 = await cloudClient.from('students').update(payload).eq('id', entry.student.id);
+                if (retry1.error) {
+                    delete payload.password;
+                    await cloudClient.from('students').update(payload).eq('id', entry.student.id);
+                }
+            }
             cancelStudentEdit(); await syncRingsAndStudentsFromCloud(); loadStudentsManagementTable();
         }
 
