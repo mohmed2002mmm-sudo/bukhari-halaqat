@@ -709,6 +709,32 @@
                 </div>
             </div>
         </section>
+
+        <!-- 11) رسائل أولياء الأمور -->
+        <section class="accordion-item" id="sec-parent-messages">
+            <button type="button" class="accordion-header" onclick="toggleAccordion('sec-parent-messages')">
+                <span class="accordion-title"><i class="fa-solid fa-envelope"></i> رسائل أولياء الأمور</span>
+                <i class="fa-solid fa-chevron-down accordion-arrow"></i>
+            </button>
+            <div class="accordion-body">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ولي الأمر / الطالب</th>
+                                <th>الرسالة</th>
+                                <th>الرد</th>
+                                <th>الإجراء</th>
+                            </tr>
+                        </thead>
+                        <tbody id="parent-messages-tbody">
+                            <tr><td colspan="4" style="text-align:center;">جاري التحميل...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div id="parent-messages-msg" class="inline-msg"></div>
+            </div>
+        </section>
     </div>
 
     <!-- نافذة قبول الطلب وإسناد الحلقة -->
@@ -769,6 +795,7 @@
             let allStudents = [];
             let allStaff = [];
             let allRequests = [];
+            let allParentMessages = [];
             let stageStudents = [];
             let todayStudentAttendance = [];
             let pendingApproveId = null;
@@ -1494,6 +1521,68 @@
                 }).join('');
             }
 
+            function renderParentMessages() {
+                const tbody = document.getElementById('parent-messages-tbody');
+                if (!allParentMessages.length) {
+                    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">لا توجد رسائل من أولياء الأمور حالياً.</td></tr>';
+                    return;
+                }
+                tbody.innerHTML = allParentMessages.map((msg, idx) => {
+                    const sender = msg.parent_name || msg.guardian_name || msg.student_name || 'ولي أمر';
+                    const body = msg.message || msg.content || msg.body || '';
+                    const reply = msg.reply || msg.admin_reply || '';
+                    return `
+                        <tr>
+                            <td><strong>${escapeHtml(sender)}</strong></td>
+                            <td>${escapeHtml(body)}</td>
+                            <td>
+                                <input type="text" id="parent-reply-${idx}" class="form-control" value="${escapeHtml(reply)}">
+                            </td>
+                            <td style="white-space:nowrap;display:flex;gap:6px;">
+                                <button type="button" class="btn btn-success btn-sm" onclick="replyParentMessage(${idx})">رد</button>
+                                <button type="button" class="btn btn-danger btn-sm" onclick="deleteParentMessage(${idx})">حذف</button>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+
+            window.replyParentMessage = async function (idx) {
+                const msg = allParentMessages[idx];
+                if (!msg) return;
+                const replyInput = document.getElementById(`parent-reply-${idx}`);
+                const replyText = replyInput ? replyInput.value.trim() : '';
+                const sb = getSupabaseClient();
+                try {
+                    if (sb && msg.id) {
+                        const { error } = await sb.from('parent_messages').update({ reply: replyText }).eq('id', msg.id);
+                        if (error) {
+                            await sb.from('parent_messages').update({ admin_reply: replyText }).eq('id', msg.id);
+                        }
+                    }
+                    msg.reply = replyText;
+                    setInlineMsg('parent-messages-msg', 'تم حفظ الرد بنجاح.', 'success');
+                } catch {
+                    setInlineMsg('parent-messages-msg', 'تعذر حفظ الرد.', 'error');
+                }
+            };
+
+            window.deleteParentMessage = async function (idx) {
+                const msg = allParentMessages[idx];
+                if (!msg) return;
+                const sb = getSupabaseClient();
+                try {
+                    if (sb && msg.id) {
+                        await sb.from('parent_messages').delete().eq('id', msg.id);
+                    }
+                    allParentMessages.splice(idx, 1);
+                    renderParentMessages();
+                    setInlineMsg('parent-messages-msg', 'تم حذف الرسالة بنجاح.', 'success');
+                } catch {
+                    setInlineMsg('parent-messages-msg', 'تعذر حذف الرسالة.', 'error');
+                }
+            };
+
             window.handleManagerAddStudent = async function (e) {
                 e.preventDefault();
                 const sb = getSupabaseClient();
@@ -1636,6 +1725,13 @@
 
                 try {
                     if (sb) {
+                        const { data } = await sb.from('parent_messages').select('*').order('created_at', { ascending: false });
+                        allParentMessages = data || [];
+                    }
+                } catch { allParentMessages = []; }
+
+                try {
+                    if (sb) {
                         const { data } = await sb.from('stage_exam_registrations').select('*');
                         stageStudents = data || [];
                     }
@@ -1660,6 +1756,7 @@
                 renderStudentsAttendanceSection();
                 renderPaymentsSection();
                 renderRequests();
+                renderParentMessages();
             }
 
             window.logoutManager = async function () {
