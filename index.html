@@ -65,7 +65,6 @@
             background: #fff;
         }
 
-        /* شاشة الترحيب الأولية بدون أي أزرار */
         #welcome-screen {
             padding: 28px 10px;
             animation: fadeIn 0.45s ease;
@@ -112,7 +111,6 @@
 
         .hidden { display: none !important; }
 
-        /* خانتا الاختيار */
         .role-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -149,7 +147,6 @@
             color: var(--gray);
         }
 
-        /* نموذج الدخول بعد اختيار الخانة */
         .auth-panel {
             margin-top: 20px;
             text-align: right;
@@ -203,14 +200,15 @@
             gap: 8px;
             transition: 0.2s;
         }
-        .btn:hover { background: var(--secondary); }
+        .btn:hover:not(:disabled) { background: var(--secondary); }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
         .btn-back {
             background: #e2e8f0;
             color: var(--dark);
             padding: 7px 12px;
             font-size: 0.85rem;
         }
-        .btn-back:hover { background: #cbd5e1; }
+        .btn-back:hover:not(:disabled) { background: #cbd5e1; }
         .link-btn {
             background: none;
             border: none;
@@ -253,14 +251,12 @@
     <main class="login-shell">
         <img src="لوقو البخاري.jpeg" alt="لوقو مجمع الإمام البخاري" class="brand-logo">
 
-        <!-- 1) شاشة الترحيب أولاً قبل ظهور أي أزرار -->
         <section id="welcome-screen" aria-live="polite">
             <h1 class="welcome-title">مرحباً بكم في مجمع الإمام البخاري القرآني بأبها</h1>
             <p class="welcome-subtitle">جاري تجهيز بوابة الدخول...</p>
             <div class="welcome-loader"></div>
         </section>
 
-        <!-- 2) الخانتان بعد الترحيب -->
         <section id="entry-choice-screen" class="hidden">
             <h1 class="welcome-title" style="font-size: 1.45rem;">مرحباً بكم في مجمع الإمام البخاري القرآني بأبها</h1>
 
@@ -277,7 +273,6 @@
                 </button>
             </div>
 
-            <!-- نموذج الدخول الخاص بالخانة المختارة -->
             <div id="auth-panel" class="auth-panel hidden">
                 <div class="auth-header">
                     <h2 id="auth-panel-title">تسجيل الدخول</h2>
@@ -315,13 +310,12 @@
                             نسيت كلمة المرور
                         </button>
                     </div>
-                    <button type="submit" class="btn" style="width: 100%; justify-content: center;">
+                    <button type="submit" id="login-submit-btn" class="btn" style="width: 100%; justify-content: center;">
                         <i class="fa-solid fa-right-to-bracket"></i> دخول
                     </button>
                     <div id="login-status" class="status-msg"></div>
                 </form>
 
-                <!-- نموذج نسيت كلمة المرور -->
                 <form id="forgot-form" class="hidden" onsubmit="handleForgotPassword(event)">
                     <div class="form-group">
                         <label for="forgot-national-id">أدخل رقم الهوية لاستعادة كلمة المرور</label>
@@ -336,7 +330,7 @@
                         >
                     </div>
                     <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                        <button type="submit" class="btn" style="flex: 1; justify-content: center;">
+                        <button type="submit" id="forgot-submit-btn" class="btn" style="flex: 1; justify-content: center;">
                             <i class="fa-solid fa-paper-plane"></i> إرسال كلمة المرور المؤقتة
                         </button>
                         <button type="button" class="btn btn-back" onclick="backToLoginForm()">
@@ -350,168 +344,294 @@
     </main>
 
     <script>
-        let selectedMode = null;
+        (function () {
+            'use strict';
 
-        function showChoiceScreen() {
-            document.getElementById('welcome-screen').classList.add('hidden');
-            document.getElementById('entry-choice-screen').classList.remove('hidden');
-        }
+            let selectedMode = null;
+            const MAX_ATTEMPTS = 5;
+            const LOCK_1_MS = 60 * 60 * 1000;       // 1 ساعة
+            const LOCK_2_MS = 24 * 60 * 60 * 1000;  // 24 ساعة
 
-        function selectLoginType(mode) {
-            selectedMode = mode;
-            document.getElementById('role-grid').classList.add('hidden');
-            document.getElementById('auth-panel').classList.remove('hidden');
-            document.getElementById('auth-panel-title').textContent =
-                mode === 'guardian' ? 'تسجيل ولي أمر طالب' : 'تسجيل موظف';
-
-            backToLoginForm();
-            document.getElementById('login-national-id').focus();
-        }
-
-        function resetChoice() {
-            selectedMode = null;
-            document.getElementById('auth-panel').classList.add('hidden');
-            document.getElementById('role-grid').classList.remove('hidden');
-            document.getElementById('login-form').reset();
-            document.getElementById('forgot-form').reset();
-            setStatus('login-status', '');
-            setStatus('forgot-status', '');
-        }
-
-        function openForgotPassword() {
-            document.getElementById('login-form').classList.add('hidden');
-            document.getElementById('forgot-form').classList.remove('hidden');
-            setStatus('login-status', '');
-            setStatus('forgot-status', '');
-            const currentId = document.getElementById('login-national-id').value.trim();
-            const forgotInput = document.getElementById('forgot-national-id');
-            if (currentId) forgotInput.value = currentId;
-            forgotInput.focus();
-        }
-
-        function backToLoginForm() {
-            document.getElementById('forgot-form').classList.add('hidden');
-            document.getElementById('login-form').classList.remove('hidden');
-            setStatus('forgot-status', '');
-        }
-
-        function setStatus(elementId, message, isSuccess = false) {
-            const el = document.getElementById(elementId);
-            if (!el) return;
-            el.textContent = message;
-            el.classList.toggle('success', Boolean(isSuccess));
-        }
-
-        function isValidNationalId(nationalId) {
-            return /^[12]\d{9}$/.test(String(nationalId || '').trim());
-        }
-
-        function getSupabaseClient() {
-            if (window.bukhariSupabase) return window.bukhariSupabase;
-            const cfg = window.BUKHARI_SUPABASE_CONFIG || {};
-            const url = cfg.url || localStorage.getItem('bukhari_supabase_url') || '';
-            const anonKey = cfg.anonKey || localStorage.getItem('bukhari_supabase_anon_key') || '';
-            if (url && anonKey && window.supabase && typeof window.supabase.createClient === 'function') {
-                window.bukhariSupabase = window.supabase.createClient(url, anonKey);
-                return window.bukhariSupabase;
-            }
-            return null;
-        }
-
-        async function handleForgotPassword(event) {
-            event.preventDefault();
-            const nationalId = document.getElementById('forgot-national-id').value.trim();
-
-            if (!isValidNationalId(nationalId)) {
-                setStatus('forgot-status', 'يرجى إدخال رقم هوية صحيح مكون من 10 أرقام.', false);
-                return;
-            }
-
-            const sb = getSupabaseClient();
-            if (sb && typeof sb.functions?.invoke === 'function') {
+            function getLockState(mode, nationalId) {
+                const key = `auth_guard_${mode || 'default'}_${String(nationalId || '').trim()}`;
                 try {
-                    await sb.functions.invoke('send-temp-password', {
-                        body: { national_id: nationalId, account_type: selectedMode || 'staff' }
-                    });
+                    const raw = sessionStorage.getItem(key);
+                    if (!raw) return { fails: 0, cycles: 0, lockedUntil: 0 };
+                    const parsed = JSON.parse(raw);
+                    return {
+                        fails: Number(parsed.fails || 0),
+                        cycles: Number(parsed.cycles || 0),
+                        lockedUntil: Number(parsed.lockedUntil || 0)
+                    };
                 } catch {
-                    // في حال عدم تفعيل الدالة بعد، يُعرض التأكيد للمستخدم
+                    return { fails: 0, cycles: 0, lockedUntil: 0 };
                 }
             }
 
-            setStatus('forgot-status', 'تم ارسال كلمة المرور المؤقته الى بريدكم المسجل لدينا', true);
-        }
-
-        async function handleLogin(event) {
-            event.preventDefault();
-            const nationalId = document.getElementById('login-national-id').value.trim();
-            const password = document.getElementById('login-password').value;
-
-            if (!isValidNationalId(nationalId)) {
-                setStatus('login-status', 'يرجى إدخال رقم هوية صحيح مكون من 10 أرقام.', false);
-                return;
-            }
-            if (!password) {
-                setStatus('login-status', 'يرجى إدخال كلمة المرور.', false);
-                return;
+            function setLockState(mode, nationalId, state) {
+                const key = `auth_guard_${mode || 'default'}_${String(nationalId || '').trim()}`;
+                try {
+                    sessionStorage.setItem(key, JSON.stringify(state));
+                } catch {}
             }
 
-            if (selectedMode === 'guardian') {
-                sessionStorage.setItem('guardian_national_id', nationalId);
-                localStorage.setItem('guardian_national_id', nationalId);
-                window.location.href = 'parent.html';
-                return;
+            function clearLockState(mode, nationalId) {
+                const key = `auth_guard_${mode || 'default'}_${String(nationalId || '').trim()}`;
+                try {
+                    sessionStorage.removeItem(key);
+                } catch {}
             }
 
-            const sb = getSupabaseClient();
-            if (!sb) {
-                setStatus('login-status', 'تعذر الاتصال بخدمة المصادقة حالياً.', false);
-                return;
+            function formatRemaining(ms) {
+                const totalMin = Math.max(1, Math.ceil(ms / 60000));
+                if (totalMin >= 60) {
+                    const h = Math.floor(totalMin / 60);
+                    const m = totalMin % 60;
+                    return m ? `${h} ساعة و ${m} دقيقة` : `${h} ساعة`;
+                }
+                return `${totalMin} دقيقة`;
             }
 
-            setStatus('login-status', 'جاري التحقق من الحساب...', true);
+            function showChoiceScreen() {
+                document.getElementById('welcome-screen').classList.add('hidden');
+                document.getElementById('entry-choice-screen').classList.remove('hidden');
+            }
 
-            try {
-                const syntheticEmail = `${nationalId}@bukhari.local`;
-                const { data, error } = await sb.auth.signInWithPassword({ email: syntheticEmail, password });
-                if (error || !data?.user) {
-                    setStatus('login-status', 'رقم الهوية أو كلمة المرور غير صحيحة.', false);
-                    return;
+            window.selectLoginType = function (mode) {
+                selectedMode = mode;
+                document.getElementById('role-grid').classList.add('hidden');
+                document.getElementById('auth-panel').classList.remove('hidden');
+                document.getElementById('auth-panel-title').textContent =
+                    mode === 'guardian' ? 'تسجيل ولي أمر طالب' : 'تسجيل موظف';
+
+                backToLoginForm();
+                document.getElementById('login-national-id').focus();
+            };
+
+            window.resetChoice = function () {
+                selectedMode = null;
+                document.getElementById('auth-panel').classList.add('hidden');
+                document.getElementById('role-grid').classList.remove('hidden');
+                document.getElementById('login-form').reset();
+                document.getElementById('forgot-form').reset();
+                setStatus('login-status', '');
+                setStatus('forgot-status', '');
+            };
+
+            window.openForgotPassword = function () {
+                document.getElementById('login-form').classList.add('hidden');
+                document.getElementById('forgot-form').classList.remove('hidden');
+                setStatus('login-status', '');
+                setStatus('forgot-status', '');
+                const currentId = document.getElementById('login-national-id').value.trim();
+                const forgotInput = document.getElementById('forgot-national-id');
+                if (currentId) forgotInput.value = currentId;
+                forgotInput.focus();
+            };
+
+            window.backToLoginForm = function () {
+                document.getElementById('forgot-form').classList.add('hidden');
+                document.getElementById('login-form').classList.remove('hidden');
+                setStatus('forgot-status', '');
+            };
+
+            function setStatus(elementId, message, isSuccess = false) {
+                const el = document.getElementById(elementId);
+                if (!el) return;
+                el.textContent = message;
+                el.classList.toggle('success', Boolean(isSuccess));
+            }
+
+            function isValidNationalId(nationalId) {
+                return /^[12]\d{9}$/.test(String(nationalId || '').trim());
+            }
+
+            function getSupabaseClient() {
+                if (window.bukhariSupabase) return window.bukhariSupabase;
+                const cfg = window.BUKHARI_SUPABASE_CONFIG || {};
+                const url = cfg.url || '';
+                const anonKey = cfg.anonKey || '';
+                if (url && anonKey && window.supabase && typeof window.supabase.createClient === 'function') {
+                    window.bukhariSupabase = window.supabase.createClient(url, anonKey);
+                    return window.bukhariSupabase;
+                }
+                return null;
+            }
+
+            async function recordFailedAttemptCloud(sb, mode, nationalId) {
+                const now = Date.now();
+                const st = getLockState(mode, nationalId);
+                const nextFails = st.fails + 1;
+                let nextCycles = st.cycles;
+                let lockedUntil = st.lockedUntil;
+                let lockMessage = 'بيانات الدخول غير صحيحة.';
+
+                if (nextFails >= MAX_ATTEMPTS) {
+                    nextCycles += 1;
+                    const duration = nextCycles === 1 ? LOCK_1_MS : LOCK_2_MS;
+                    lockedUntil = now + duration;
+                    lockMessage = nextCycles === 1
+                        ? 'تم تجاوز الحد المسموح. تم تجميد الحساب لمدة ساعة واحدة.'
+                        : 'تم تجاوز الحد المسموح مرة أخرى. تم تجميد الحساب لمدة 24 ساعة.';
+                    setLockState(mode, nationalId, { fails: 0, cycles: nextCycles, lockedUntil });
+                } else {
+                    setLockState(mode, nationalId, { fails: nextFails, cycles: nextCycles, lockedUntil: 0 });
                 }
 
-                let role = 'teacher';
-                let fullName = nationalId;
-
-                if (typeof createBukhariStorage === 'function') {
-                    const storage = createBukhariStorage(sb);
+                if (sb && typeof sb.rpc === 'function') {
                     try {
-                        const profile = await storage.getCurrentStaffProfile();
-                        role = String(profile.role || 'teacher').toLowerCase();
-                        fullName = profile.full_name || fullName;
+                        await sb.rpc('record_failed_login_attempt', {
+                            p_national_id: nationalId,
+                            p_account_type: mode || 'staff'
+                        });
                     } catch {}
                 }
 
-                sessionStorage.setItem('current_user_name', fullName);
-                sessionStorage.setItem('current_user_role', role);
-                localStorage.setItem('current_user_name', fullName);
-                localStorage.setItem('current_user_role', role);
-
-                if (role === 'admin' || role === 'general_manager' || role === 'gm') {
-                    window.location.replace('system.html');
-                } else if (role === 'supervisor') {
-                    window.location.replace('admin.html');
-                } else if (role === 'monitor') {
-                    window.location.replace('supervisor.html');
-                } else {
-                    window.location.replace('teacher.html');
-                }
-            } catch {
-                setStatus('login-status', 'حدث خطأ أثناء تسجيل الدخول.', false);
+                return lockMessage;
             }
-        }
 
-        window.addEventListener('DOMContentLoaded', () => {
-            setTimeout(showChoiceScreen, 1600);
-        });
+            window.handleForgotPassword = async function (event) {
+                event.preventDefault();
+                const btn = document.getElementById('forgot-submit-btn');
+                const nationalId = document.getElementById('forgot-national-id').value.trim();
+
+                if (!isValidNationalId(nationalId)) {
+                    setStatus('forgot-status', 'يرجى إدخال رقم هوية صحيح.', false);
+                    return;
+                }
+
+                const st = getLockState(selectedMode, nationalId);
+                const now = Date.now();
+                if (st.lockedUntil > now) {
+                    setStatus('forgot-status', `الحساب مجمد مؤقتاً. المتبقي: ${formatRemaining(st.lockedUntil - now)}.`, false);
+                    return;
+                }
+
+                const sb = getSupabaseClient();
+                if (!sb || !sb.functions || typeof sb.functions.invoke !== 'function') {
+                    setStatus('forgot-status', 'تعذر إتمام الطلب حالياً.', false);
+                    return;
+                }
+
+                btn.disabled = true;
+                setStatus('forgot-status', 'جاري التحقق...', true);
+
+                try {
+                    const { error } = await sb.functions.invoke('send-temp-password', {
+                        body: { national_id: nationalId, account_type: selectedMode || 'staff' }
+                    });
+                    if (error) {
+                        const msg = await recordFailedAttemptCloud(sb, selectedMode, nationalId);
+                        setStatus('forgot-status', msg, false);
+                        return;
+                    }
+                    setStatus('forgot-status', 'تم ارسال كلمة المرور المؤقته الى بريدكم المسجل لدينا', true);
+                } catch {
+                    const msg = await recordFailedAttemptCloud(sb, selectedMode, nationalId);
+                    setStatus('forgot-status', msg, false);
+                } finally {
+                    btn.disabled = false;
+                }
+            };
+
+            window.handleLogin = async function (event) {
+                event.preventDefault();
+                const btn = document.getElementById('login-submit-btn');
+                const nationalId = document.getElementById('login-national-id').value.trim();
+                const password = document.getElementById('login-password').value;
+
+                if (!isValidNationalId(nationalId) || !password) {
+                    setStatus('login-status', 'يرجى التحقق من البيانات المدخلة.', false);
+                    return;
+                }
+
+                const st = getLockState(selectedMode, nationalId);
+                const now = Date.now();
+                if (st.lockedUntil > now) {
+                    setStatus('login-status', `الحساب مجمد مؤقتاً. المتبقي: ${formatRemaining(st.lockedUntil - now)}.`, false);
+                    return;
+                }
+
+                const sb = getSupabaseClient();
+                if (!sb) {
+                    setStatus('login-status', 'تعذر إتمام الطلب حالياً.', false);
+                    return;
+                }
+
+                btn.disabled = true;
+                setStatus('login-status', 'جاري التحقق...', true);
+
+                try {
+                    if (selectedMode === 'guardian') {
+                        const { data, error } = await sb.functions.invoke('verify-guardian-login', {
+                            body: { national_id: nationalId, password }
+                        });
+                        if (error || !data || !data.verified) {
+                            const msg = await recordFailedAttemptCloud(sb, 'guardian', nationalId);
+                            setStatus('login-status', msg, false);
+                            return;
+                        }
+                        clearLockState('guardian', nationalId);
+                        sessionStorage.setItem('guardian_session_token', data.token || 'verified');
+                        window.location.replace('parent.html');
+                        return;
+                    }
+
+                    const { data: resolved, error: resolveErr } = await sb.functions.invoke('resolve-staff-login', {
+                        body: { national_id: nationalId }
+                    });
+                    if (resolveErr || !resolved || !resolved.email) {
+                        const msg = await recordFailedAttemptCloud(sb, 'staff', nationalId);
+                        setStatus('login-status', msg, false);
+                        return;
+                    }
+
+                    const { data, error } = await sb.auth.signInWithPassword({
+                        email: resolved.email,
+                        password
+                    });
+                    if (error || !data || !data.user) {
+                        const msg = await recordFailedAttemptCloud(sb, 'staff', nationalId);
+                        setStatus('login-status', msg, false);
+                        return;
+                    }
+
+                    let role = 'teacher';
+                    let fullName = 'مستخدم';
+                    if (typeof createBukhariStorage === 'function') {
+                        const storage = createBukhariStorage(sb);
+                        try {
+                            const profile = await storage.getCurrentStaffProfile();
+                            role = String(profile.role || 'teacher').toLowerCase();
+                            fullName = profile.full_name || fullName;
+                        } catch {}
+                    }
+
+                    clearLockState('staff', nationalId);
+                    sessionStorage.setItem('current_user_name', fullName);
+                    sessionStorage.setItem('current_user_role', role);
+
+                    if (role === 'admin' || role === 'general_manager' || role === 'gm') {
+                        window.location.replace('system.html');
+                    } else if (role === 'supervisor') {
+                        window.location.replace('admin.html');
+                    } else if (role === 'monitor') {
+                        window.location.replace('supervisor.html');
+                    } else {
+                        window.location.replace('teacher.html');
+                    }
+                } catch {
+                    const msg = await recordFailedAttemptCloud(sb, selectedMode, nationalId);
+                    setStatus('login-status', msg, false);
+                } finally {
+                    btn.disabled = false;
+                }
+            };
+
+            window.addEventListener('DOMContentLoaded', () => {
+                setTimeout(showChoiceScreen, 1600);
+            });
+        })();
     </script>
 </body>
 </html>
