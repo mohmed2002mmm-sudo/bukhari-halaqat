@@ -76,6 +76,11 @@
         .btn-danger:hover:not(:disabled) { background-color: #c82333; }
         .btn-wa { background-color: #16a34a; color: #fff; padding: 6px 10px; font-size: 0.82rem; }
         .btn-wa:hover:not(:disabled) { background-color: #15803d; }
+        .btn-pts { padding: 5px 10px; font-size: 0.8rem; border-radius: 7px; }
+        .btn-pts-add { background-color: #16a34a; }
+        .btn-pts-add:hover:not(:disabled) { background-color: #15803d; }
+        .btn-pts-sub { background-color: var(--danger); }
+        .btn-pts-sub:hover:not(:disabled) { background-color: #c82333; }
 
         .card {
             background: #ffffff;
@@ -417,22 +422,21 @@
         }
 
         function computeStudentPoints(evalData) {
+            const manualAdjust = Number(evalData.manualAdjust || 0);
             const hasAny =
-                Boolean(evalData.thobe) ||
                 Boolean(evalData.notebook) ||
                 Boolean(evalData.quran) ||
-                Boolean(evalData.reviewChecked) ||
                 Number(evalData.hifz20 || 0) > 0 ||
-                Number(evalData.murajaah20 || 0) > 0;
+                Number(evalData.murajaah20 || 0) > 0 ||
+                manualAdjust !== 0;
 
             if (!hasAny) return 0;
 
             let pts = 5;
-            if (evalData.thobe) pts += 5;
             if (evalData.notebook) pts += 5;
             if (evalData.quran) pts += 5;
-            if (evalData.reviewChecked) pts += 10;
-            return pts;
+            pts += manualAdjust;
+            return Math.max(0, pts);
         }
 
         function formatPhoneForWa(phone) {
@@ -448,14 +452,11 @@
             const hifzRating = scoreToRating(evalRecord.hifz20);
             const murajaahRating = scoreToRating(evalRecord.murajaah20);
             const commitmentScore =
-                (evalRecord.thobe ? 5 : 0) +
                 (evalRecord.notebook ? 5 : 0) +
-                (evalRecord.quran ? 5 : 0) +
-                (evalRecord.reviewChecked ? 5 : 0);
+                (evalRecord.quran ? 5 : 0);
             const commitmentRating =
-                commitmentScore === 20 ? 'ممتاز' :
-                commitmentScore >= 15 ? 'جيد جداً' :
-                commitmentScore >= 10 ? 'جيد' : 'مقبول';
+                commitmentScore === 10 ? 'ممتاز' :
+                commitmentScore >= 5 ? 'جيد جداً' : 'مقبول';
 
             const text =
                 `السلام عليكم ولي أمر ${studentName}، تقييم ابنكم الأسبوعي للحفظ والمراجعة: ` +
@@ -465,17 +466,26 @@
             return `https://wa.me/${waPhone}?text=${encodeURIComponent(text)}`;
         }
 
+        function adjustStudentPoints(rowEl, delta) {
+            if (sessionLocked || !rowEl) return;
+            const amountInput = rowEl.querySelector('.eval-pts-amount');
+            const rawAmount = Number(amountInput ? amountInput.value : 5);
+            const step = Number.isFinite(rawAmount) && rawAmount > 0 ? Math.round(rawAmount) : 5;
+            const currentAdj = Number(rowEl.dataset.manualAdjust || 0);
+            const nextAdj = currentAdj + (delta > 0 ? step : -step);
+            rowEl.dataset.manualAdjust = String(nextAdj);
+            onEvalChange(rowEl);
+        }
+
         function onEvalChange(rowEl) {
-            if (sessionLocked) return;
-            const thobeCb = rowEl.querySelector('.eval-thobe');
+            if (sessionLocked || !rowEl) return;
             const notebookCb = rowEl.querySelector('.eval-notebook');
             const quranCb = rowEl.querySelector('.eval-quran');
-            const reviewCb = rowEl.querySelector('.eval-review-check');
             const hifzInput = rowEl.querySelector('.eval-hifz-input');
             const murajaahInput = rowEl.querySelector('.eval-murajaah-input');
             const pill = rowEl.querySelector('.points-pill');
             const ratingPill = rowEl.querySelector('.rating-pill');
-            const waLink = rowEl.closest('tr').querySelector('.wa-send-link');
+            const waLink = rowEl.querySelector('.wa-send-link');
 
             const hifz20 = clampGrade20(hifzInput.value);
             const murajaah20 = clampGrade20(murajaahInput.value);
@@ -483,10 +493,9 @@
             murajaahInput.value = String(murajaah20);
 
             const record = {
-                thobe: thobeCb.checked,
                 notebook: notebookCb.checked,
                 quran: quranCb.checked,
-                reviewChecked: reviewCb.checked,
+                manualAdjust: Number(rowEl.dataset.manualAdjust || 0),
                 hifz20,
                 murajaah20
             };
@@ -499,46 +508,51 @@
             ratingPill.textContent = `التقييم الأسبوعي — الحفظ: ${hRating} | المراجعة: ${mRating}`;
 
             if (waLink) {
-                const studentName = rowEl.closest('tr').dataset.studentName || '';
-                const phone = rowEl.closest('tr').dataset.studentPhone || '';
+                const studentName = rowEl.dataset.studentName || '';
+                const phone = rowEl.dataset.studentPhone || '';
                 waLink.href = buildWhatsappHref(studentName, phone, record);
             }
         }
 
         function renderStudentRow(studentName, phone, colorHex, studentKey) {
             const saved = getSavedEvals()[studentKey] || {
-                thobe: false,
                 notebook: false,
                 quran: false,
-                reviewChecked: false,
+                manualAdjust: 0,
                 hifz20: 0,
                 murajaah20: 0
             };
             const hifz20 = clampGrade20(saved.hifz20);
             const murajaah20 = clampGrade20(saved.murajaah20);
-            const record = { ...saved, hifz20, murajaah20 };
+            const manualAdjust = Number(saved.manualAdjust || 0);
+            const record = { ...saved, hifz20, murajaah20, manualAdjust };
             const pts = computeStudentPoints(record);
             const hRating = scoreToRating(hifz20);
             const mRating = scoreToRating(murajaah20);
             const waHref = buildWhatsappHref(studentName, phone, record);
 
             return `
-                <tr data-student-key="${escapeHtml(studentKey)}" data-student-name="${escapeHtml(studentName)}" data-student-phone="${escapeHtml(phone || '')}">
+                <tr data-student-key="${escapeHtml(studentKey)}" data-student-name="${escapeHtml(studentName)}" data-student-phone="${escapeHtml(phone || '')}" data-manual-adjust="${manualAdjust}">
                     <td>
                         <strong>${escapeHtml(studentName)}</strong>
                         <div class="student-eval-box">
                             <span class="points-pill">النقاط: ${pts}</span>
-                            <label class="eval-chip"><input type="checkbox" class="eval-thobe" ${saved.thobe ? 'checked' : ''} onchange="onEvalChange(this.closest('tr').querySelector('.student-eval-box'))"> الثوب (5)</label>
-                            <label class="eval-chip"><input type="checkbox" class="eval-notebook" ${saved.notebook ? 'checked' : ''} onchange="onEvalChange(this.closest('tr').querySelector('.student-eval-box'))"> الدفتر (5)</label>
-                            <label class="eval-chip"><input type="checkbox" class="eval-quran" ${saved.quran ? 'checked' : ''} onchange="onEvalChange(this.closest('tr').querySelector('.student-eval-box'))"> القرآن (5)</label>
-                            <label class="eval-chip"><input type="checkbox" class="eval-review-check" ${saved.reviewChecked ? 'checked' : ''} onchange="onEvalChange(this.closest('tr').querySelector('.student-eval-box'))"> المراجعة (10)</label>
+                            <label class="eval-chip"><input type="checkbox" class="eval-notebook" ${saved.notebook ? 'checked' : ''} onchange="onEvalChange(this.closest('tr'))"> الدفتر (5)</label>
+                            <label class="eval-chip"><input type="checkbox" class="eval-quran" ${saved.quran ? 'checked' : ''} onchange="onEvalChange(this.closest('tr'))"> القرآن (5)</label>
+                            <input type="number" min="1" step="1" class="eval-input eval-pts-amount" value="5" title="عدد النقاط للإضافة أو الخصم">
+                            <button type="button" class="btn btn-pts btn-pts-add" onclick="adjustStudentPoints(this.closest('tr'), 1)">
+                                <i class="fa-solid fa-plus"></i> إضافة نقاط
+                            </button>
+                            <button type="button" class="btn btn-pts btn-pts-sub" onclick="adjustStudentPoints(this.closest('tr'), -1)">
+                                <i class="fa-solid fa-minus"></i> خصم نقاط
+                            </button>
                         </div>
                         <div class="student-eval-box">
                             <label>الحفظ (20):
-                                <input type="number" min="0" max="20" step="1" class="eval-input eval-hifz-input" value="${hifz20}" onchange="onEvalChange(this.closest('tr').querySelector('.student-eval-box'))">
+                                <input type="number" min="0" max="20" step="1" class="eval-input eval-hifz-input" value="${hifz20}" onchange="onEvalChange(this.closest('tr'))">
                             </label>
                             <label>المراجعة (20):
-                                <input type="number" min="0" max="20" step="1" class="eval-input eval-murajaah-input" value="${murajaah20}" onchange="onEvalChange(this.closest('tr').querySelector('.student-eval-box'))">
+                                <input type="number" min="0" max="20" step="1" class="eval-input eval-murajaah-input" value="${murajaah20}" onchange="onEvalChange(this.closest('tr'))">
                             </label>
                         </div>
                         <div class="student-eval-box">
@@ -568,15 +582,14 @@
 
             for (const row of rows) {
                 const key = row.dataset.studentKey;
-                const thobe = row.querySelector('.eval-thobe').checked;
                 const notebook = row.querySelector('.eval-notebook').checked;
                 const quran = row.querySelector('.eval-quran').checked;
-                const reviewChecked = row.querySelector('.eval-review-check').checked;
+                const manualAdjust = Number(row.dataset.manualAdjust || 0);
                 const hifz20 = clampGrade20(row.querySelector('.eval-hifz-input').value);
                 const murajaah20 = clampGrade20(row.querySelector('.eval-murajaah-input').value);
 
                 const record = {
-                    thobe, notebook, quran, reviewChecked,
+                    notebook, quran, manualAdjust,
                     hifz20, murajaah20,
                     hifzRating: scoreToRating(hifz20),
                     murajaahRating: scoreToRating(murajaah20),
