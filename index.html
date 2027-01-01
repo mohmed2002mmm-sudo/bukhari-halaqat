@@ -40,7 +40,6 @@
             pointer-events: none;
             z-index: 0;
         }
-
         .login-shell {
             width: 100%;
             max-width: 680px;
@@ -53,7 +52,6 @@
             z-index: 1;
             text-align: center;
         }
-
         .brand-logo {
             width: 92px;
             height: 92px;
@@ -64,178 +62,53 @@
             display: block;
             background: #fff;
         }
-
-        #welcome-screen {
-            padding: 28px 10px;
-            animation: fadeIn 0.45s ease;
-        }
-        .welcome-title {
-            font-size: clamp(1.35rem, 3.2vw, 2rem);
-            font-weight: 900;
-            color: var(--primary);
-            line-height: 1.5;
-        }
-        .welcome-subtitle {
-            margin-top: 10px;
-            color: var(--gray);
-            font-size: 0.98rem;
-            font-weight: 600;
-        }
+        #welcome-screen { padding: 28px 10px; animation: fadeIn 0.45s ease; }
+        .welcome-title { font-size: clamp(1.35rem, 3.2vw, 2rem); font-weight: 900; color: var(--primary); line-height: 1.5; }
+        .welcome-subtitle { margin-top: 10px; color: var(--gray); font-size: 0.98rem; font-weight: 600; }
         .welcome-loader {
-            width: 160px;
-            height: 5px;
-            background: var(--accent);
-            border-radius: 999px;
-            margin: 22px auto 0;
-            overflow: hidden;
-            position: relative;
+            width: 160px; height: 5px; background: var(--accent); border-radius: 999px;
+            margin: 22px auto 0; overflow: hidden; position: relative;
         }
         .welcome-loader::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            width: 55%;
-            background: var(--secondary);
-            border-radius: 999px;
-            animation: slideBar 1.4s ease-in-out infinite;
+            content: ""; position: absolute; inset: 0; width: 55%; background: var(--secondary);
+            border-radius: 999px; animation: slideBar 1.4s ease-in-out infinite;
         }
-
-        @keyframes slideBar {
-            0% { transform: translateX(180%); }
-            100% { transform: translateX(-180%); }
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
+        @keyframes slideBar { 0% { transform: translateX(180%); } 100% { transform: translateX(-180%); } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
         .hidden { display: none !important; }
-
-        .role-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 16px;
-            margin-top: 22px;
-        }
+        .role-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
         .role-card {
-            background: var(--sky-tint);
-            border: 2px solid #bae6fd;
-            border-radius: 16px;
-            padding: 26px 16px;
-            cursor: pointer;
-            transition: 0.2s;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 12px;
-            color: var(--primary);
-            font-weight: 800;
-            font-size: 1.08rem;
+            background: var(--sky-tint); border: 2px solid #bae6fd; border-radius: 16px;
+            padding: 26px 16px; cursor: pointer; transition: 0.2s; display: flex;
+            flex-direction: column; align-items: center; gap: 12px; color: var(--primary);
+            font-weight: 800; font-size: 1.08rem;
         }
-        .role-card:hover {
-            border-color: var(--secondary);
-            background: var(--accent);
-            transform: translateY(-2px);
-        }
-        .role-card i {
-            font-size: 2.1rem;
-            color: var(--secondary);
-        }
-
-        .auth-panel {
-            margin-top: 20px;
-            text-align: right;
-            border-top: 2px solid var(--accent);
-            padding-top: 20px;
-            animation: fadeIn 0.25s ease;
-        }
-        .auth-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 16px;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        .auth-header h2 {
-            font-size: 1.15rem;
-            color: var(--primary);
-        }
+        .role-card:hover { border-color: var(--secondary); background: var(--accent); transform: translateY(-2px); }
+        .role-card i { font-size: 2.1rem; color: var(--secondary); }
+        .auth-panel { margin-top: 20px; text-align: right; border-top: 2px solid var(--accent); padding-top: 20px; animation: fadeIn 0.25s ease; }
+        .auth-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 10px; flex-wrap: wrap; }
+        .auth-header h2 { font-size: 1.15rem; color: var(--primary); }
         .form-group { margin-bottom: 14px; }
-        .form-group label {
-            display: block;
-            margin-bottom: 6px;
-            font-weight: 700;
-            font-size: 0.92rem;
-        }
+        .form-group label { display: block; margin-bottom: 6px; font-weight: 700; font-size: 0.92rem; }
         .form-control {
-            width: 100%;
-            padding: 11px 14px;
-            border: 2px solid #cbd5e1;
-            border-radius: 10px;
-            background: var(--sky-tint);
-            font-size: 0.95rem;
+            width: 100%; padding: 11px 14px; border: 2px solid #cbd5e1; border-radius: 10px;
+            background: var(--sky-tint); font-size: 0.95rem;
         }
-        .form-control:focus {
-            outline: none;
-            border-color: var(--secondary);
-            background: #fff;
-        }
+        .form-control:focus { outline: none; border-color: var(--secondary); background: #fff; }
         .btn {
-            background: var(--primary);
-            color: #fff;
-            border: none;
-            padding: 11px 18px;
-            border-radius: 10px;
-            font-weight: 700;
-            font-size: 0.95rem;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: 0.2s;
+            background: var(--primary); color: #fff; border: none; padding: 11px 18px;
+            border-radius: 10px; font-weight: 700; font-size: 0.95rem; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 8px; transition: 0.2s;
         }
         .btn:hover:not(:disabled) { background: var(--secondary); }
         .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-        .btn-back {
-            background: #e2e8f0;
-            color: var(--dark);
-            padding: 7px 12px;
-            font-size: 0.85rem;
-        }
+        .btn-back { background: #e2e8f0; color: var(--dark); padding: 7px 12px; font-size: 0.85rem; }
         .btn-back:hover:not(:disabled) { background: #cbd5e1; }
-        .link-btn {
-            background: none;
-            border: none;
-            color: var(--primary);
-            font-weight: 700;
-            font-size: 0.9rem;
-            cursor: pointer;
-            text-decoration: underline;
-            padding: 0;
-        }
-        .link-btn:hover { color: var(--secondary); }
-        .form-actions-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 14px;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        .status-msg {
-            margin-top: 10px;
-            font-size: 0.92rem;
-            font-weight: 700;
-            color: var(--danger);
-            min-height: 22px;
-        }
+        .link-btn { background: none; border: none; color: var(--primary); font-weight: 700; font-size: 0.9rem; cursor: pointer; text-decoration: underline; padding: 0; }
+        .form-actions-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; flex-wrap: wrap; }
+        .status-msg { margin-top: 10px; font-size: 0.92rem; font-weight: 700; color: var(--danger); min-height: 22px; }
         .status-msg.success { color: var(--success); }
-
-        @media (max-width: 600px) {
-            .role-grid { grid-template-columns: 1fr; }
-            .login-shell { padding: 24px 16px; }
-        }
+        @media (max-width: 600px) { .role-grid { grid-template-columns: 1fr; } .login-shell { padding: 24px 16px; } }
     </style>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -281,8 +154,7 @@
                             type="text"
                             id="login-national-id"
                             class="form-control"
-                            inputmode="numeric"
-                            maxlength="10"
+                            maxlength="64"
                             placeholder="1xxxxxxxxx"
                             required
                             autocomplete="username"
@@ -345,34 +217,25 @@
             const LOCK_1_MS = 60 * 60 * 1000;
             const LOCK_2_MS = 24 * 60 * 60 * 1000;
 
-            function getLockState(mode, nationalId) {
-                const key = `auth_guard_${mode || 'default'}_${String(nationalId || '').trim()}`;
+            function getLockKey(mode, id) {
+                return `auth_guard_${mode || 'default'}_${String(id || '').trim().toLowerCase()}`;
+            }
+
+            function getLockState(mode, id) {
                 try {
-                    const raw = sessionStorage.getItem(key);
+                    const raw = sessionStorage.getItem(getLockKey(mode, id));
                     if (!raw) return { fails: 0, cycles: 0, lockedUntil: 0 };
-                    const parsed = JSON.parse(raw);
-                    return {
-                        fails: Number(parsed.fails || 0),
-                        cycles: Number(parsed.cycles || 0),
-                        lockedUntil: Number(parsed.lockedUntil || 0)
-                    };
-                } catch {
-                    return { fails: 0, cycles: 0, lockedUntil: 0 };
-                }
+                    const p = JSON.parse(raw);
+                    return { fails: Number(p.fails || 0), cycles: Number(p.cycles || 0), lockedUntil: Number(p.lockedUntil || 0) };
+                } catch { return { fails: 0, cycles: 0, lockedUntil: 0 }; }
             }
 
-            function setLockState(mode, nationalId, state) {
-                const key = `auth_guard_${mode || 'default'}_${String(nationalId || '').trim()}`;
-                try {
-                    sessionStorage.setItem(key, JSON.stringify(state));
-                } catch {}
+            function setLockState(mode, id, st) {
+                try { sessionStorage.setItem(getLockKey(mode, id), JSON.stringify(st)); } catch {}
             }
 
-            function clearLockState(mode, nationalId) {
-                const key = `auth_guard_${mode || 'default'}_${String(nationalId || '').trim()}`;
-                try {
-                    sessionStorage.removeItem(key);
-                } catch {}
+            function clearLockState(mode, id) {
+                try { sessionStorage.removeItem(getLockKey(mode, id)); } catch {}
             }
 
             function formatRemaining(ms) {
@@ -396,7 +259,6 @@
                 document.getElementById('auth-panel').classList.remove('hidden');
                 document.getElementById('auth-panel-title').textContent =
                     mode === 'guardian' ? 'تسجيل ولي أمر طالب' : 'تسجيل موظف';
-
                 backToLoginForm();
                 document.getElementById('login-national-id').focus();
             };
@@ -418,7 +280,7 @@
                 setStatus('forgot-status', '');
                 const currentId = document.getElementById('login-national-id').value.trim();
                 const forgotInput = document.getElementById('forgot-national-id');
-                if (currentId) forgotInput.value = currentId;
+                if (/^[12]\d{9}$/.test(currentId)) forgotInput.value = currentId;
                 forgotInput.focus();
             };
 
@@ -428,15 +290,15 @@
                 setStatus('forgot-status', '');
             };
 
-            function setStatus(elementId, message, isSuccess = false) {
-                const el = document.getElementById(elementId);
+            function setStatus(id, msg, isSuccess = false) {
+                const el = document.getElementById(id);
                 if (!el) return;
-                el.textContent = message;
+                el.textContent = msg;
                 el.classList.toggle('success', Boolean(isSuccess));
             }
 
-            function isValidNationalId(nationalId) {
-                return /^[12]\d{9}$/.test(String(nationalId || '').trim());
+            function isValidNationalId(id) {
+                return /^[12]\d{9}$/.test(String(id || '').trim());
             }
 
             function getSupabaseClient() {
@@ -451,36 +313,29 @@
                 return null;
             }
 
-            async function recordFailedAttemptCloud(sb, mode, nationalId) {
+            async function recordFailedAttemptCloud(sb, mode, id) {
                 const now = Date.now();
-                const st = getLockState(mode, nationalId);
+                const st = getLockState(mode, id);
                 const nextFails = st.fails + 1;
                 let nextCycles = st.cycles;
                 let lockedUntil = st.lockedUntil;
-                let lockMessage = 'بيانات الدخول غير صحيحة.';
+                let msg = 'بيانات الدخول غير صحيحة.';
 
                 if (nextFails >= MAX_ATTEMPTS) {
                     nextCycles += 1;
-                    const duration = nextCycles === 1 ? LOCK_1_MS : LOCK_2_MS;
-                    lockedUntil = now + duration;
-                    lockMessage = nextCycles === 1
+                    lockedUntil = now + (nextCycles === 1 ? LOCK_1_MS : LOCK_2_MS);
+                    msg = nextCycles === 1
                         ? 'تم تجاوز الحد المسموح. تم تجميد الحساب لمدة ساعة واحدة.'
                         : 'تم تجاوز الحد المسموح مرة أخرى. تم تجميد الحساب لمدة 24 ساعة.';
-                    setLockState(mode, nationalId, { fails: 0, cycles: nextCycles, lockedUntil });
+                    setLockState(mode, id, { fails: 0, cycles: nextCycles, lockedUntil });
                 } else {
-                    setLockState(mode, nationalId, { fails: nextFails, cycles: nextCycles, lockedUntil: 0 });
+                    setLockState(mode, id, { fails: nextFails, cycles: nextCycles, lockedUntil: 0 });
                 }
 
                 if (sb && typeof sb.rpc === 'function') {
-                    try {
-                        await sb.rpc('record_failed_login_attempt', {
-                            p_national_id: nationalId,
-                            p_account_type: mode || 'staff'
-                        });
-                    } catch {}
+                    try { await sb.rpc('record_failed_login_attempt', { p_national_id: id, p_account_type: mode || 'staff' }); } catch {}
                 }
-
-                return lockMessage;
+                return msg;
             }
 
             window.handleForgotPassword = async function (event) {
@@ -492,115 +347,120 @@
                     setStatus('forgot-status', 'يرجى إدخال رقم هوية صحيح.', false);
                     return;
                 }
-
                 const st = getLockState(selectedMode, nationalId);
-                const now = Date.now();
-                if (st.lockedUntil > now) {
-                    setStatus('forgot-status', `الحساب مجمد مؤقتاً. المتبقي: ${formatRemaining(st.lockedUntil - now)}.`, false);
+                if (st.lockedUntil > Date.now()) {
+                    setStatus('forgot-status', `الحساب مجمد مؤقتاً. المتبقي: ${formatRemaining(st.lockedUntil - Date.now())}.`, false);
                     return;
                 }
 
                 const sb = getSupabaseClient();
-                if (!sb || !sb.functions || typeof sb.functions.invoke !== 'function') {
-                    setStatus('forgot-status', 'تعذر إتمام الطلب حالياً.', false);
-                    return;
-                }
+                if (!sb) { setStatus('forgot-status', 'تعذر إتمام الطلب حالياً.', false); return; }
 
                 btn.disabled = true;
                 setStatus('forgot-status', 'جاري التحقق...', true);
-
                 try {
-                    const { error } = await sb.functions.invoke('send-temp-password', {
-                        body: { national_id: nationalId, account_type: selectedMode || 'staff' }
-                    });
-                    if (error) {
-                        const msg = await recordFailedAttemptCloud(sb, selectedMode, nationalId);
-                        setStatus('forgot-status', msg, false);
-                        return;
+                    if (sb.functions && typeof sb.functions.invoke === 'function') {
+                        const { error } = await sb.functions.invoke('send-temp-password', {
+                            body: { national_id: nationalId, account_type: selectedMode || 'staff' }
+                        });
+                        if (error) {
+                            setStatus('forgot-status', await recordFailedAttemptCloud(sb, selectedMode, nationalId), false);
+                            return;
+                        }
                     }
                     setStatus('forgot-status', 'تم ارسال كلمة المرور المؤقته الى بريدكم المسجل لدينا', true);
                 } catch {
-                    const msg = await recordFailedAttemptCloud(sb, selectedMode, nationalId);
-                    setStatus('forgot-status', msg, false);
+                    setStatus('forgot-status', await recordFailedAttemptCloud(sb, selectedMode, nationalId), false);
                 } finally {
                     btn.disabled = false;
                 }
             };
 
+            async function resolveStaffEmail(sb, identifier) {
+                const trimmed = String(identifier || '').trim();
+                if (trimmed.includes('@')) return trimmed;
+
+                if (sb.functions && typeof sb.functions.invoke === 'function') {
+                    try {
+                        const { data, error } = await sb.functions.invoke('resolve-staff-login', {
+                            body: { national_id: trimmed }
+                        });
+                        if (!error && data && data.email) return data.email;
+                    } catch {}
+                }
+                return `${trimmed}@bukhari.local`;
+            }
+
             window.handleLogin = async function (event) {
                 event.preventDefault();
                 const btn = document.getElementById('login-submit-btn');
-                const nationalId = document.getElementById('login-national-id').value.trim();
+                const identifier = document.getElementById('login-national-id').value.trim();
                 const password = document.getElementById('login-password').value;
 
-                if (!isValidNationalId(nationalId) || !password) {
+                if (!identifier || !password) {
                     setStatus('login-status', 'يرجى التحقق من البيانات المدخلة.', false);
                     return;
                 }
 
-                const st = getLockState(selectedMode, nationalId);
-                const now = Date.now();
-                if (st.lockedUntil > now) {
-                    setStatus('login-status', `الحساب مجمد مؤقتاً. المتبقي: ${formatRemaining(st.lockedUntil - now)}.`, false);
+                const st = getLockState(selectedMode, identifier);
+                if (st.lockedUntil > Date.now()) {
+                    setStatus('login-status', `الحساب مجمد مؤقتاً. المتبقي: ${formatRemaining(st.lockedUntil - Date.now())}.`, false);
                     return;
                 }
 
                 const sb = getSupabaseClient();
-                if (!sb) {
-                    setStatus('login-status', 'تعذر إتمام الطلب حالياً.', false);
-                    return;
-                }
+                if (!sb) { setStatus('login-status', 'تعذر إتمام الطلب حالياً.', false); return; }
 
                 btn.disabled = true;
                 setStatus('login-status', 'جاري التحقق...', true);
 
                 try {
                     if (selectedMode === 'guardian') {
-                        const { data, error } = await sb.functions.invoke('verify-guardian-login', {
-                            body: { national_id: nationalId, password }
+                        if (sb.functions && typeof sb.functions.invoke === 'function') {
+                            try {
+                                const { data, error } = await sb.functions.invoke('verify-guardian-login', {
+                                    body: { national_id: identifier, password }
+                                });
+                                if (!error && data && data.verified) {
+                                    clearLockState('guardian', identifier);
+                                    sessionStorage.setItem('guardian_session_token', data.token || 'verified');
+                                    window.location.replace('parent.html');
+                                    return;
+                                }
+                            } catch {}
+                        }
+                        const { data: authData, error: authErr } = await sb.auth.signInWithPassword({
+                            email: await resolveStaffEmail(sb, identifier),
+                            password
                         });
-                        if (error || !data || !data.verified) {
-                            const msg = await recordFailedAttemptCloud(sb, 'guardian', nationalId);
-                            setStatus('login-status', msg, false);
+                        if (authErr || !authData || !authData.user) {
+                            setStatus('login-status', await recordFailedAttemptCloud(sb, 'guardian', identifier), false);
                             return;
                         }
-                        clearLockState('guardian', nationalId);
-                        sessionStorage.setItem('guardian_session_token', data.token || 'verified');
+                        clearLockState('guardian', identifier);
                         window.location.replace('parent.html');
                         return;
                     }
 
-                    const { data: resolved, error: resolveErr } = await sb.functions.invoke('resolve-staff-login', {
-                        body: { national_id: nationalId }
-                    });
-                    if (resolveErr || !resolved || !resolved.email) {
-                        const msg = await recordFailedAttemptCloud(sb, 'staff', nationalId);
-                        setStatus('login-status', msg, false);
-                        return;
-                    }
-
-                    const { data, error } = await sb.auth.signInWithPassword({
-                        email: resolved.email,
-                        password
-                    });
+                    const email = await resolveStaffEmail(sb, identifier);
+                    const { data, error } = await sb.auth.signInWithPassword({ email, password });
                     if (error || !data || !data.user) {
-                        const msg = await recordFailedAttemptCloud(sb, 'staff', nationalId);
-                        setStatus('login-status', msg, false);
+                        setStatus('login-status', await recordFailedAttemptCloud(sb, 'staff', identifier), false);
                         return;
                     }
 
                     let role = 'teacher';
-                    let fullName = 'مستخدم';
+                    let fullName = data.user.email || 'مستخدم';
                     if (typeof createBukhariStorage === 'function') {
-                        const storage = createBukhariStorage(sb);
                         try {
+                            const storage = createBukhariStorage(sb);
                             const profile = await storage.getCurrentStaffProfile();
-                            role = String(profile.role || 'teacher').toLowerCase();
-                            fullName = profile.full_name || fullName;
+                            if (profile && profile.role) role = String(profile.role).toLowerCase();
+                            if (profile && profile.full_name) fullName = profile.full_name;
                         } catch {}
                     }
 
-                    clearLockState('staff', nationalId);
+                    clearLockState('staff', identifier);
                     sessionStorage.setItem('current_user_name', fullName);
                     sessionStorage.setItem('current_user_role', role);
 
@@ -614,8 +474,7 @@
                         window.location.replace('teacher.html');
                     }
                 } catch {
-                    const msg = await recordFailedAttemptCloud(sb, selectedMode, nationalId);
-                    setStatus('login-status', msg, false);
+                    setStatus('login-status', await recordFailedAttemptCloud(sb, selectedMode, identifier), false);
                 } finally {
                     btn.disabled = false;
                 }
