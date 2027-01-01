@@ -134,7 +134,7 @@
         .hidden { display: none !important; }
 
         .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 12px; border: 1px solid #e2e8f0; }
-        table { width: 100%; border-collapse: collapse; min-width: 720px; }
+        table { width: 100%; border-collapse: collapse; min-width: 780px; }
         th, td {
             padding: 11px 10px; border-bottom: 1px solid #e2e8f0;
             text-align: right; font-size: 0.88rem; vertical-align: middle;
@@ -376,7 +376,7 @@
                 <i class="fa-solid fa-chevron-down accordion-arrow"></i>
             </button>
             <div class="accordion-body">
-                <div class="form-grid-2">
+                <div class="form-grid-3">
                     <div class="form-group">
                         <label for="emp-fullname">الاسم الشخصي للموظف / المعلم</label>
                         <input type="text" id="emp-fullname" class="form-control">
@@ -384,6 +384,10 @@
                     <div class="form-group">
                         <label for="emp-username">اسم المستخدم / المعرف الوظيفي (للدخول)</label>
                         <input type="text" id="emp-username" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="emp-email">البريد الإلكتروني</label>
+                        <input type="email" id="emp-email" class="form-control" placeholder="example@bukhari.edu.sa">
                     </div>
                 </div>
                 <div class="form-grid-2">
@@ -415,13 +419,14 @@
                             <tr>
                                 <th>الاسم الشخصي</th>
                                 <th>اسم المستخدم</th>
+                                <th>البريد الإلكتروني</th>
                                 <th>كلمة المرور</th>
                                 <th>الحالة / الدور</th>
                                 <th>الإجراءات</th>
                             </tr>
                         </thead>
                         <tbody id="employees-table-body">
-                            <tr><td colspan="5" style="text-align:center;">جاري التحميل...</td></tr>
+                            <tr><td colspan="6" style="text-align:center;">جاري التحميل...</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -726,6 +731,10 @@
                 <input type="text" id="edit-emp-username" class="form-control">
             </div>
             <div class="form-group">
+                <label for="edit-emp-email">البريد الإلكتروني</label>
+                <input type="email" id="edit-emp-email" class="form-control" placeholder="example@bukhari.edu.sa">
+            </div>
+            <div class="form-group">
                 <label for="edit-emp-role">الصلاحية / الدور</label>
                 <select id="edit-emp-role" class="form-control">
                     <option value="معلم">معلم</option>
@@ -998,7 +1007,7 @@
             function renderEmployeesTable() {
                 const tbody = document.getElementById('employees-table-body');
                 if (!allStaff.length) {
-                    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">لا يوجد موظفون مضافون حتى الآن.</td></tr>';
+                    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">لا يوجد موظفون مضافون حتى الآن.</td></tr>';
                     return;
                 }
                 tbody.innerHTML = allStaff.map((emp, idx) => {
@@ -1007,11 +1016,13 @@
                     const statusBadge = isActive
                         ? '<span class="badge badge-approved">نشط</span>'
                         : '<span class="badge badge-gray">مجمد</span>';
-                    const username = emp.staff_id || emp.username || emp.email || '—';
+                    const username = emp.staff_id || emp.username || '—';
+                    const email = emp.email || '—';
                     return `
                         <tr>
                             <td><strong>${escapeHtml(emp.full_name || emp.fullname || '—')}</strong></td>
                             <td>${escapeHtml(username)}</td>
+                            <td>${escapeHtml(email)}</td>
                             <td>
                                 <span id="emp-pass-${idx}">••••••</span>
                                 <button type="button" class="btn btn-outline btn-sm" style="margin-right:6px;" onclick="toggleEmpPass(${idx})">
@@ -1039,6 +1050,7 @@
             window.addNewEmployee = async function () {
                 const fullname = document.getElementById('emp-fullname').value.trim();
                 const username = document.getElementById('emp-username').value.trim();
+                const email = document.getElementById('emp-email').value.trim();
                 const password = document.getElementById('emp-password').value.trim();
                 const roleAr = document.getElementById('emp-role').value;
 
@@ -1053,6 +1065,7 @@
                         await storage.adminCreateStaff({
                             staffId: username,
                             fullName: fullname,
+                            email: email || undefined,
                             role: arRoleToDbRole(roleAr),
                             password
                         });
@@ -1060,12 +1073,14 @@
                         await sb.from('staff_profiles').insert({
                             staff_id: username,
                             full_name: fullname,
+                            email: email || null,
                             role: arRoleToDbRole(roleAr),
                             is_active: true
                         });
                     }
                     document.getElementById('emp-fullname').value = '';
                     document.getElementById('emp-username').value = '';
+                    document.getElementById('emp-email').value = '';
                     document.getElementById('emp-password').value = '';
                     setInlineMsg('staff-status', 'تمت إضافة الموظف بنجاح.', 'success');
                     await loadAllData();
@@ -1080,6 +1095,7 @@
                 editingEmpIndex = idx;
                 document.getElementById('edit-emp-fullname').value = emp.full_name || emp.fullname || '';
                 document.getElementById('edit-emp-username').value = emp.staff_id || emp.username || '';
+                document.getElementById('edit-emp-email').value = emp.email || '';
                 document.getElementById('edit-emp-role').value = dbRoleToArRole(emp.role);
                 document.getElementById('edit-emp-modal').classList.add('open');
             };
@@ -1096,6 +1112,7 @@
 
                 const newFullname = document.getElementById('edit-emp-fullname').value.trim() || emp.full_name;
                 const newUsername = document.getElementById('edit-emp-username').value.trim() || emp.staff_id;
+                const newEmail = document.getElementById('edit-emp-email').value.trim();
                 const newRoleAr = document.getElementById('edit-emp-role').value;
                 const newRoleDb = arRoleToDbRole(newRoleAr);
 
@@ -1105,9 +1122,17 @@
                 try {
                     if (storage && emp.user_id) {
                         if (typeof storage.adminUpdateStaffProfile === 'function') {
-                            await storage.adminUpdateStaffProfile(emp.user_id, { fullName: newFullname, role: newRoleDb });
+                            await storage.adminUpdateStaffProfile(emp.user_id, {
+                                fullName: newFullname,
+                                email: newEmail || null,
+                                role: newRoleDb
+                            });
                         } else if (typeof storage.adminUpdateStaff === 'function') {
-                            await storage.adminUpdateStaff(emp.user_id, { full_name: newFullname, role: newRoleDb });
+                            await storage.adminUpdateStaff(emp.user_id, {
+                                full_name: newFullname,
+                                email: newEmail || null,
+                                role: newRoleDb
+                            });
                         }
                     } else if (sb && (emp.user_id || emp.id)) {
                         const targetId = emp.user_id || emp.id;
@@ -1115,6 +1140,7 @@
                         await sb.from('staff_profiles').update({
                             full_name: newFullname,
                             staff_id: newUsername,
+                            email: newEmail || null,
                             role: newRoleDb
                         }).eq(col, targetId);
                     }
