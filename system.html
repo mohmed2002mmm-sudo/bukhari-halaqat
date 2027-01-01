@@ -19,12 +19,12 @@
             --gray: #64748b;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+        html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
         body {
             background: linear-gradient(135deg, #bae6fd 0%, #e0f2fe 55%, #f0f9ff 100%);
             color: var(--dark);
             min-height: 100vh;
             padding: 18px;
-            overflow-x: hidden;
             position: relative;
         }
         body::before {
@@ -58,9 +58,9 @@
 
         .btn {
             background: var(--primary); color: #fff; border: none;
-            padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 0.9rem;
-            cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
-            text-decoration: none; transition: 0.2s; white-space: nowrap;
+            padding: 9px 14px; border-radius: 10px; font-weight: 700; font-size: 0.88rem;
+            cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+            text-decoration: none; transition: 0.2s; white-space: nowrap; max-width: 100%;
         }
         .btn:hover:not(:disabled) { background: var(--secondary); }
         .btn:disabled { opacity: 0.6; cursor: not-allowed; }
@@ -68,8 +68,9 @@
         .btn-outline:hover:not(:disabled) { background: var(--accent); }
         .btn-success { background: var(--success); }
         .btn-danger { background: var(--danger); }
-        .btn-warning { background: var(--warning); }
-        .btn-sm { padding: 6px 11px; font-size: 0.8rem; }
+        .btn-warning { background: var(--warning); color: #fff; }
+        .btn-info { background: #0284c7; color: #fff; }
+        .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
 
         .stats-grid {
             display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
@@ -112,17 +113,17 @@
 
         .form-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
         .form-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-        .form-group { margin-bottom: 12px; }
+        .form-group { margin-bottom: 12px; min-width: 0; }
         .form-group label { display: block; margin-bottom: 5px; font-weight: 700; font-size: 0.88rem; }
         .form-control {
-            width: 100%; padding: 10px 12px; border: 2px solid #cbd5e1;
+            width: 100%; max-width: 100%; padding: 10px 12px; border: 2px solid #cbd5e1;
             border-radius: 10px; background: var(--sky-tint); font-size: 0.92rem;
         }
         .form-control:focus { outline: none; border-color: var(--secondary); background: #fff; }
         .hidden { display: none !important; }
 
-        .table-wrap { width: 100%; overflow-x: auto; border-radius: 12px; border: 1px solid #e2e8f0; }
-        table { width: 100%; border-collapse: collapse; min-width: 700px; }
+        .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 12px; border: 1px solid #e2e8f0; }
+        table { width: 100%; border-collapse: collapse; min-width: 720px; }
         th, td {
             padding: 11px 10px; border-bottom: 1px solid #e2e8f0;
             text-align: right; font-size: 0.88rem; vertical-align: middle;
@@ -134,6 +135,7 @@
         .badge-approved { background: #dcfce7; color: var(--success); }
         .badge-rejected { background: #fee2e2; color: var(--danger); }
         .badge-not-started { background: var(--accent); color: var(--primary); }
+        .badge-gray { background: #e2e8f0; color: var(--dark); }
 
         .holiday-box {
             background: var(--sky-tint); border: 1.5px solid #bae6fd;
@@ -159,14 +161,13 @@
         .inline-msg.success { color: var(--success); }
         .inline-msg.error { color: var(--danger); }
 
-        /* نافذة اختيار الحلقة عند قبول الطلب */
         .modal-backdrop {
             position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45);
             display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
         }
         .modal-backdrop.open { display: flex; }
         .modal-card {
-            width: 100%; max-width: 440px; background: #fff; border-radius: 18px;
+            width: 100%; max-width: 460px; background: #fff; border-radius: 18px;
             border: 1px solid #bae6fd; padding: 20px; box-shadow: 0 20px 45px rgba(3, 105, 161, 0.25);
         }
         .modal-card h3 { color: var(--primary); font-size: 1.1rem; margin-bottom: 12px; }
@@ -181,6 +182,7 @@
         }
     </style>
 
+    <!-- إيقاف سجل الأخطاء نهائياً -->
     <script>
         (function () {
             const noop = function () {};
@@ -356,86 +358,101 @@
             </div>
         </section>
 
-        <!-- 3) الحلقات وإضافة حلقة -->
-        <section class="accordion-item" id="sec-circles">
-            <button type="button" class="accordion-header" onclick="toggleAccordion('sec-circles')">
-                <span class="accordion-title"><i class="fa-solid fa-mosque"></i> الحلقات وإضافة حلقة</span>
+        <!-- 3) إدارة الموظفين والمعلمين (إضافة وتعديل) -->
+        <section class="accordion-item" id="sec-staff">
+            <button type="button" class="accordion-header" onclick="toggleAccordion('sec-staff')">
+                <span class="accordion-title"><i class="fa-solid fa-users-gear"></i> إدارة الموظفين والمعلمين (إضافة وتعديل)</span>
                 <i class="fa-solid fa-chevron-down accordion-arrow"></i>
             </button>
             <div class="accordion-body">
-                <form class="form-grid-3" onsubmit="handleAddCircle(event)" style="margin-bottom:14px;">
+                <div class="form-grid-2">
                     <div class="form-group">
-                        <label for="new-circle-name">اسم الحلقة</label>
-                        <input type="text" id="new-circle-name" class="form-control" required>
+                        <label for="emp-fullname">الاسم الشخصي للموظف / المعلم</label>
+                        <input type="text" id="emp-fullname" class="form-control">
                     </div>
                     <div class="form-group">
-                        <label for="new-circle-capacity">الحد الأقصى للطلاب</label>
-                        <input type="number" id="new-circle-capacity" class="form-control" min="1" value="25" required>
+                        <label for="emp-username">اسم المستخدم / المعرف الوظيفي (للدخول)</label>
+                        <input type="text" id="emp-username" class="form-control">
                     </div>
-                    <div class="form-group" style="display:flex;align-items:flex-end;">
-                        <button type="submit" class="btn" style="width:100%;justify-content:center;">
-                            <i class="fa-solid fa-plus"></i> إضافة حلقة
-                        </button>
+                </div>
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label for="emp-password">كلمة المرور</label>
+                        <input type="password" id="emp-password" class="form-control">
                     </div>
-                </form>
-                <div id="circle-status" class="inline-msg" style="margin-bottom:10px;"></div>
+                    <div class="form-group">
+                        <label for="emp-role">الصلاحية / الدور</label>
+                        <select id="emp-role" class="form-control">
+                            <option value="معلم">معلم</option>
+                            <option value="إداري">إداري</option>
+                            <option value="مشرف حلقة">مشرف حلقة</option>
+                            <option value="مدير عام">مدير عام</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="button" class="btn" onclick="addNewEmployee()">
+                    <i class="fa-solid fa-user-plus"></i> حفظ وإتاحة الدخول للموظف
+                </button>
+                <div id="staff-status" class="inline-msg"></div>
+
+                <hr style="margin: 18px 0; border: 0; border-top: 1px solid #e2e8f0;">
+
+                <h4 style="color: var(--primary); margin-bottom: 10px; font-size: 0.98rem;">قائمة الموظفين المسجلين في النظام:</h4>
                 <div class="table-wrap">
                     <table>
                         <thead>
                             <tr>
-                                <th>اسم الحلقة</th>
-                                <th>عدد الطلاب</th>
-                                <th>السعة</th>
-                                <th>الحالة</th>
+                                <th>الاسم الشخصي</th>
+                                <th>اسم المستخدم</th>
+                                <th>كلمة المرور</th>
+                                <th>الحالة / الدور</th>
+                                <th>الإجراءات</th>
                             </tr>
                         </thead>
-                        <tbody id="circles-tbody">
-                            <tr><td colspan="4" style="text-align:center;">جاري التحميل...</td></tr>
+                        <tbody id="employees-table-body">
+                            <tr><td colspan="5" style="text-align:center;">جاري التحميل...</td></tr>
                         </tbody>
                     </table>
                 </div>
             </div>
         </section>
 
-        <!-- 4) الموظفين وإضافة موظف -->
-        <section class="accordion-item" id="sec-staff">
-            <button type="button" class="accordion-header" onclick="toggleAccordion('sec-staff')">
-                <span class="accordion-title"><i class="fa-solid fa-users-gear"></i> الموظفين وإضافة موظف</span>
+        <!-- 4) إدارة حلقات المجمع (إضافة وتعديل وربط بالشيخ) -->
+        <section class="accordion-item" id="sec-circles">
+            <button type="button" class="accordion-header" onclick="toggleAccordion('sec-circles')">
+                <span class="accordion-title"><i class="fa-solid fa-building-columns"></i> إدارة حلقات المجمع (إضافة وتعديل وربط بالشيخ)</span>
                 <i class="fa-solid fa-chevron-down accordion-arrow"></i>
             </button>
             <div class="accordion-body">
-                <form class="form-grid-3" onsubmit="handleAddStaff(event)" style="margin-bottom:14px;">
+                <div class="form-grid-2">
                     <div class="form-group">
-                        <label for="staff-full-name">اسم الموظف</label>
-                        <input type="text" id="staff-full-name" class="form-control" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="staff-email">البريد الإلكتروني</label>
-                        <input type="email" id="staff-email" class="form-control" required>
+                        <label for="ring-name-input">اسم الحلقة الجديدة</label>
+                        <input type="text" id="ring-name-input" class="form-control">
                     </div>
                     <div class="form-group">
-                        <label for="staff-role">الدور</label>
-                        <select id="staff-role" class="form-control" required>
-                            <option value="teacher">معلم</option>
-                            <option value="supervisor">مشرف</option>
-                            <option value="monitor">مراقب</option>
-                        </select>
+                        <label for="ring-teacher-input">الشيخ / المعلم المسؤول (اختر معلم أو اكتب معرّفه الوظيفي)</label>
+                        <input type="text" id="ring-teacher-input" list="teachers-datalist" class="form-control">
+                        <datalist id="teachers-datalist"></datalist>
                     </div>
-                    <div class="form-group" style="grid-column: 1 / -1;">
-                        <button type="submit" class="btn"><i class="fa-solid fa-user-tie"></i> إضافة موظف</button>
-                    </div>
-                </form>
-                <div id="staff-status" class="inline-msg" style="margin-bottom:10px;"></div>
+                </div>
+                <button type="button" class="btn" onclick="addNewRing()">
+                    <i class="fa-solid fa-plus"></i> إضافة الحلقة وربطها بالشيخ
+                </button>
+                <div id="circle-status" class="inline-msg"></div>
+
+                <hr style="margin: 18px 0; border: 0; border-top: 1px solid #e2e8f0;">
+
+                <h4 style="color: var(--primary); margin-bottom: 10px; font-size: 0.98rem;">قائمة الحلقات في المجمع:</h4>
                 <div class="table-wrap">
                     <table>
                         <thead>
                             <tr>
-                                <th>الاسم</th>
-                                <th>البريد الإلكتروني</th>
-                                <th>الدور</th>
+                                <th>اسم الحلقة</th>
+                                <th>المعلم المسؤول</th>
+                                <th>الخيارات والإجراءات</th>
                             </tr>
                         </thead>
-                        <tbody id="staff-list-tbody">
+                        <tbody id="rings-table-body">
                             <tr><td colspan="3" style="text-align:center;">جاري التحميل...</td></tr>
                         </tbody>
                     </table>
@@ -564,7 +581,7 @@
         </section>
     </div>
 
-    <!-- نافذة اختيار الحلقة عند قبول الطلب -->
+    <!-- نافذة قبول الطلب وإسناد الحلقة -->
     <div id="approve-modal" class="modal-backdrop">
         <div class="modal-card">
             <h3>قبول الطلب وإسناد الحلقة</h3>
@@ -580,17 +597,47 @@
         </div>
     </div>
 
+    <!-- نافذة تعديل بيانات الموظف -->
+    <div id="edit-emp-modal" class="modal-backdrop">
+        <div class="modal-card">
+            <h3>تعديل بيانات الموظف / المعلم</h3>
+            <div class="form-group">
+                <label for="edit-emp-fullname">الاسم الشخصي</label>
+                <input type="text" id="edit-emp-fullname" class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="edit-emp-username">اسم المستخدم / المعرف الوظيفي</label>
+                <input type="text" id="edit-emp-username" class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="edit-emp-role">الصلاحية / الدور</label>
+                <select id="edit-emp-role" class="form-control">
+                    <option value="معلم">معلم</option>
+                    <option value="إداري">إداري</option>
+                    <option value="مشرف حلقة">مشرف حلقة</option>
+                    <option value="مدير عام">مدير عام</option>
+                </select>
+            </div>
+            <div style="display:flex;gap:8px;justify-content:flex-end;">
+                <button type="button" class="btn btn-success" onclick="saveEditEmployeeModal()">حفظ التعديل</button>
+                <button type="button" class="btn btn-outline" onclick="closeEditEmpModal()">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
     <script>
         (function () {
             'use strict';
 
             let sbClient = null;
+            let cloudStorage = null;
             let allCircles = [];
             let allStudents = [];
             let allStaff = [];
             let allRequests = [];
             let stageStudents = [];
             let pendingApproveId = null;
+            let editingEmpIndex = null;
             let calDate = new Date();
             let selectingStart = true;
 
@@ -604,6 +651,32 @@
                     return sbClient;
                 }
                 return null;
+            }
+
+            function initCloudStorage() {
+                if (cloudStorage) return cloudStorage;
+                const sb = getSupabaseClient();
+                if (sb && typeof createBukhariStorage === 'function') {
+                    try { cloudStorage = createBukhariStorage(sb); return cloudStorage; } catch {}
+                }
+                return null;
+            }
+
+            function arRoleToDbRole(arRole) {
+                const r = String(arRole || '').trim().toLowerCase();
+                if (['admin', 'general_manager', 'gm', 'مدير عام', 'manager', 'أدمن'].includes(r)) return 'admin';
+                if (['supervisor', 'إداري'].includes(r)) return 'supervisor';
+                if (['monitor', 'مشرف حلقة', 'مشرف'].includes(r)) return 'monitor';
+                return 'teacher';
+            }
+
+            function dbRoleToArRole(dbRole) {
+                const r = String(dbRole || '').trim().toLowerCase();
+                if (r === 'admin' || r === 'general_manager' || r === 'gm' || r === 'مدير عام') return 'مدير عام';
+                if (r === 'supervisor' || r === 'إداري') return 'إداري';
+                if (r === 'monitor' || r === 'مشرف حلقة' || r === 'مشرف') return 'مشرف حلقة';
+                if (r === 'teacher' || r === 'معلم') return 'معلم';
+                return dbRole || 'معلم';
             }
 
             function getTodayIso() {
@@ -651,9 +724,9 @@
                 try {
                     const { data } = await sb.auth.getSession();
                     if (!data || !data.session) { window.location.replace('index.html'); return false; }
-                    if (typeof createBukhariStorage === 'function') {
+                    const storage = initCloudStorage();
+                    if (storage) {
                         try {
-                            const storage = createBukhariStorage(sb);
                             const profile = await storage.getCurrentStaffProfile();
                             const role = String(profile?.role || '').toLowerCase();
                             if (profile?.full_name) {
@@ -672,6 +745,15 @@
                 }
             }
 
+            function populateTeachersDatalist() {
+                const dl = document.getElementById('teachers-datalist');
+                if (!dl) return;
+                const teachers = allStaff.filter(e => dbRoleToArRole(e.role) === 'معلم');
+                dl.innerHTML = teachers.map(e =>
+                    `<option value="${escapeHtml(e.staff_id || e.username || '')}">${escapeHtml(e.full_name || '')}</option>`
+                ).join('');
+            }
+
             function renderCircleSelects() {
                 const options = allCircles.map((c) => {
                     const name = c.name || c.circle_name || '';
@@ -684,27 +766,285 @@
                     '<option value="">اختر الحلقة...</option>' + options;
                 document.getElementById('approve-circle-select').innerHTML =
                     '<option value="">اختر الحلقة...</option>' + options;
+            }
 
-                const tbody = document.getElementById('circles-tbody');
+            function renderRingsTable() {
+                const tbody = document.getElementById('rings-table-body');
                 if (!allCircles.length) {
-                    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">لا توجد حلقات مسجلة في السحابة.</td></tr>';
+                    tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;">لا توجد حلقات مضافة حتى الآن.</td></tr>';
                     return;
                 }
-                tbody.innerHTML = allCircles.map((c) => {
-                    const name = c.name || c.circle_name || '—';
-                    const count = allStudents.filter((s) => String(s.circle_name || '') === String(name)).length;
-                    const cap = Number(c.capacity || 25);
-                    const full = count >= cap;
+                tbody.innerHTML = allCircles.map((ring, idx) => {
+                    const name = ring.name || ring.circle_name || '—';
+                    const teacher = ring.teacher_label || ring.teacher || ring.teacher_staff_id || 'غير محدد';
                     return `
                         <tr>
                             <td><strong>${escapeHtml(name)}</strong></td>
-                            <td>${count}</td>
-                            <td>${cap}</td>
-                            <td><span class="badge ${full ? 'badge-rejected' : 'badge-approved'}">${full ? 'مكتمل العدد' : 'متاح'}</span></td>
+                            <td>${escapeHtml(teacher)}</td>
+                            <td style="white-space:nowrap;display:flex;gap:6px;flex-wrap:wrap;">
+                                <button type="button" class="btn btn-sm" onclick="editRing(${idx})"><i class="fa-solid fa-pen-to-square"></i> تعديل</button>
+                                <button type="button" class="btn btn-info btn-sm" onclick="showRingDetails(${idx})"><i class="fa-solid fa-circle-info"></i> بيانات الحلقة</button>
+                                <button type="button" class="btn btn-danger btn-sm" onclick="deleteRing(${idx})"><i class="fa-solid fa-trash"></i> حذف</button>
+                                <button type="button" class="btn btn-success btn-sm" onclick="exportStudentsToSheet('circle')"><i class="fa-solid fa-file-excel"></i> تصدير لجوجل شيت</button>
+                            </td>
                         </tr>
                     `;
                 }).join('');
             }
+
+            window.addNewRing = async function () {
+                const name = document.getElementById('ring-name-input').value.trim();
+                const teacher = document.getElementById('ring-teacher-input').value.trim();
+                if (!name || !teacher) {
+                    setInlineMsg('circle-status', 'يرجى إدخال اسم الحلقة والمعلم المسؤول.', 'error');
+                    return;
+                }
+                const sb = getSupabaseClient();
+                const storage = initCloudStorage();
+                try {
+                    if (storage && typeof storage.adminCreateHalaqa === 'function') {
+                        await storage.adminCreateHalaqa({ name, teacherStaffId: teacher });
+                    } else if (sb) {
+                        await sb.from('circles').insert({ name, teacher_staff_id: teacher, capacity: 25 });
+                    }
+                    document.getElementById('ring-name-input').value = '';
+                    document.getElementById('ring-teacher-input').value = '';
+                    setInlineMsg('circle-status', 'تمت إضافة الحلقة وربطها بالشيخ بنجاح.', 'success');
+                    await loadAllData();
+                } catch {
+                    setInlineMsg('circle-status', 'تعذر إضافة الحلقة.', 'error');
+                }
+            };
+
+            window.editRing = async function (idx) {
+                const ring = allCircles[idx];
+                if (!ring) return;
+                const currentName = ring.name || ring.circle_name || '';
+                const currentTeacher = ring.teacher_staff_id || ring.teacher || '';
+                const newName = prompt('تعديل اسم الحلقة:', currentName);
+                if (newName === null) return;
+                const newTeacher = prompt('تعديل الشيخ / المعلم المسؤول:', currentTeacher);
+                if (newTeacher === null) return;
+
+                const sb = getSupabaseClient();
+                const storage = initCloudStorage();
+                try {
+                    if (storage && typeof storage.adminUpdateHalaqa === 'function' && ring.id) {
+                        await storage.adminUpdateHalaqa(ring.id, {
+                            name: newName.trim() || currentName,
+                            teacherStaffId: newTeacher.trim() || currentTeacher
+                        });
+                    } else if (sb && ring.id) {
+                        await sb.from('circles').update({
+                            name: newName.trim() || currentName,
+                            teacher_staff_id: newTeacher.trim() || currentTeacher
+                        }).eq('id', ring.id);
+                    }
+                    setInlineMsg('circle-status', 'تم تعديل بيانات الحلقة بنجاح.', 'success');
+                    await loadAllData();
+                } catch {
+                    setInlineMsg('circle-status', 'تعذر تعديل الحلقة.', 'error');
+                }
+            };
+
+            window.showRingDetails = function (idx) {
+                const ring = allCircles[idx];
+                if (!ring) return;
+                const name = ring.name || ring.circle_name || '—';
+                const count = allStudents.filter(s => String(s.circle_name || '') === String(name)).length;
+                const teacher = ring.teacher_label || ring.teacher || ring.teacher_staff_id || 'غير محدد';
+                setGlobalStatus(`بيانات (${name}) — المعلم المسؤول: ${teacher} — عدد الطلاب: ${count}`, 'success');
+            };
+
+            window.deleteRing = async function (idx) {
+                const ring = allCircles[idx];
+                if (!ring) return;
+                const name = ring.name || ring.circle_name || '';
+                if (!confirm(`هل أنت متأكد من حذف الحلقة (${name})؟`)) return;
+                const sb = getSupabaseClient();
+                const storage = initCloudStorage();
+                try {
+                    if (storage && typeof storage.adminDeleteHalaqa === 'function' && ring.id) {
+                        await storage.adminDeleteHalaqa(ring.id);
+                    } else if (sb && ring.id) {
+                        await sb.from('circles').delete().eq('id', ring.id);
+                    }
+                    setInlineMsg('circle-status', 'تم حذف الحلقة بنجاح.', 'success');
+                    await loadAllData();
+                } catch {
+                    setInlineMsg('circle-status', 'تعذر حذف الحلقة.', 'error');
+                }
+            };
+
+            function renderEmployeesTable() {
+                const tbody = document.getElementById('employees-table-body');
+                if (!allStaff.length) {
+                    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">لا يوجد موظفون مضافون حتى الآن.</td></tr>';
+                    return;
+                }
+                tbody.innerHTML = allStaff.map((emp, idx) => {
+                    const roleAr = dbRoleToArRole(emp.role);
+                    const isActive = emp.is_active !== false && emp.status !== 'مجمد';
+                    const statusBadge = isActive
+                        ? '<span class="badge badge-approved">نشط</span>'
+                        : '<span class="badge badge-gray">مجمد</span>';
+                    const username = emp.staff_id || emp.username || emp.email || '—';
+                    return `
+                        <tr>
+                            <td><strong>${escapeHtml(emp.full_name || emp.fullname || '—')}</strong></td>
+                            <td>${escapeHtml(username)}</td>
+                            <td>
+                                <span id="emp-pass-${idx}">••••••</span>
+                                <button type="button" class="btn btn-outline btn-sm" style="margin-right:6px;" onclick="toggleEmpPass(${idx})">
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
+                            </td>
+                            <td><span class="badge badge-pending">${escapeHtml(roleAr)}</span> ${statusBadge}</td>
+                            <td style="white-space:nowrap;display:flex;gap:6px;flex-wrap:wrap;">
+                                <button type="button" class="btn btn-sm" onclick="openEditEmpModal(${idx})"><i class="fa-solid fa-pen-to-square"></i> تعديل</button>
+                                <button type="button" class="btn btn-warning btn-sm" onclick="toggleFreezeEmp(${idx})">${isActive ? 'تجميد' : 'تنشيط'}</button>
+                                <button type="button" class="btn btn-danger btn-sm" onclick="deleteEmp(${idx})">حذف</button>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+
+            window.toggleEmpPass = function (idx) {
+                const emp = allStaff[idx];
+                const el = document.getElementById(`emp-pass-${idx}`);
+                if (!emp || !el) return;
+                el.textContent = el.textContent === '••••••' ? (emp.user_id ? 'محمي في السحابة' : (emp.password || '—')) : '••••••';
+            };
+
+            window.addNewEmployee = async function () {
+                const fullname = document.getElementById('emp-fullname').value.trim();
+                const username = document.getElementById('emp-username').value.trim();
+                const password = document.getElementById('emp-password').value.trim();
+                const roleAr = document.getElementById('emp-role').value;
+
+                if (!fullname || !username || !password) {
+                    setInlineMsg('staff-status', 'يرجى تعبئة جميع حقول الموظف.', 'error');
+                    return;
+                }
+                const sb = getSupabaseClient();
+                const storage = initCloudStorage();
+                try {
+                    if (storage && typeof storage.adminCreateStaff === 'function') {
+                        await storage.adminCreateStaff({
+                            staffId: username,
+                            fullName: fullname,
+                            role: arRoleToDbRole(roleAr),
+                            password
+                        });
+                    } else if (sb) {
+                        await sb.from('staff_profiles').insert({
+                            staff_id: username,
+                            full_name: fullname,
+                            role: arRoleToDbRole(roleAr),
+                            is_active: true
+                        });
+                    }
+                    document.getElementById('emp-fullname').value = '';
+                    document.getElementById('emp-username').value = '';
+                    document.getElementById('emp-password').value = '';
+                    setInlineMsg('staff-status', 'تمت إضافة الموظف بنجاح.', 'success');
+                    await loadAllData();
+                } catch {
+                    setInlineMsg('staff-status', 'تعذر إضافة الموظف.', 'error');
+                }
+            };
+
+            window.openEditEmpModal = function (idx) {
+                const emp = allStaff[idx];
+                if (!emp) return;
+                editingEmpIndex = idx;
+                document.getElementById('edit-emp-fullname').value = emp.full_name || emp.fullname || '';
+                document.getElementById('edit-emp-username').value = emp.staff_id || emp.username || '';
+                document.getElementById('edit-emp-role').value = dbRoleToArRole(emp.role);
+                document.getElementById('edit-emp-modal').classList.add('open');
+            };
+
+            window.closeEditEmpModal = function () {
+                editingEmpIndex = null;
+                document.getElementById('edit-emp-modal').classList.remove('open');
+            };
+
+            window.saveEditEmployeeModal = async function () {
+                if (editingEmpIndex === null) return;
+                const emp = allStaff[editingEmpIndex];
+                if (!emp) return;
+
+                const newFullname = document.getElementById('edit-emp-fullname').value.trim() || emp.full_name;
+                const newUsername = document.getElementById('edit-emp-username').value.trim() || emp.staff_id;
+                const newRoleAr = document.getElementById('edit-emp-role').value;
+                const newRoleDb = arRoleToDbRole(newRoleAr);
+
+                const sb = getSupabaseClient();
+                const storage = initCloudStorage();
+
+                try {
+                    if (storage && emp.user_id) {
+                        if (typeof storage.adminUpdateStaffProfile === 'function') {
+                            await storage.adminUpdateStaffProfile(emp.user_id, { fullName: newFullname, role: newRoleDb });
+                        } else if (typeof storage.adminUpdateStaff === 'function') {
+                            await storage.adminUpdateStaff(emp.user_id, { full_name: newFullname, role: newRoleDb });
+                        }
+                    } else if (sb && (emp.user_id || emp.id)) {
+                        const targetId = emp.user_id || emp.id;
+                        const col = emp.user_id ? 'user_id' : 'id';
+                        await sb.from('staff_profiles').update({
+                            full_name: newFullname,
+                            staff_id: newUsername,
+                            role: newRoleDb
+                        }).eq(col, targetId);
+                    }
+                    closeEditEmpModal();
+                    setInlineMsg('staff-status', 'تم تعديل بيانات الموظف بنجاح.', 'success');
+                    await loadAllData();
+                } catch {
+                    setInlineMsg('staff-status', 'تعذر تعديل بيانات الموظف.', 'error');
+                }
+            };
+
+            window.toggleFreezeEmp = async function (idx) {
+                const emp = allStaff[idx];
+                if (!emp) return;
+                const nextActive = !(emp.is_active !== false && emp.status !== 'مجمد');
+                const sb = getSupabaseClient();
+                const storage = initCloudStorage();
+                try {
+                    if (storage && emp.user_id && typeof storage.adminToggleStaffFreeze === 'function') {
+                        await storage.adminToggleStaffFreeze(emp.user_id, !nextActive);
+                    } else if (sb && (emp.user_id || emp.id)) {
+                        const col = emp.user_id ? 'user_id' : 'id';
+                        await sb.from('staff_profiles').update({ is_active: nextActive }).eq(col, emp.user_id || emp.id);
+                    }
+                    await loadAllData();
+                } catch {
+                    setInlineMsg('staff-status', 'تعذر تحديث الحالة.', 'error');
+                }
+            };
+
+            window.deleteEmp = async function (idx) {
+                const emp = allStaff[idx];
+                if (!emp) return;
+                const name = emp.full_name || emp.fullname || '';
+                if (!confirm(`هل أنت متأكد من حذف الموظف (${name})؟`)) return;
+                const sb = getSupabaseClient();
+                const storage = initCloudStorage();
+                try {
+                    if (storage && emp.user_id && typeof storage.adminDeleteStaff === 'function') {
+                        await storage.adminDeleteStaff(emp.user_id);
+                    } else if (sb && (emp.user_id || emp.id)) {
+                        const col = emp.user_id ? 'user_id' : 'id';
+                        await sb.from('staff_profiles').delete().eq(col, emp.user_id || emp.id);
+                    }
+                    await loadAllData();
+                } catch {
+                    setInlineMsg('staff-status', 'تعذر حذف الموظف.', 'error');
+                }
+            };
 
             window.filterStudentsTable = function () {
                 const q = document.getElementById('search-student-input').value.trim().toLowerCase();
@@ -714,7 +1054,6 @@
                     const txt = `${s.full_name || ''} ${s.id_number || ''} ${s.guardian_phone || ''}`.toLowerCase();
                     return matchCircle && (!q || txt.includes(q));
                 });
-
                 const tbody = document.getElementById('students-search-tbody');
                 if (!filtered.length) {
                     tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;">لا توجد بيانات طلاب مطابقة.</td></tr>';
@@ -735,9 +1074,7 @@
 
             function downloadCsv(filename, headers, rows) {
                 const lines = [headers.join(',')];
-                rows.forEach((r) => {
-                    lines.push(r.map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','));
-                });
+                rows.forEach((r) => lines.push(r.map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')));
                 const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
@@ -783,36 +1120,27 @@
             window.confirmApproveRequest = async function () {
                 const circleName = document.getElementById('approve-circle-select').value;
                 if (!pendingApproveId || !circleName) return;
-
                 const circleObj = allCircles.find((c) => String(c.name || c.circle_name || '') === circleName);
                 const countInCircle = allStudents.filter((s) => String(s.circle_name || '') === circleName).length;
                 const cap = Number(circleObj?.capacity || 25);
-
                 if (countInCircle >= cap) {
-                    const shouldDelete = confirm('اكتمل العدد في هذه الحلقة. هل تريد حذف الطلب؟');
-                    if (shouldDelete) {
-                        await deleteRequest(pendingApproveId);
+                    if (confirm('اكتمل العدد في هذه الحلقة. هل تريد حذف الطلب؟')) {
+                        const sb = getSupabaseClient();
+                        if (sb) await sb.from('student_registration_requests').delete().eq('id', pendingApproveId);
+                        await loadAllData();
                     }
                     closeApproveModal();
                     return;
                 }
-
                 const r = allRequests.find((x) => String(x.id) === String(pendingApproveId));
                 const sb = getSupabaseClient();
                 try {
                     if (sb && r) {
                         await sb.from('students').insert({
-                            full_name: r.full_name,
-                            id_number: r.id_number,
-                            guardian_phone: r.guardian_phone,
-                            nationality: r.nationality,
-                            grade: r.grade,
-                            birth_date: r.birth_date,
-                            circle_name: circleName,
-                            psychological_status: r.psychological_status,
-                            family_status: r.family_status,
-                            health_status: r.health_status,
-                            email: r.email
+                            full_name: r.full_name, id_number: r.id_number, guardian_phone: r.guardian_phone,
+                            nationality: r.nationality, grade: r.grade, birth_date: r.birth_date,
+                            circle_name: circleName, psychological_status: r.psychological_status,
+                            family_status: r.family_status, health_status: r.health_status, email: r.email
                         });
                         await sb.from('student_registration_requests')
                             .update({ status: 'approved', reviewed_at: new Date().toISOString() })
@@ -821,51 +1149,26 @@
                     closeApproveModal();
                     await loadAllData();
                     setGlobalStatus(`تم قبول الطالب وإضافته إلى حلقة: ${circleName}`, 'success');
-                } catch {
-                    setGlobalStatus('تعذر إتمام القبول.', 'error');
-                }
+                } catch { setGlobalStatus('تعذر إتمام القبول.', 'error'); }
             };
 
-            async function deleteRequest(id) {
-                const sb = getSupabaseClient();
-                try {
-                    if (sb) await sb.from('student_registration_requests').delete().eq('id', id);
-                    await loadAllData();
-                } catch {}
-            }
-
-            function renderStaffSections(isHolidayToday) {
-                const nonAdmins = allStaff.filter((m) => !['admin', 'general_manager', 'gm'].includes(String(m.role || '').toLowerCase()));
-
-                const listBody = document.getElementById('staff-list-tbody');
-                listBody.innerHTML = nonAdmins.length
-                    ? nonAdmins.map((m) => `<tr><td><strong>${escapeHtml(m.full_name)}</strong></td><td>${escapeHtml(m.email)}</td><td>${escapeHtml(m.role)}</td></tr>`).join('')
-                    : '<tr><td colspan="3" style="text-align:center;">لا يوجد موظفون.</td></tr>';
-
+            function renderStaffAttendance(isHolidayToday) {
+                const nonAdmins = allStaff.filter((m) => !['admin', 'general_manager', 'gm', 'مدير عام'].includes(String(m.role || '').toLowerCase()));
                 const nowHour = new Date().getHours();
                 let present = 0;
                 let absentOrNotStarted = 0;
-
-                const attBody = document.getElementById('staff-attendance-tbody');
+                const tbody = document.getElementById('staff-attendance-tbody');
                 if (!nonAdmins.length) {
-                    attBody.innerHTML = '<tr><td colspan="4" style="text-align:center;">لا يوجد موظفون.</td></tr>';
+                    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">لا يوجد موظفون.</td></tr>';
                 } else {
-                    attBody.innerHTML = nonAdmins.map((m) => {
+                    tbody.innerHTML = nonAdmins.map((m) => {
                         const checkIn = m.today_check_in || null;
                         let badge = '';
-                        if (isHolidayToday) {
-                            badge = '<span class="badge badge-not-started">إجازة</span>';
-                        } else if (checkIn) {
-                            present++;
-                            badge = '<span class="badge badge-approved">حاضر</span>';
-                        } else if (nowHour < 18) {
-                            absentOrNotStarted++;
-                            badge = '<span class="badge badge-not-started">لم يبدا دوام حتى الان</span>';
-                        } else {
-                            absentOrNotStarted++;
-                            badge = '<span class="badge badge-rejected">غائب</span>';
-                        }
-                        return `<tr><td><strong>${escapeHtml(m.full_name)}</strong></td><td>${escapeHtml(m.role)}</td><td>${escapeHtml(checkIn || '—')}</td><td>${badge}</td></tr>`;
+                        if (isHolidayToday) { badge = '<span class="badge badge-not-started">إجازة</span>'; }
+                        else if (checkIn) { present++; badge = '<span class="badge badge-approved">حاضر</span>'; }
+                        else if (nowHour < 18) { absentOrNotStarted++; badge = '<span class="badge badge-not-started">لم يبدا دوام حتى الان</span>'; }
+                        else { absentOrNotStarted++; badge = '<span class="badge badge-rejected">غائب</span>'; }
+                        return `<tr><td><strong>${escapeHtml(m.full_name || m.fullname)}</strong></td><td>${escapeHtml(dbRoleToArRole(m.role))}</td><td>${escapeHtml(checkIn || '—')}</td><td>${badge}</td></tr>`;
                     }).join('');
                 }
                 document.getElementById('stat-staff-present').textContent = String(present);
@@ -943,40 +1246,13 @@
                 } catch { setInlineMsg('ms-status', 'تعذر الإضافة.', 'error'); }
             };
 
-            window.handleAddCircle = async function (e) {
-                e.preventDefault();
-                const sb = getSupabaseClient();
-                const name = document.getElementById('new-circle-name').value.trim();
-                const capacity = Number(document.getElementById('new-circle-capacity').value || 25);
-                try {
-                    if (sb) await sb.from('circles').insert({ name, capacity });
-                    document.getElementById('new-circle-name').value = '';
-                    setInlineMsg('circle-status', 'تمت إضافة الحلقة.', 'success');
-                    await loadAllData();
-                } catch { setInlineMsg('circle-status', 'تعذر إضافة الحلقة.', 'error'); }
-            };
-
-            window.handleAddStaff = async function (e) {
-                e.preventDefault();
-                const sb = getSupabaseClient();
-                const full_name = document.getElementById('staff-full-name').value.trim();
-                const email = document.getElementById('staff-email').value.trim();
-                const role = document.getElementById('staff-role').value;
-                try {
-                    if (sb) await sb.from('staff_profiles').insert({ full_name, email, role });
-                    e.target.reset();
-                    setInlineMsg('staff-status', 'تمت إضافة الموظف.', 'success');
-                    await loadAllData();
-                } catch { setInlineMsg('staff-status', 'تعذر إضافة الموظف.', 'error'); }
-            };
-
             window.setDailyHolidayToday = async function () {
                 const sb = getSupabaseClient();
                 const today = getTodayIso();
                 try {
                     if (sb) await sb.from('holidays').insert({ holiday_type: 'daily', start_date: today, end_date: today });
                     setInlineMsg('daily-holiday-msg', `تم اعتماد اليوم (${today}) إجازة للجميع.`, 'success');
-                    renderStaffSections(true);
+                    renderStaffAttendance(true);
                 } catch { setInlineMsg('daily-holiday-msg', 'تعذر الحفظ.', 'error'); }
             };
 
@@ -991,17 +1267,13 @@
                 const year = calDate.getFullYear();
                 const month = calDate.getMonth();
                 title.textContent = calDate.toLocaleDateString('ar-SA', { year: 'numeric', month: 'long' });
-
                 const startVal = document.getElementById('long-holiday-start').value;
                 const endVal = document.getElementById('long-holiday-end').value;
-
                 const dayNames = ['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
                 let html = dayNames.map((n, i) => `<div class="cal-day-name ${(i===4||i===5||i===6)?'weekend-name':''}">${n}</div>`).join('');
-
                 const firstDay = new Date(year, month, 1).getDay();
                 const daysInMonth = new Date(year, month + 1, 0).getDate();
                 for (let i = 0; i < firstDay; i++) html += '<div class="cal-cell empty"></div>';
-
                 for (let d = 1; d <= daysInMonth; d++) {
                     const dow = new Date(year, month, d).getDay();
                     const isWk = dow === 4 || dow === 5 || dow === 6;
@@ -1037,25 +1309,63 @@
 
             async function loadAllData() {
                 const sb = getSupabaseClient();
-                if (!sb) return;
+                const storage = initCloudStorage();
 
-                try { const { data } = await sb.from('circles').select('*').order('name'); allCircles = data || []; } catch { allCircles = []; }
-                try { const { data } = await sb.from('students').select('*').order('full_name'); allStudents = data || []; } catch { allStudents = []; }
-                try { const { data } = await sb.from('staff_profiles').select('*'); allStaff = data || []; } catch { allStaff = []; }
-                try { const { data } = await sb.from('student_registration_requests').select('*').order('created_at', { ascending: false }); allRequests = data || []; } catch { allRequests = []; }
-                try { const { data } = await sb.from('stage_exam_registrations').select('*'); stageStudents = data || []; } catch { stageStudents = []; }
+                try {
+                    if (storage && typeof storage.adminListHalaqat === 'function') {
+                        allCircles = (await storage.adminListHalaqat()) || [];
+                    } else if (sb) {
+                        const { data } = await sb.from('circles').select('*').order('name');
+                        allCircles = data || [];
+                    }
+                } catch { allCircles = []; }
+
+                try {
+                    if (storage && typeof storage.adminListStaff === 'function') {
+                        allStaff = (await storage.adminListStaff()) || [];
+                    } else if (sb) {
+                        const { data } = await sb.from('staff_profiles').select('*');
+                        allStaff = data || [];
+                    }
+                } catch { allStaff = []; }
+
+                try {
+                    if (sb) {
+                        const { data } = await sb.from('students').select('*').order('full_name');
+                        allStudents = data || [];
+                    }
+                } catch { allStudents = []; }
+
+                try {
+                    if (sb) {
+                        const { data } = await sb.from('student_registration_requests').select('*').order('created_at', { ascending: false });
+                        allRequests = data || [];
+                    }
+                } catch { allRequests = []; }
+
+                try {
+                    if (sb) {
+                        const { data } = await sb.from('stage_exam_registrations').select('*');
+                        stageStudents = data || [];
+                    }
+                } catch { stageStudents = []; }
 
                 let isHolidayToday = false;
                 try {
-                    const today = getTodayIso();
-                    const { data } = await sb.from('holidays').select('*').lte('start_date', today).gte('end_date', today);
-                    isHolidayToday = Array.isArray(data) && data.length > 0;
+                    if (sb) {
+                        const today = getTodayIso();
+                        const { data } = await sb.from('holidays').select('*').lte('start_date', today).gte('end_date', today);
+                        isHolidayToday = Array.isArray(data) && data.length > 0;
+                    }
                 } catch {}
 
                 document.getElementById('stat-students-count').textContent = String(allStudents.length);
+                populateTeachersDatalist();
                 renderCircleSelects();
+                renderRingsTable();
+                renderEmployeesTable();
                 filterStudentsTable();
-                renderStaffSections(isHolidayToday);
+                renderStaffAttendance(isHolidayToday);
                 renderStages();
                 renderRequests();
             }
