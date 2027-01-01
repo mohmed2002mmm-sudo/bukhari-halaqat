@@ -125,6 +125,7 @@
         .form-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
         .form-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
         .form-group { margin-bottom: 12px; min-width: 0; }
+        .form-group.full-page-field { grid-column: 1 / -1; width: 100%; }
         .form-group label { display: block; margin-bottom: 5px; font-weight: 700; font-size: 0.88rem; }
         .form-control {
             width: 100%; max-width: 100%; padding: 10px 12px; border: 2px solid #cbd5e1;
@@ -274,6 +275,10 @@
                         <i class="fa-solid fa-table"></i> تصدير كل المجمع
                     </button>
                 </div>
+                <div class="form-group full-page-field">
+                    <label for="search-student-password">كلمة المرور</label>
+                    <input type="password" id="search-student-password" class="form-control" style="width:100%;">
+                </div>
                 <div class="table-wrap">
                     <table>
                         <thead>
@@ -341,6 +346,10 @@
                         <div class="form-group">
                             <label for="ms-email">البريد الإلكتروني</label>
                             <input type="email" id="ms-email" class="form-control" required>
+                        </div>
+                        <div class="form-group full-page-field">
+                            <label for="ms-password">كلمة المرور</label>
+                            <input type="password" id="ms-password" class="form-control" style="width:100%;">
                         </div>
                     </div>
                     <div class="form-grid-2">
@@ -1199,6 +1208,10 @@
                     const txt = `${s.full_name || ''} ${s.id_number || ''} ${s.guardian_phone || ''}`.toLowerCase();
                     return matchCircle && (!q || txt.includes(q));
                 });
+                const passInput = document.getElementById('search-student-password');
+                if (passInput && document.activeElement !== passInput) {
+                    passInput.value = filtered.length === 1 ? (filtered[0].password || '') : '';
+                }
                 const tbody = document.getElementById('students-search-tbody');
                 if (!filtered.length) {
                     tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;">لا توجد بيانات طلاب مطابقة.</td></tr>';
@@ -1486,6 +1499,7 @@
                 const sb = getSupabaseClient();
                 const psychSel = document.getElementById('ms-psych-status').value;
                 const healthSel = document.getElementById('ms-health-status').value;
+                const passwordVal = document.getElementById('ms-password').value;
                 const payload = {
                     full_name: document.getElementById('ms-full-name').value.trim(),
                     id_number: document.getElementById('ms-id-number').value.trim(),
@@ -1497,10 +1511,17 @@
                     family_status: document.getElementById('ms-family-status').value.trim(),
                     psychological_status: psychSel === 'أخرى' ? document.getElementById('ms-psych-other').value.trim() : psychSel,
                     health_status: healthSel === 'أخرى' ? document.getElementById('ms-health-other').value.trim() : healthSel,
-                    email: document.getElementById('ms-email').value.trim()
+                    email: document.getElementById('ms-email').value.trim(),
+                    password: passwordVal || null
                 };
                 try {
-                    if (sb) await sb.from('students').insert(payload);
+                    if (sb) {
+                        const { error } = await sb.from('students').insert(payload);
+                        if (error) {
+                            delete payload.password;
+                            await sb.from('students').insert(payload);
+                        }
+                    }
                     document.getElementById('manager-add-student-form').reset();
                     toggleOther('psych'); toggleOther('health');
                     setInlineMsg('ms-status', 'تمت إضافة الطالب بنجاح.', 'success');
