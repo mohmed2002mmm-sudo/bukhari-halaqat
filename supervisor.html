@@ -8,35 +8,41 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root { --primary:#0369a1; --secondary:#0284c7; --accent:#e0f2fe; --sky:#f0f9ff; --success:#15803d; --danger:#e63946; --dark:#1e293b; --gray:#64748b; }
-        * { box-sizing:border-box; margin:0; padding:0; font-family:'Cairo',sans-serif; }
-        body { min-height:100vh; color:var(--dark); background:linear-gradient(135deg,#bae6fd 0%,#e0f2fe 55%,#f0f9ff 100%); position:relative; overflow-x:hidden; }
+        * { box-sizing:border-box; margin:0; padding:0; font-family:'Cairo',sans-serif; min-width:0; }
+        html,body { width:100%; max-width:100%; overflow-x:clip; }
+        body { min-height:100vh; color:var(--dark); background:linear-gradient(135deg,#bae6fd 0%,#e0f2fe 55%,#f0f9ff 100%); position:relative; }
         body::before { content:""; position:fixed; inset:0; background:url('لوقو البخاري.jpeg') center/min(440px,72vw) no-repeat; opacity:.08; pointer-events:none; z-index:-1; }
-        header { background:#fff; border-bottom:1px solid #bae6fd; padding:14px 22px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
-        .logo { display:flex; align-items:center; gap:10px; color:var(--primary); font-weight:900; font-size:1.15rem; }
-        .logo img { width:44px; height:44px; border-radius:10px; object-fit:cover; border:2px solid var(--accent); }
-        .container { max-width:1050px; margin:22px auto; padding:0 14px; display:grid; gap:16px; }
-        .card { background:#fff; border:1px solid #bae6fd; border-radius:16px; padding:20px; box-shadow:0 8px 20px rgba(3,105,161,.08); }
-        .card h3 { color:var(--primary); border-bottom:2px solid var(--accent); padding-bottom:8px; margin-bottom:14px; font-size:1.08rem; }
-        .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
-        .form-group { margin-bottom:12px; }
-        .form-group label { display:block; font-weight:700; margin-bottom:6px; font-size:.92rem; }
-        .form-control { width:100%; padding:10px 12px; border:2px solid #cbd5e1; border-radius:10px; background:var(--sky); }
-        .btn { background:var(--primary); color:#fff; border:none; padding:9px 14px; border-radius:10px; font-weight:700; cursor:pointer; display:inline-flex; gap:7px; align-items:center; }
+        header { width:100%; max-width:100%; background:#fff; border-bottom:1px solid #bae6fd; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+        .logo { display:flex; align-items:center; gap:10px; color:var(--primary); font-weight:900; font-size:clamp(.95rem,2.4vw,1.15rem); flex:1 1 240px; }
+        .logo img { width:42px; height:42px; border-radius:10px; object-fit:cover; border:2px solid var(--accent); flex-shrink:0; }
+        .container { width:100%; max-width:1050px; margin:18px auto; padding:0 12px; display:grid; gap:14px; }
+        .card { width:100%; max-width:100%; background:#fff; border:1px solid #bae6fd; border-radius:16px; box-shadow:0 8px 20px rgba(3,105,161,.08); overflow:hidden; }
+        .card-head { width:100%; background:#fff; border:none; padding:15px 18px; display:flex; justify-content:space-between; align-items:center; gap:10px; cursor:pointer; text-align:right; color:var(--primary); font-weight:800; font-size:1rem; }
+        .card-head:hover { background:var(--sky); }
+        .card-body { display:none; padding:0 18px 18px; border-top:1px solid var(--accent); width:100%; max-width:100%; }
+        .card.open .card-body { display:block; padding-top:14px; }
+        .card.open .chev { transform:rotate(180deg); }
+        .chev { transition:.2s; color:var(--secondary); flex-shrink:0; }
+        .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; width:100%; }
+        .form-group { margin-bottom:12px; width:100%; }
+        .form-group label { display:block; font-weight:700; margin-bottom:6px; font-size:.9rem; }
+        .form-control { width:100%; max-width:100%; padding:10px 12px; border:2px solid #cbd5e1; border-radius:10px; background:var(--sky); font-size:.92rem; }
+        .btn { background:var(--primary); color:#fff; border:none; padding:9px 14px; border-radius:10px; font-weight:700; cursor:pointer; display:inline-flex; gap:7px; align-items:center; justify-content:center; max-width:100%; }
         .btn:disabled { opacity:.5; cursor:not-allowed; }
         .btn-danger { background:var(--danger); }
         .btn-success { background:var(--success); }
         .btn-sm { padding:6px 10px; font-size:.82rem; }
-        .table-wrap { overflow-x:auto; border:1px solid #e2e8f0; border-radius:12px; margin-top:10px; }
-        table { width:100%; border-collapse:collapse; min-width:520px; }
-        th,td { padding:10px 12px; border-bottom:1px solid #e2e8f0; text-align:right; font-size:.9rem; }
+        .table-wrap { width:100%; max-width:100%; overflow-x:auto; border:1px solid #e2e8f0; border-radius:12px; margin-top:10px; }
+        table { width:100%; border-collapse:collapse; min-width:460px; }
+        th,td { padding:10px 12px; border-bottom:1px solid #e2e8f0; text-align:right; font-size:.88rem; word-break:break-word; }
         th { background:var(--sky); color:var(--primary); }
-        .link-btn { background:none; border:none; color:var(--primary); font-weight:800; text-decoration:underline; cursor:pointer; }
-        .badge-ok { background:#dcfce7; color:#166534; padding:3px 9px; border-radius:999px; font-size:.8rem; font-weight:800; }
-        .badge-no { background:#f1f5f9; color:var(--gray); padding:3px 9px; border-radius:999px; font-size:.8rem; }
-        .panel { display:none; margin-top:14px; padding:14px; border-radius:12px; background:var(--sky); border:1px solid #bae6fd; }
+        .link-btn { background:none; border:none; color:var(--primary); font-weight:800; text-decoration:underline; cursor:pointer; text-align:right; }
+        .badge-ok { background:#dcfce7; color:#166534; padding:3px 9px; border-radius:999px; font-size:.78rem; font-weight:800; display:inline-block; }
+        .badge-no { background:#f1f5f9; color:var(--gray); padding:3px 9px; border-radius:999px; font-size:.78rem; display:inline-block; }
+        .panel { display:none; margin-top:14px; padding:14px; border-radius:12px; background:var(--sky); border:1px solid #bae6fd; width:100%; }
         .panel.open { display:block; }
-        .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:8px; margin-bottom:12px; }
-        .box { background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:9px 11px; font-size:.86rem; }
+        .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:8px; margin-bottom:12px; }
+        .box { background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:9px 11px; font-size:.86rem; overflow-wrap:anywhere; }
         .box small { display:block; color:var(--gray); }
     </style>
     <script>
@@ -48,59 +54,74 @@
 </head>
 <body>
     <header>
-        <div class="logo"><img src="لوقو البخاري.jpeg" alt="شعار المجمع">مجمع الإمام البخاري القرآني بأبها - بوابة مشرف الحلقات</div>
-        <div class="row">
+        <div class="logo"><img src="لوقو البخاري.jpeg" alt="شعار المجمع"><span>مجمع الإمام البخاري القرآني بأبها - بوابة مشرف الحلقات</span></div>
+        <div class="row" style="width:auto;">
             <span id="header-user-name" style="font-weight:700;">مشرف الحلقات</span>
             <button type="button" class="btn btn-danger btn-sm" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> خروج</button>
         </div>
     </header>
 
     <main class="container">
-        <section class="card">
-            <h3><i class="fa-solid fa-fingerprint"></i> تسجيل الدوام (الأحد - الأربعاء)</h3>
-            <div class="row">
-                <button type="button" id="start-btn" class="btn" onclick="recordShift('start')"><i class="fa-solid fa-play"></i> بداية الدوام</button>
-                <button type="button" id="end-btn" class="btn btn-danger" onclick="recordShift('end')"><i class="fa-solid fa-stop"></i> نهاية الدوام</button>
-                <span id="shift-status" style="font-weight:700;color:var(--primary);"></span>
-            </div>
-        </section>
-
-        <section class="card">
-            <h3><i class="fa-solid fa-users"></i> متابعة الطلاب</h3>
-            <div class="form-group">
-                <label>اختر الحلقة</label>
-                <select id="halaqa-select" class="form-control" onchange="loadStudents()"><option value="">-- جميع الحلقات --</option></select>
-            </div>
-            <div class="table-wrap">
-                <table>
-                    <thead><tr><th>اسم الطالب</th><th>الحلقة</th><th>الاستئذان</th></tr></thead>
-                    <tbody id="students-body"><tr><td colspan="3" style="text-align:center;color:var(--gray);">جارٍ التحميل...</td></tr></tbody>
-                </table>
-            </div>
-            <div id="details-panel" class="panel">
-                <div class="row" style="justify-content:space-between;margin-bottom:10px;">
-                    <strong style="color:var(--primary);">بيانات الطالب والاستئذان</strong>
-                    <button type="button" class="btn btn-danger btn-sm" onclick="closeDetails()">إغلاق</button>
-                </div>
-                <div id="details-grid" class="grid"></div>
+        <section class="card" id="card-shift">
+            <button type="button" class="card-head" onclick="toggleCard('card-shift')">
+                <span><i class="fa-solid fa-fingerprint"></i> تسجيل الدوام (الأحد - الأربعاء)</span>
+                <i class="fa-solid fa-chevron-down chev"></i>
+            </button>
+            <div class="card-body">
                 <div class="row">
-                    <input type="text" id="exit-note" class="form-control" style="max-width:320px;" placeholder="ملاحظة / رقم ورقة الإدارة">
-                    <button type="button" class="btn btn-success btn-sm" onclick="setExitApproval(true)">تمت الموافقة من قبل الإدارة</button>
-                    <button type="button" class="btn btn-danger btn-sm" onclick="setExitApproval(false)">إلغاء الاستئذان</button>
+                    <button type="button" id="start-btn" class="btn" onclick="recordShift('start')"><i class="fa-solid fa-play"></i> بداية الدوام</button>
+                    <button type="button" id="end-btn" class="btn btn-danger" onclick="recordShift('end')"><i class="fa-solid fa-stop"></i> نهاية الدوام</button>
+                    <span id="shift-status" style="font-weight:700;color:var(--primary);"></span>
                 </div>
             </div>
         </section>
 
-        <section class="card">
-            <h3><i class="fa-solid fa-paper-plane"></i> رسالة للإدارة</h3>
-            <div class="form-group"><label>اسم مشرف الحلقات</label><input type="text" id="sender-name" class="form-control" placeholder="اكتب اسمك الثلاثي"></div>
-            <div class="form-group"><label>نص الرسالة للإدارة</label><textarea id="msg-text" rows="3" class="form-control" placeholder="اكتب رسالتك للإدارة هنا..."></textarea></div>
-            <button type="button" class="btn" onclick="sendMessage()"><i class="fa-solid fa-paper-plane"></i> إرسال للإدارة</button>
-            <div class="table-wrap">
-                <table style="min-width:0;">
-                    <thead><tr><th>الرسالة</th><th>رد الإدارة</th><th>التاريخ</th></tr></thead>
-                    <tbody id="msgs-body"><tr><td colspan="3" style="text-align:center;color:var(--gray);">لا توجد رسائل سابقة.</td></tr></tbody>
-                </table>
+        <section class="card" id="card-students">
+            <button type="button" class="card-head" onclick="toggleCard('card-students')">
+                <span><i class="fa-solid fa-users"></i> متابعة الطلاب</span>
+                <i class="fa-solid fa-chevron-down chev"></i>
+            </button>
+            <div class="card-body">
+                <div class="form-group">
+                    <label>اختر الحلقة</label>
+                    <select id="halaqa-select" class="form-control" onchange="loadStudents()"><option value="">-- اختر الحلقة --</option></select>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>اسم الطالب</th><th>الحلقة</th><th>الاستئذان</th></tr></thead>
+                        <tbody id="students-body"><tr><td colspan="3" style="text-align:center;color:var(--gray);">اختر الحلقة لعرض الطلاب.</td></tr></tbody>
+                    </table>
+                </div>
+                <div id="details-panel" class="panel">
+                    <div class="row" style="justify-content:space-between;margin-bottom:10px;">
+                        <strong style="color:var(--primary);">بيانات الطالب والاستئذان</strong>
+                        <button type="button" class="btn btn-danger btn-sm" onclick="closeDetails()">إغلاق</button>
+                    </div>
+                    <div id="details-grid" class="grid"></div>
+                    <div class="row">
+                        <input type="text" id="exit-note" class="form-control" style="flex:1 1 220px;" placeholder="ملاحظة / رقم ورقة الإدارة">
+                        <button type="button" class="btn btn-success btn-sm" onclick="setExitApproval(true)">تمت الموافقة من قبل الإدارة</button>
+                        <button type="button" class="btn btn-danger btn-sm" onclick="setExitApproval(false)">إلغاء الاستئذان</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card" id="card-msg">
+            <button type="button" class="card-head" onclick="toggleCard('card-msg')">
+                <span><i class="fa-solid fa-paper-plane"></i> رسالة للإدارة</span>
+                <i class="fa-solid fa-chevron-down chev"></i>
+            </button>
+            <div class="card-body">
+                <div class="form-group"><label>اسم مشرف الحلقات</label><input type="text" id="sender-name" class="form-control" placeholder="اكتب اسمك الثلاثي"></div>
+                <div class="form-group"><label>نص الرسالة للإدارة</label><textarea id="msg-text" rows="3" class="form-control" placeholder="اكتب رسالتك للإدارة هنا..."></textarea></div>
+                <button type="button" class="btn" onclick="sendMessage()"><i class="fa-solid fa-paper-plane"></i> إرسال للإدارة</button>
+                <div class="table-wrap">
+                    <table style="min-width:0;">
+                        <thead><tr><th>الرسالة</th><th>رد الإدارة</th><th>التاريخ</th></tr></thead>
+                        <tbody id="msgs-body"><tr><td colspan="3" style="text-align:center;color:var(--gray);">لا توجد رسائل سابقة.</td></tr></tbody>
+                    </table>
+                </div>
             </div>
         </section>
     </main>
@@ -110,6 +131,7 @@
         const esc = s => String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
         const todayKey = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
         const isOffDay = () => [4,5,6].includes(new Date().getDay());
+        const toggleCard = id => document.getElementById(id)?.classList.toggle('open');
 
         function initCloud() {
             const cfg = window.BUKHARI_SUPABASE_CONFIG || {};
@@ -117,9 +139,7 @@
             if (sb && typeof createBukhariStorage === 'function') { try { store = createBukhariStorage(sb); } catch {} }
         }
 
-        function applyDayLock() { const off = isOffDay(); startBtn().disabled = off; endBtn().disabled = off; }
-        const startBtn = () => document.getElementById('start-btn');
-        const endBtn = () => document.getElementById('end-btn');
+        function applyDayLock() { const off = isOffDay(); document.getElementById('start-btn').disabled = off; document.getElementById('end-btn').disabled = off; }
         const activeName = () => (document.getElementById('sender-name').value || sessionStorage.getItem('current_user_name') || 'مشرف الحلقات').trim();
 
         function renderShift() {
@@ -138,7 +158,7 @@
 
         async function loadHalaqat() {
             const sel = document.getElementById('halaqa-select');
-            sel.innerHTML = '<option value="">-- جميع الحلقات --</option>';
+            sel.innerHTML = '<option value="">-- اختر الحلقة --</option>';
             if (!sb) return;
             const { data } = await sb.from('halaqat').select('id,name').order('name');
             (data || []).forEach(h => sel.add(new Option(h.name, h.id)));
@@ -146,22 +166,28 @@
 
         async function loadStudents() {
             const tbody = document.getElementById('students-body');
-            if (!sb) { tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;">غير متصل بالسحابة.</td></tr>'; return; }
             const hId = document.getElementById('halaqa-select').value;
+            closeDetails();
+            if (!hId) {
+                studentsCache = [];
+                tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;color:var(--gray);">اختر الحلقة لعرض الطلاب.</td></tr>';
+                return;
+            }
+            if (!sb) { tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;">غير متصل بالسحابة.</td></tr>'; return; }
             const [{ data: halaqat }, { data: students }, { data: exits }] = await Promise.all([
                 sb.from('halaqat').select('id,name'),
-                hId ? sb.from('students').select('*').eq('halaqa_id', hId) : sb.from('students').select('*'),
+                sb.from('students').select('*').eq('halaqa_id', hId),
                 sb.from('student_exit_permissions').select('*').eq('record_date', todayKey())
             ]);
             const hMap = Object.fromEntries((halaqat || []).map(h => [String(h.id), h.name]));
             const eMap = Object.fromEntries((exits || []).map(x => [String(x.student_id), x]));
             studentsCache = (students || []).map(s => ({ ...s, halaqaName: hMap[String(s.halaqa_id)] || 'غير محدد', exit: eMap[String(s.id)] || null }));
-            if (!studentsCache.length) { tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;color:var(--gray);">لا يوجد طلاب.</td></tr>'; return; }
+            if (!studentsCache.length) { tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;color:var(--gray);">لا يوجد طلاب في هذه الحلقة.</td></tr>'; return; }
             tbody.innerHTML = studentsCache.map((s, i) => `
                 <tr>
                     <td><button type="button" class="link-btn" onclick="openDetails(${i})">${esc(s.full_name)}</button></td>
                     <td>${esc(s.halaqaName)}</td>
-                    <td>${s.exit?.approved_by_admin ? '<span class="badge-ok">تمت الموافقة من قبل الإدارة</span>' : '<span class="badge-no">بدون استئذان</span>'} <button type="button" class="btn btn-sm" onclick="openDetails(${i})">فتح</button></td>
+                    <td><div class="row" style="gap:6px;">${s.exit?.approved_by_admin ? '<span class="badge-ok">تمت الموافقة من قبل الإدارة</span>' : '<span class="badge-no">بدون استئذان</span>'}<button type="button" class="btn btn-sm" onclick="openDetails(${i})">فتح</button></div></td>
                 </tr>`).join('');
         }
 
@@ -219,7 +245,7 @@
                 if (p?.full_name) { sessionStorage.setItem('current_user_name', p.full_name); document.getElementById('sender-name').value = p.full_name; }
             } catch {}
             document.getElementById('header-user-name').textContent = sessionStorage.getItem('current_user_name') || 'مشرف الحلقات';
-            applyDayLock(); renderShift(); await loadHalaqat(); await loadStudents(); await loadMessages();
+            applyDayLock(); renderShift(); await loadHalaqat(); await loadMessages();
         };
     </script>
 </body>
