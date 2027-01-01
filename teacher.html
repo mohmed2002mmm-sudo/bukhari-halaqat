@@ -93,7 +93,7 @@
         .form-control:focus { border-color: var(--secondary); outline: none; }
 
         .data-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-        .data-table th, .data-table td { padding: 12px; text-align: right; border-bottom: 1px solid #dee2e6; font-size: 0.9rem; }
+        .data-table th, .data-table td { padding: 12px; text-align: right; border-bottom: 1px solid #dee2e6; font-size: 0.9rem; vertical-align: top; }
         .data-table th { background-color: #f1f3f5; color: var(--primary); }
 
         .color-dot {
@@ -104,75 +104,59 @@
             border: 2px solid rgba(0, 0, 0, 0.12);
             vertical-align: middle;
         }
-        html, body {
-    max-width: 100%;
-    overflow-x: hidden;
-}
 
-header {
-    box-sizing: border-box;
-    max-width: 100%;
-}
+        .student-eval-box {
+            margin-top: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .eval-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #f8f9fa;
+            border: 1px solid #ced4da;
+            border-radius: 7px;
+            padding: 4px 8px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .eval-input {
+            width: 78px;
+            padding: 5px 8px;
+            border: 1.5px solid #ced4da;
+            border-radius: 7px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+        .points-pill {
+            background: var(--accent);
+            color: var(--primary);
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.84rem;
+        }
 
-.logo-area,
-.user-panel,
-.container {
-    box-sizing: border-box;
-    max-width: 100%;
-}
+        html, body { max-width: 100%; overflow-x: hidden; }
+        header { box-sizing: border-box; max-width: 100%; }
+        .logo-area, .user-panel, .container { box-sizing: border-box; max-width: 100%; }
 
-@media (max-width: 768px) {
-    header {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        padding: 12px 14px;
-    }
-
-    .logo-area {
-        width: 100%;
-    }
-
-    .logo-area h1 {
-        font-size: 1rem;
-        line-height: 1.45;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        flex-wrap: wrap;
-        word-break: break-word;
-    }
-
-    .header-logo-img {
-        width: 34px;
-        height: 34px;
-        flex-shrink: 0;
-        object-fit: contain;
-    }
-
-    .user-panel {
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        flex-wrap: wrap;
-    }
-
-    .container {
-        width: 100%;
-        max-width: 100%;
-        padding: 12px;
-    }
-}
+        @media (max-width: 768px) {
+            header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; }
+            .logo-area { width: 100%; }
+            .logo-area h1 { font-size: 1rem; line-height: 1.45; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; word-break: break-word; }
+            .user-panel { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+            .container { width: 100%; max-width: 100%; padding: 12px; }
+        }
     </style>
 
-<!-- تحميل مكتبة Supabase والملف السحابي -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
-<script src="storage.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="storage.js"></script>
 </head>
 <body>
 
@@ -190,21 +174,19 @@ header {
 
     <div class="container">
 
-        <!-- 1. تسجيل دوام المعلم -->
         <div class="card">
-            <h3><i class="fa-solid fa-fingerprint"></i> تسجيل دوام المعلم</h3>
+            <h3><i class="fa-solid fa-fingerprint"></i> تسجيل حضور وغياب المعلم</h3>
             <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
                 <button type="button" id="teacher-present-btn" class="btn" onclick="markTeacherAttendance('present')">
-                    <i class="fa-solid fa-play"></i> بداية الدوام
+                    <i class="fa-solid fa-user-check"></i> تسجيل حضور
                 </button>
                 <button type="button" id="teacher-absent-btn" class="btn btn-danger" onclick="markTeacherAttendance('absent')">
-                    <i class="fa-solid fa-stop"></i> نهاية الدوام
+                    <i class="fa-solid fa-user-xmark"></i> تسجيل غياب
                 </button>
                 <span id="teacher-attendance-status" style="font-weight: 700; color: var(--secondary);"></span>
             </div>
         </div>
 
-        <!-- 2. رسالة للإدارة -->
         <div class="card">
             <h3><i class="fa-solid fa-paper-plane"></i> رسالة للإدارة</h3>
             <div class="form-group">
@@ -233,14 +215,13 @@ header {
             </table>
         </div>
 
-        <!-- 3. اسم الحلقة وتحتها الطلاب (الاسم، رقم ولي الأمر، واللون فقط) -->
         <div class="card">
             <h3><i class="fa-solid fa-users"></i> حلقتي وطلابي</h3>
             <div id="teacher-halaqa-name-banner" class="halaqa-banner">الحلقة: جاري التحميل...</div>
             <table class="data-table">
                 <thead>
                     <tr>
-                        <th>اسم الطالب</th>
+                        <th>اسم الطالب، النقاط والتقدير</th>
                         <th>رقم ولي الأمر</th>
                         <th>اللون</th>
                     </tr>
@@ -249,9 +230,14 @@ header {
                     <tr><td colspan="3" style="text-align: center; color: var(--gray);">جاري تحميل بيانات الطلاب...</td></tr>
                 </tbody>
             </table>
+            <div style="margin-top: 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                <button type="button" class="btn" onclick="saveStudentsEvaluation()">
+                    <i class="fa-solid fa-floppy-disk"></i> حفظ النقاط والتقدير
+                </button>
+                <span id="teacher-eval-status" style="font-weight: 700; color: var(--secondary);"></span>
+            </div>
         </div>
 
-        <!-- 4. التجويد (الحلقة المختارة أسبوعياً من الإدارة) -->
         <div class="card">
             <h3><i class="fa-solid fa-book-quran"></i> التجويد (الحلقة المختارة أسبوعياً)</h3>
             <div id="teacher-tajweed-banner" class="halaqa-banner">حلقة التجويد لهذا الأسبوع: جاري التحميل...</div>
@@ -273,6 +259,9 @@ header {
     <script>
         let cloudStorage = null;
         let cloudClient = null;
+        let currentHalaqaId = null;
+
+        const EVAL_STORAGE_KEY = 'bukhari_teacher_student_evals_v1';
 
         function getSupabaseClient() {
             if (window.bukhariSupabase) return window.bukhariSupabase;
@@ -352,6 +341,142 @@ header {
             return sessionStorage.getItem('current_user_name') || localStorage.getItem('current_user_name') || 'المعلم';
         }
 
+        function clampGrade20(val) {
+            const n = Number(val);
+            if (!Number.isFinite(n)) return 0;
+            return Math.max(0, Math.min(20, Math.round(n)));
+        }
+
+        function getSavedEvals() {
+            try {
+                return JSON.parse(localStorage.getItem(EVAL_STORAGE_KEY) || '{}');
+            } catch {
+                return {};
+            }
+        }
+
+        function computeStudentPoints(evalData) {
+            const hasAny =
+                Boolean(evalData.thobe) ||
+                Boolean(evalData.notebook) ||
+                Boolean(evalData.quran) ||
+                Boolean(evalData.review) ||
+                Number(evalData.grade20 || 0) > 0;
+
+            if (!hasAny) return 0;
+
+            let pts = 5; // نقاط أساسية عند تسجيل نقاط للطالب
+            if (evalData.thobe) pts += 5;
+            if (evalData.notebook) pts += 5;
+            if (evalData.quran) pts += 5;
+            if (evalData.review) pts += 10;
+            return pts;
+        }
+
+        function onEvalChange(rowEl, fromReviewCheckbox = false) {
+            const gradeInput = rowEl.querySelector('.eval-grade-input');
+            const thobeCb = rowEl.querySelector('.eval-thobe');
+            const notebookCb = rowEl.querySelector('.eval-notebook');
+            const quranCb = rowEl.querySelector('.eval-quran');
+            const reviewCb = rowEl.querySelector('.eval-review');
+            const pill = rowEl.querySelector('.points-pill');
+
+            let grade20 = clampGrade20(gradeInput.value);
+            if (fromReviewCheckbox && reviewCb.checked && grade20 === 0) {
+                grade20 = 20;
+            }
+            gradeInput.value = String(grade20);
+
+            const pts = computeStudentPoints({
+                grade20,
+                thobe: thobeCb.checked,
+                notebook: notebookCb.checked,
+                quran: quranCb.checked,
+                review: reviewCb.checked
+            });
+
+            pill.textContent = `النقاط: ${pts} | التقدير: ${grade20}/20`;
+        }
+
+        function renderStudentRow(studentName, phone, colorHex, studentKey) {
+            const saved = getSavedEvals()[studentKey] || {
+                grade20: 0,
+                thobe: false,
+                notebook: false,
+                quran: false,
+                review: false
+            };
+            const grade20 = clampGrade20(saved.grade20);
+            const pts = computeStudentPoints({ ...saved, grade20 });
+
+            return `
+                <tr data-student-key="${escapeHtml(studentKey)}">
+                    <td>
+                        <strong>${escapeHtml(studentName)}</strong>
+                        <div class="student-eval-box">
+                            <span class="points-pill">النقاط: ${pts} | التقدير: ${grade20}/20</span>
+                            <label>التقدير (من 20):
+                                <input type="number" min="0" max="20" step="1" class="eval-input eval-grade-input" value="${grade20}" onchange="onEvalChange(this.closest('tr'), false)">
+                            </label>
+                            <label class="eval-chip"><input type="checkbox" class="eval-thobe" ${saved.thobe ? 'checked' : ''} onchange="onEvalChange(this.closest('tr'), false)"> الثوب (5)</label>
+                            <label class="eval-chip"><input type="checkbox" class="eval-notebook" ${saved.notebook ? 'checked' : ''} onchange="onEvalChange(this.closest('tr'), false)"> الدفتر (5)</label>
+                            <label class="eval-chip"><input type="checkbox" class="eval-quran" ${saved.quran ? 'checked' : ''} onchange="onEvalChange(this.closest('tr'), false)"> القرآن (5)</label>
+                            <label class="eval-chip"><input type="checkbox" class="eval-review" ${saved.review ? 'checked' : ''} onchange="onEvalChange(this.closest('tr'), true)"> المراجعة (10 - من 20)</label>
+                        </div>
+                    </td>
+                    <td>${escapeHtml(phone || '-')}</td>
+                    <td><span class="color-dot" style="background-color: ${colorHex};"></span></td>
+                </tr>
+            `;
+        }
+
+        async function saveStudentsEvaluation() {
+            const rows = document.querySelectorAll('#teacher-students-body tr[data-student-key]');
+            if (!rows.length) return;
+
+            const allEvals = getSavedEvals();
+            const updates = [];
+
+            for (const row of rows) {
+                const key = row.dataset.studentKey;
+                const grade20 = clampGrade20(row.querySelector('.eval-grade-input').value);
+                const thobe = row.querySelector('.eval-thobe').checked;
+                const notebook = row.querySelector('.eval-notebook').checked;
+                const quran = row.querySelector('.eval-quran').checked;
+                const review = row.querySelector('.eval-review').checked;
+
+                const record = { grade20, thobe, notebook, quran, review, updatedAt: getLocalDateKey() };
+                allEvals[key] = record;
+
+                const totalPoints = computeStudentPoints(record);
+                updates.push({ key, totalPoints, grade20 });
+            }
+
+            localStorage.setItem(EVAL_STORAGE_KEY, JSON.stringify(allEvals));
+
+            if (cloudStorage && typeof cloudStorage.supervisorSetStudentPoints === 'function') {
+                for (const u of updates) {
+                    if (u.totalPoints > 0 && u.key && !u.key.startsWith('name:')) {
+                        try {
+                            await cloudStorage.supervisorSetStudentPoints({
+                                studentId: u.key,
+                                targetPoints: u.totalPoints,
+                                reason: `تقييم المعلم (تقدير ${u.grade20}/20)`
+                            });
+                        } catch {
+                            // يتجاهل خطأ الصلاحية إذا كان الحساب مقيداً بـ RLS
+                        }
+                    }
+                }
+            }
+
+            const statusEl = document.getElementById('teacher-eval-status');
+            if (statusEl) {
+                statusEl.textContent = `تم حفظ النقاط والتقدير (${getLocalDateKey()})`;
+            }
+            alert('تم حفظ النقاط والتقدير بنجاح.');
+        }
+
         async function checkTeacherAttendanceState() {
             const userName = getActiveTeacherName();
             const todayKey = getLocalDateKey();
@@ -363,7 +488,7 @@ header {
                 try {
                     const cloudAtt = await cloudStorage.getTodayOwnStaffAttendance(todayKey);
                     if (cloudAtt && cloudAtt.status) {
-                        const label = cloudAtt.status === 'absent' ? 'نهاية الدوام' : 'بداية الدوام';
+                        const label = cloudAtt.status === 'absent' ? 'غائب' : 'حاضر';
                         const timeLabel = cloudAtt.created_at
                             ? new Date(cloudAtt.created_at).toLocaleTimeString('ar-SA')
                             : todayKey;
@@ -384,13 +509,13 @@ header {
             const userName = getActiveTeacherName();
             const todayKey = getLocalDateKey();
             const nowTime = new Date().toLocaleTimeString('ar-SA');
-            const label = mode === 'absent' ? 'نهاية الدوام' : 'بداية الدوام';
+            const label = mode === 'absent' ? 'غائب' : 'حاضر';
 
             if (cloudStorage) {
                 try {
                     await cloudStorage.recordOwnStaffAttendance(mode === 'absent' ? 'absent' : 'present', todayKey);
                 } catch (err) {
-                    alert(err?.message || 'تعذر تسجيل الدوام في السحابة.');
+                    alert(err?.message || 'تعذر تسجيل الحضور في السحابة.');
                     return;
                 }
             }
@@ -419,6 +544,7 @@ header {
                 try {
                     const result = await cloudStorage.teacherGetMyHalaqaAndStudents();
                     const halaqaName = result?.halaqa?.name || 'لا توجد حلقة مرتبطة بهذا المعلم';
+                    currentHalaqaId = result?.halaqa?.id || null;
                     banner.textContent = `الحلقة: ${halaqaName}`;
 
                     const students = result?.students || [];
@@ -427,15 +553,10 @@ header {
                         return result?.halaqa || null;
                     }
 
-                    tbody.innerHTML = students.map(st => {
+                    tbody.innerHTML = students.map((st, idx) => {
                         const hex = st.color_hex || colorCodeToHex(st.status_color);
-                        return `
-                            <tr>
-                                <td><strong>${escapeHtml(st.full_name)}</strong></td>
-                                <td>${escapeHtml(st.guardian_phone || '-')}</td>
-                                <td><span class="color-dot" style="background-color: ${hex};"></span></td>
-                            </tr>
-                        `;
+                        const studentKey = String(st.id || st.student_id || `name:${st.full_name}_${idx}`);
+                        return renderStudentRow(st.full_name, st.guardian_phone || '-', hex, studentKey);
                     }).join('');
                     return result?.halaqa || null;
                 } catch (err) {
@@ -460,6 +581,7 @@ header {
                 return null;
             }
 
+            currentHalaqaId = ring.id || null;
             banner.textContent = `الحلقة: ${ring.name}`;
             const stList = Array.isArray(ring.studentsData) ? ring.studentsData : [];
             if (stList.length === 0) {
@@ -467,15 +589,10 @@ header {
                 return ring;
             }
 
-            tbody.innerHTML = stList.map(st => {
+            tbody.innerHTML = stList.map((st, idx) => {
                 const hex = arColorToHex(st.status);
-                return `
-                    <tr>
-                        <td><strong>${escapeHtml(st.name)}</strong></td>
-                        <td>${escapeHtml(st.parentPhone || '-')}</td>
-                        <td><span class="color-dot" style="background-color: ${hex};"></span></td>
-                    </tr>
-                `;
+                const studentKey = String(st.id || `name:${st.name}_${idx}`);
+                return renderStudentRow(st.name, st.parentPhone || '-', hex, studentKey);
             }).join('');
             return ring;
         }
@@ -600,22 +717,17 @@ header {
             }
 
             const timeStr = new Date().toLocaleString('ar-SA');
-            const dateStr = typeof getLocalDateStr === 'function' ? getLocalDateStr() : new Date().toISOString().slice(0, 10);
+            const dateStr = new Date().toISOString().slice(0, 10);
 
             const messages = JSON.parse(localStorage.getItem('teachers_messages') || '[]');
-            messages.unshift({
-                teacher: teacherName,
-                text: text,
-                time: timeStr,
-                date: dateStr
-            });
+            messages.unshift({ teacher: teacherName, text, time: timeStr, date: dateStr });
             localStorage.setItem('teachers_messages', JSON.stringify(messages.slice(0, 500)));
 
             if (typeof syncToCloud === 'function') {
                 syncToCloud('رسالة معلم', teacherName, text, {
                     sheet: typeof SHEETS_12 !== 'undefined' ? SHEETS_12.MESSAGES : 'messages',
                     teacher: teacherName,
-                    text: text,
+                    text,
                     time: timeStr,
                     date: dateStr
                 });
@@ -652,9 +764,7 @@ header {
                     sessionStorage.setItem('current_user_role', profile.role);
                     localStorage.setItem('current_user_name', profile.full_name);
                     localStorage.setItem('current_user_role', profile.role);
-                } catch {
-                    // السماح بالاستمرار في وضع التوافق المحلي عند عدم توفر جلسة سحابية مفعّلة
-                }
+                } catch {}
             }
 
             const savedName = sessionStorage.getItem('current_user_name') || localStorage.getItem('current_user_name') || 'المعلم';
@@ -672,9 +782,7 @@ header {
 
         async function logout() {
             if (cloudStorage) {
-                try {
-                    await cloudStorage.logout();
-                } catch {}
+                try { await cloudStorage.logout(); } catch {}
             }
             sessionStorage.removeItem('current_user_role');
             sessionStorage.removeItem('current_user_name');
