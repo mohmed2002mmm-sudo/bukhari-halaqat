@@ -83,6 +83,17 @@
         .stat-card .label { font-size: 0.85rem; color: var(--gray); font-weight: 700; }
         .stat-card .value { font-size: 1.65rem; font-weight: 900; color: var(--primary); margin-top: 4px; }
 
+        .mini-stats {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 10px; margin-bottom: 14px;
+        }
+        .mini-stat {
+            background: var(--sky-tint); border: 1px solid #bae6fd; border-radius: 12px;
+            padding: 12px; text-align: center;
+        }
+        .mini-stat .k { font-size: 0.82rem; color: var(--gray); font-weight: 700; }
+        .mini-stat .v { font-size: 1.35rem; font-weight: 900; color: var(--primary); margin-top: 2px; }
+
         .status-banner {
             background: #fff; border: 1px solid #bae6fd; border-radius: 12px;
             padding: 10px 14px; margin-bottom: 16px; font-size: 0.9rem; font-weight: 700;
@@ -554,7 +565,112 @@
             </div>
         </section>
 
-        <!-- 8) طلبات تسجيل الطلاب الجدد -->
+        <!-- 8) عدد حضور وغياب الطلاب لليوم -->
+        <section class="accordion-item" id="sec-students-attendance">
+            <button type="button" class="accordion-header" onclick="toggleAccordion('sec-students-attendance')">
+                <span class="accordion-title"><i class="fa-solid fa-user-check"></i> عدد حضور وغياب الطلاب لليوم</span>
+                <i class="fa-solid fa-chevron-down accordion-arrow"></i>
+            </button>
+            <div class="accordion-body">
+                <div class="mini-stats">
+                    <div class="mini-stat">
+                        <div class="k">عدد الحضور اليوم</div>
+                        <div class="v" id="st-att-present-count" style="color:var(--success);">0</div>
+                    </div>
+                    <div class="mini-stat">
+                        <div class="k">عدد الغياب اليوم</div>
+                        <div class="v" id="st-att-absent-count" style="color:var(--danger);">0</div>
+                    </div>
+                    <div class="mini-stat">
+                        <div class="k">نسبة الحضور اليوم</div>
+                        <div class="v" id="st-att-rate">0%</div>
+                    </div>
+                </div>
+                <div class="toolbar">
+                    <div style="flex:1;min-width:180px;">
+                        <label style="display:block;font-size:0.85rem;font-weight:700;margin-bottom:5px;">تصفية حسب الحلقة</label>
+                        <select id="st-att-circle-filter" class="form-control" onchange="renderStudentsAttendanceSection()">
+                            <option value="all">كل الحلقات</option>
+                        </select>
+                    </div>
+                    <div style="flex:1;min-width:180px;">
+                        <label style="display:block;font-size:0.85rem;font-weight:700;margin-bottom:5px;">تصفية حسب الحالة</label>
+                        <select id="st-att-status-filter" class="form-control" onchange="renderStudentsAttendanceSection()">
+                            <option value="all">الكل</option>
+                            <option value="present">حاضر</option>
+                            <option value="absent">غائب</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>اسم الطالب</th>
+                                <th>الحلقة</th>
+                                <th>التاريخ</th>
+                                <th>الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="students-attendance-tbody">
+                            <tr><td colspan="4" style="text-align:center;">جاري التحميل...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9) السداد: عدد الطلاب المسددين وغير المسددين -->
+        <section class="accordion-item" id="sec-payments">
+            <button type="button" class="accordion-header" onclick="toggleAccordion('sec-payments')">
+                <span class="accordion-title"><i class="fa-solid fa-money-check-dollar"></i> السداد — عدد الطلاب المسددين وغير المسددين</span>
+                <i class="fa-solid fa-chevron-down accordion-arrow"></i>
+            </button>
+            <div class="accordion-body">
+                <div class="mini-stats">
+                    <div class="mini-stat">
+                        <div class="k">عدد الطلاب المسددين</div>
+                        <div class="v" id="pay-paid-count" style="color:var(--success);">0</div>
+                    </div>
+                    <div class="mini-stat">
+                        <div class="k">عدد الطلاب غير المسددين</div>
+                        <div class="v" id="pay-unpaid-count" style="color:var(--danger);">0</div>
+                    </div>
+                    <div class="mini-stat">
+                        <div class="k">نسبة السداد</div>
+                        <div class="v" id="pay-rate">0%</div>
+                    </div>
+                </div>
+                <div class="toolbar">
+                    <div style="flex:1;min-width:180px;">
+                        <label style="display:block;font-size:0.85rem;font-weight:700;margin-bottom:5px;">تصفية حسب حالة السداد</label>
+                        <select id="pay-status-filter" class="form-control" onchange="renderPaymentsSection()">
+                            <option value="all">الكل</option>
+                            <option value="paid">مسدد</option>
+                            <option value="unpaid">غير مسدد</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>اسم الطالب</th>
+                                <th>الهوية / الإقامة</th>
+                                <th>الحلقة</th>
+                                <th>حالة السداد</th>
+                                <th>الإجراء</th>
+                            </tr>
+                        </thead>
+                        <tbody id="payments-tbody">
+                            <tr><td colspan="5" style="text-align:center;">جاري التحميل...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10) طلبات تسجيل الطلاب الجدد -->
         <section class="accordion-item" id="sec-requests">
             <button type="button" class="accordion-header" onclick="toggleAccordion('sec-requests')">
                 <span class="accordion-title"><i class="fa-solid fa-inbox"></i> طلبات تسجيل الطلاب الجدد</span>
@@ -636,6 +752,7 @@
             let allStaff = [];
             let allRequests = [];
             let stageStudents = [];
+            let todayStudentAttendance = [];
             let pendingApproveId = null;
             let editingEmpIndex = null;
             let calDate = new Date();
@@ -762,6 +879,8 @@
 
                 document.getElementById('search-circle-select').innerHTML =
                     '<option value="all">اختر الحلقة (الكل)</option>' + options;
+                document.getElementById('st-att-circle-filter').innerHTML =
+                    '<option value="all">كل الحلقات</option>' + options;
                 document.getElementById('ms-circle-select').innerHTML =
                     '<option value="">اختر الحلقة...</option>' + options;
                 document.getElementById('approve-circle-select').innerHTML =
@@ -1072,6 +1191,123 @@
                 `).join('');
             };
 
+            window.renderStudentsAttendanceSection = function () {
+                const circleFilter = document.getElementById('st-att-circle-filter').value;
+                const statusFilter = document.getElementById('st-att-status-filter').value;
+                const today = getTodayIso();
+
+                const byId = {};
+                allStudents.forEach(s => {
+                    if (s.id !== undefined) byId[String(s.id)] = s;
+                    if (s.id_number) byId[String(s.id_number)] = s;
+                });
+
+                const rows = todayStudentAttendance.map(rec => {
+                    const st = byId[String(rec.student_id || rec.person_id || '')] || {};
+                    const isAbsent = ['absent', 'غائب', 'غياب'].includes(String(rec.status || '').toLowerCase());
+                    return {
+                        name: st.full_name || rec.student_name || rec.person_id || 'طالب',
+                        circle: st.circle_name || rec.circle_name || '—',
+                        date: rec.record_date || today,
+                        isAbsent
+                    };
+                });
+
+                const scoped = rows.filter(r => circleFilter === 'all' || String(r.circle) === circleFilter);
+                const presentCount = scoped.filter(r => !r.isAbsent).length;
+                const absentCount = scoped.filter(r => r.isAbsent).length;
+                const total = presentCount + absentCount;
+                const rate = total > 0 ? Math.round((presentCount / total) * 100) : 0;
+
+                document.getElementById('st-att-present-count').textContent = String(presentCount);
+                document.getElementById('st-att-absent-count').textContent = String(absentCount);
+                document.getElementById('st-att-rate').textContent = `${rate}%`;
+
+                const filtered = scoped.filter(r => {
+                    if (statusFilter === 'present') return !r.isAbsent;
+                    if (statusFilter === 'absent') return r.isAbsent;
+                    return true;
+                });
+
+                const tbody = document.getElementById('students-attendance-tbody');
+                if (!filtered.length) {
+                    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">لا توجد سجلات حضور أو غياب للطلاب اليوم.</td></tr>';
+                    return;
+                }
+                tbody.innerHTML = filtered.map(r => `
+                    <tr>
+                        <td><strong>${escapeHtml(r.name)}</strong></td>
+                        <td>${escapeHtml(r.circle)}</td>
+                        <td>${escapeHtml(r.date)}</td>
+                        <td><span class="badge ${r.isAbsent ? 'badge-rejected' : 'badge-approved'}">${r.isAbsent ? 'غائب' : 'حاضر'}</span></td>
+                    </tr>
+                `).join('');
+            };
+
+            function isStudentPaid(s) {
+                const v = String(s.payment_status ?? s.is_paid ?? '').toLowerCase();
+                return v === 'paid' || v === 'true' || v === 'مسدد' || s.is_paid === true;
+            }
+
+            window.renderPaymentsSection = function () {
+                const filter = document.getElementById('pay-status-filter').value;
+                const paidCount = allStudents.filter(isStudentPaid).length;
+                const unpaidCount = Math.max(0, allStudents.length - paidCount);
+                const rate = allStudents.length > 0 ? Math.round((paidCount / allStudents.length) * 100) : 0;
+
+                document.getElementById('pay-paid-count').textContent = String(paidCount);
+                document.getElementById('pay-unpaid-count').textContent = String(unpaidCount);
+                document.getElementById('pay-rate').textContent = `${rate}%`;
+
+                const filtered = allStudents.filter(s => {
+                    const paid = isStudentPaid(s);
+                    if (filter === 'paid') return paid;
+                    if (filter === 'unpaid') return !paid;
+                    return true;
+                });
+
+                const tbody = document.getElementById('payments-tbody');
+                if (!filtered.length) {
+                    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">لا توجد بيانات طلاب لعرض حالة السداد.</td></tr>';
+                    return;
+                }
+                tbody.innerHTML = filtered.map((s, idx) => {
+                    const paid = isStudentPaid(s);
+                    return `
+                        <tr>
+                            <td><strong>${escapeHtml(s.full_name)}</strong></td>
+                            <td>${escapeHtml(s.id_number || '—')}</td>
+                            <td>${escapeHtml(s.circle_name || '—')}</td>
+                            <td><span class="badge ${paid ? 'badge-approved' : 'badge-rejected'}">${paid ? 'مسدد' : 'غير مسدد'}</span></td>
+                            <td>
+                                <button type="button" class="btn ${paid ? 'btn-outline' : 'btn-success'} btn-sm" onclick="toggleStudentPayment(${idx})">
+                                    ${paid ? 'تعيين غير مسدد' : 'تعيين مسدد'}
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            };
+
+            window.toggleStudentPayment = async function (idx) {
+                const s = allStudents[idx];
+                if (!s) return;
+                const nextPaid = !isStudentPaid(s);
+                const sb = getSupabaseClient();
+                try {
+                    if (sb && s.id) {
+                        await sb.from('students').update({
+                            payment_status: nextPaid ? 'paid' : 'unpaid'
+                        }).eq('id', s.id);
+                    }
+                    s.payment_status = nextPaid ? 'paid' : 'unpaid';
+                    renderPaymentsSection();
+                    setGlobalStatus(`تم تحديث حالة السداد للطالب (${s.full_name}) إلى: ${nextPaid ? 'مسدد' : 'غير مسدد'}.`, 'success');
+                } catch {
+                    setGlobalStatus('تعذر تحديث حالة السداد.', 'error');
+                }
+            };
+
             function downloadCsv(filename, headers, rows) {
                 const lines = [headers.join(',')];
                 rows.forEach((r) => lines.push(r.map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')));
@@ -1310,6 +1546,7 @@
             async function loadAllData() {
                 const sb = getSupabaseClient();
                 const storage = initCloudStorage();
+                const today = getTodayIso();
 
                 try {
                     if (storage && typeof storage.adminListHalaqat === 'function') {
@@ -1338,6 +1575,13 @@
 
                 try {
                     if (sb) {
+                        const { data } = await sb.from('attendance').select('*').eq('person_type', 'student').eq('record_date', today);
+                        todayStudentAttendance = data || [];
+                    }
+                } catch { todayStudentAttendance = []; }
+
+                try {
+                    if (sb) {
                         const { data } = await sb.from('student_registration_requests').select('*').order('created_at', { ascending: false });
                         allRequests = data || [];
                     }
@@ -1353,7 +1597,6 @@
                 let isHolidayToday = false;
                 try {
                     if (sb) {
-                        const today = getTodayIso();
                         const { data } = await sb.from('holidays').select('*').lte('start_date', today).gte('end_date', today);
                         isHolidayToday = Array.isArray(data) && data.length > 0;
                     }
@@ -1367,6 +1610,8 @@
                 filterStudentsTable();
                 renderStaffAttendance(isHolidayToday);
                 renderStages();
+                renderStudentsAttendanceSection();
+                renderPaymentsSection();
                 renderRequests();
             }
 
