@@ -8,17 +8,38 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --primary: #1b4332;
-            --secondary: #2d6a4f;
-            --accent: #d8f3dc;
+            --primary: #0369a1;
+            --secondary: #0284c7;
+            --accent: #e0f2fe;
+            --sky-tint: #f0f9ff;
             --warning: #ffb703;
             --danger: #e63946;
             --light: #f8f9fa;
-            --dark: #212529;
-            --gray: #6c757d;
+            --dark: #1e293b;
+            --gray: #64748b;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
-        body { background-color: #f0f2f5; color: var(--dark); min-height: 100vh; display: flex; flex-direction: column; }
+        body {
+            background: linear-gradient(135deg, #bae6fd 0%, #e0f2fe 55%, #f0f9ff 100%);
+            color: var(--dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 0;
+        }
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: url('لوقو البخاري.jpeg');
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: min(460px, 75vw);
+            opacity: 0.08;
+            pointer-events: none;
+            z-index: -1;
+        }
 
         header {
             background-color: var(--primary);
@@ -27,7 +48,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 12px rgba(3, 105, 161, 0.18);
         }
         .logo-area h1 { font-size: 1.3rem; display: flex; align-items: center; gap: 10px; }
         .user-panel { display: flex; align-items: center; gap: 15px; }
@@ -35,11 +56,11 @@
         .container { max-width: 1100px; margin: 25px auto; padding: 0 15px; flex: 1; width: 100%; }
 
         .btn {
-            background-color: var(--secondary);
+            background-color: var(--primary);
             color: white;
             border: none;
             padding: 10px 16px;
-            border-radius: 8px;
+            border-radius: 10px;
             cursor: pointer;
             font-weight: 700;
             font-size: 0.95rem;
@@ -49,16 +70,19 @@
             gap: 8px;
             text-decoration: none;
         }
-        .btn:hover:not(:disabled) { opacity: 0.9; transform: translateY(-1px); }
+        .btn:hover:not(:disabled) { background-color: var(--secondary); transform: translateY(-1px); }
         .btn:disabled { opacity: 0.65; cursor: not-allowed; }
         .btn-danger { background-color: var(--danger); }
+        .btn-danger:hover:not(:disabled) { background-color: #c82333; }
         .btn-wa { background-color: #16a34a; color: #fff; padding: 6px 10px; font-size: 0.82rem; }
+        .btn-wa:hover:not(:disabled) { background-color: #15803d; }
 
         .card {
-            background: white;
-            border-radius: 14px;
+            background: #ffffff;
+            border-radius: 18px;
             padding: 22px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border: 1px solid #bae6fd;
+            box-shadow: 0 14px 35px rgba(3, 105, 161, 0.12);
             margin-bottom: 20px;
         }
         .card h3 {
@@ -80,23 +104,26 @@
             font-weight: 800;
             font-size: 1.05rem;
             margin-bottom: 14px;
+            border: 1px solid #bae6fd;
         }
 
         .form-group { margin-bottom: 15px; text-align: right; }
-        .form-group label { display: block; margin-bottom: 6px; font-weight: 600; color: var(--dark); font-size: 0.95rem; }
+        .form-group label { display: block; margin-bottom: 6px; font-weight: 700; color: var(--dark); font-size: 0.95rem; }
         .form-control {
             width: 100%;
             padding: 10px 14px;
-            border: 2px solid #e9ecef;
-            border-radius: 8px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
             font-size: 0.95rem;
-            background-color: #fff;
+            background-color: var(--sky-tint);
+            color: var(--dark);
+            transition: 0.2s;
         }
-        .form-control:focus { border-color: var(--secondary); outline: none; }
+        .form-control:focus { border-color: var(--secondary); background-color: #ffffff; outline: none; }
 
         .data-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-        .data-table th, .data-table td { padding: 12px; text-align: right; border-bottom: 1px solid #dee2e6; font-size: 0.9rem; vertical-align: top; }
-        .data-table th { background-color: #f1f3f5; color: var(--primary); }
+        .data-table th, .data-table td { padding: 12px; text-align: right; border-bottom: 1px solid #e2e8f0; font-size: 0.9rem; vertical-align: top; }
+        .data-table th { background-color: var(--sky-tint); color: var(--primary); }
 
         .color-dot {
             display: inline-block;
@@ -118,21 +145,32 @@
             display: inline-flex;
             align-items: center;
             gap: 4px;
-            background: #f8f9fa;
-            border: 1px solid #ced4da;
+            background: var(--sky-tint);
+            border: 1px solid #bae6fd;
             border-radius: 7px;
             padding: 4px 8px;
             font-size: 0.82rem;
             font-weight: 700;
+            color: var(--dark);
             cursor: pointer;
         }
         .eval-input {
             width: 72px;
             padding: 5px 7px;
-            border: 1.5px solid #ced4da;
+            border: 1.5px solid #cbd5e1;
             border-radius: 7px;
             font-size: 0.84rem;
             font-weight: 700;
+            background: #ffffff;
+        }
+        .eval-text-input {
+            width: 150px;
+            padding: 5px 8px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            background: #ffffff;
         }
         .points-pill {
             background: var(--accent);
@@ -143,7 +181,7 @@
             font-size: 0.84rem;
         }
         .rating-pill {
-            background: #e0f2fe;
+            background: #dbeafe;
             color: #0369a1;
             padding: 4px 10px;
             border-radius: 999px;
@@ -231,7 +269,7 @@
             <table class="data-table">
                 <thead>
                     <tr>
-                        <th>اسم الطالب، النقاط والتقدير والتقييم الأسبوعي</th>
+                        <th>اسم الطالب، النقاط والتقييم الأسبوعي</th>
                         <th>رقم ولي الأمر / واتساب</th>
                         <th>اللون</th>
                     </tr>
@@ -242,7 +280,7 @@
             </table>
             <div style="margin-top: 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
                 <button type="button" class="btn" onclick="saveStudentsEvaluation()">
-                    <i class="fa-solid fa-floppy-disk"></i> حفظ النقاط والتقدير الأسبوعي
+                    <i class="fa-solid fa-floppy-disk"></i> حفظ النقاط والتقييم الأسبوعي
                 </button>
                 <span id="teacher-eval-status" style="font-weight: 700; color: var(--secondary);"></span>
             </div>
@@ -365,13 +403,23 @@
             }
         }
 
+        function scoreToRating(score20) {
+            const s = clampGrade20(score20);
+            if (s === 20) return 'ممتاز';
+            if (s >= 17 && s <= 19) return 'جيد جداً';
+            if (s >= 15 && s <= 16) return 'جيد';
+            return 'مقبول';
+        }
+
         function computeStudentPoints(evalData) {
             const hasAny =
                 Boolean(evalData.thobe) ||
                 Boolean(evalData.notebook) ||
                 Boolean(evalData.quran) ||
-                Boolean(evalData.review) ||
-                Number(evalData.grade20 || 0) > 0;
+                Boolean(evalData.reviewChecked) ||
+                Boolean(String(evalData.reviewText || '').trim()) ||
+                Number(evalData.hifz20 || 0) > 0 ||
+                Number(evalData.murajaah20 || 0) > 0;
 
             if (!hasAny) return 0;
 
@@ -379,18 +427,8 @@
             if (evalData.thobe) pts += 5;
             if (evalData.notebook) pts += 5;
             if (evalData.quran) pts += 5;
-            if (evalData.review) pts += 10;
+            if (evalData.reviewChecked) pts += 10;
             return pts;
-        }
-
-        function computeWeeklyRating(hifz20, murajaah20) {
-            const h = clampGrade20(hifz20);
-            const m = clampGrade20(murajaah20);
-            if (h === 20 && m === 20) return 'ممتاز';
-            const avg = Math.round((h + m) / 2);
-            if (avg >= 17 && avg <= 19) return 'جيد جداً';
-            if (avg >= 15 && avg <= 16) return 'جيد';
-            return 'مقبول';
         }
 
         function formatPhoneForWa(phone) {
@@ -403,60 +441,59 @@
 
         function buildWhatsappHref(studentName, phone, evalRecord) {
             const waPhone = formatPhoneForWa(phone);
-            const rating = computeWeeklyRating(evalRecord.hifz20, evalRecord.murajaah20);
+            const hifzRating = scoreToRating(evalRecord.hifz20);
+            const murajaahRating = scoreToRating(evalRecord.murajaah20);
+            const commitmentScore =
+                (evalRecord.thobe ? 5 : 0) +
+                (evalRecord.notebook ? 5 : 0) +
+                (evalRecord.quran ? 5 : 0) +
+                (evalRecord.reviewChecked ? 5 : 0);
+            const commitmentRating =
+                commitmentScore === 20 ? 'ممتاز' :
+                commitmentScore >= 15 ? 'جيد جداً' :
+                commitmentScore >= 10 ? 'جيد' : 'مقبول';
+
             const text =
-                `تقييم أسبوعي للطالب: ${studentName}\n` +
-                `الحفظ: ${clampGrade20(evalRecord.hifz20)}/20\n` +
-                `المراجعة: ${clampGrade20(evalRecord.murajaah20)}/20\n` +
-                `الهدوء: ${clampGrade20(evalRecord.calm20)}/20\n` +
-                `التقدير: ${rating}\n` +
-                `التاريخ: ${getLocalDateKey()}`;
+                `السلام عليكم ولي أمر ${studentName}، تقييم ابنكم الأسبوعي للحفظ والمراجعة: ` +
+                `الحفظ: ${hifzRating} | المراجعة: ${murajaahRating} | الالتزام: ${commitmentRating}`;
+
             if (!waPhone) return `https://wa.me/?text=${encodeURIComponent(text)}`;
             return `https://wa.me/${waPhone}?text=${encodeURIComponent(text)}`;
         }
 
-        function onEvalChange(rowEl, fromReviewCheckbox = false) {
-            const gradeInput = rowEl.querySelector('.eval-grade-input');
+        function onEvalChange(rowEl) {
+            const reviewTextInput = rowEl.querySelector('.eval-review-text');
             const thobeCb = rowEl.querySelector('.eval-thobe');
             const notebookCb = rowEl.querySelector('.eval-notebook');
             const quranCb = rowEl.querySelector('.eval-quran');
-            const reviewCb = rowEl.querySelector('.eval-review');
+            const reviewCb = rowEl.querySelector('.eval-review-check');
             const hifzInput = rowEl.querySelector('.eval-hifz-input');
             const murajaahInput = rowEl.querySelector('.eval-murajaah-input');
-            const calmInput = rowEl.querySelector('.eval-calm-input');
             const pill = rowEl.querySelector('.points-pill');
             const ratingPill = rowEl.querySelector('.rating-pill');
             const waLink = rowEl.closest('tr').querySelector('.wa-send-link');
 
-            let grade20 = clampGrade20(gradeInput.value);
-            if (fromReviewCheckbox && reviewCb.checked && grade20 === 0) {
-                grade20 = 20;
-            }
-            gradeInput.value = String(grade20);
-
             const hifz20 = clampGrade20(hifzInput.value);
             const murajaah20 = clampGrade20(murajaahInput.value);
-            const calm20 = clampGrade20(calmInput.value);
             hifzInput.value = String(hifz20);
             murajaahInput.value = String(murajaah20);
-            calmInput.value = String(calm20);
 
             const record = {
-                grade20,
+                reviewText: reviewTextInput.value,
                 thobe: thobeCb.checked,
                 notebook: notebookCb.checked,
                 quran: quranCb.checked,
-                review: reviewCb.checked,
+                reviewChecked: reviewCb.checked,
                 hifz20,
-                murajaah20,
-                calm20
+                murajaah20
             };
 
             const pts = computeStudentPoints(record);
-            const rating = computeWeeklyRating(hifz20, murajaah20);
+            const hRating = scoreToRating(hifz20);
+            const mRating = scoreToRating(murajaah20);
 
-            pill.textContent = `النقاط: ${pts} | التقدير: ${grade20}/20`;
-            ratingPill.textContent = `التقييم الأسبوعي: ${rating}`;
+            pill.textContent = `النقاط: ${pts}`;
+            ratingPill.textContent = `التقييم الأسبوعي — الحفظ: ${hRating} | المراجعة: ${mRating}`;
 
             if (waLink) {
                 const studentName = rowEl.closest('tr').dataset.studentName || '';
@@ -467,22 +504,20 @@
 
         function renderStudentRow(studentName, phone, colorHex, studentKey) {
             const saved = getSavedEvals()[studentKey] || {
-                grade20: 0,
+                reviewText: '',
                 thobe: false,
                 notebook: false,
                 quran: false,
-                review: false,
+                reviewChecked: false,
                 hifz20: 0,
-                murajaah20: 0,
-                calm20: 0
+                murajaah20: 0
             };
-            const grade20 = clampGrade20(saved.grade20);
             const hifz20 = clampGrade20(saved.hifz20);
             const murajaah20 = clampGrade20(saved.murajaah20);
-            const calm20 = clampGrade20(saved.calm20);
-            const record = { ...saved, grade20, hifz20, murajaah20, calm20 };
+            const record = { ...saved, hifz20, murajaah20 };
             const pts = computeStudentPoints(record);
-            const rating = computeWeeklyRating(hifz20, murajaah20);
+            const hRating = scoreToRating(hifz20);
+            const mRating = scoreToRating(murajaah20);
             const waHref = buildWhatsappHref(studentName, phone, record);
 
             return `
@@ -490,25 +525,24 @@
                     <td>
                         <strong>${escapeHtml(studentName)}</strong>
                         <div class="student-eval-box">
-                            <span class="points-pill">النقاط: ${pts} | التقدير: ${grade20}/20</span>
-                            <span class="rating-pill">التقييم الأسبوعي: ${escapeHtml(rating)}</span>
-                            <label>التقدير (من 20):
-                                <input type="number" min="0" max="20" step="1" class="eval-input eval-grade-input" value="${grade20}" onchange="onEvalChange(this.closest('.student-eval-box'), false)">
+                            <span class="points-pill">النقاط: ${pts}</span>
+                            <label>المراجعة:
+                                <input type="text" class="eval-text-input eval-review-text" value="${escapeHtml(saved.reviewText || '')}" placeholder="ممتاز / جيد جداً" onchange="onEvalChange(this.closest('.student-eval-box'))">
                             </label>
-                            <label class="eval-chip"><input type="checkbox" class="eval-thobe" ${saved.thobe ? 'checked' : ''} onchange="onEvalChange(this.closest('.student-eval-box'), false)"> الثوب (5)</label>
-                            <label class="eval-chip"><input type="checkbox" class="eval-notebook" ${saved.notebook ? 'checked' : ''} onchange="onEvalChange(this.closest('.student-eval-box'), false)"> الدفتر (5)</label>
-                            <label class="eval-chip"><input type="checkbox" class="eval-quran" ${saved.quran ? 'checked' : ''} onchange="onEvalChange(this.closest('.student-eval-box'), false)"> القرآن (5)</label>
-                            <label class="eval-chip"><input type="checkbox" class="eval-review" ${saved.review ? 'checked' : ''} onchange="onEvalChange(this.closest('.student-eval-box'), true)"> المراجعة (10 - من 20)</label>
                         </div>
                         <div class="student-eval-box">
+                            <label class="eval-chip"><input type="checkbox" class="eval-thobe" ${saved.thobe ? 'checked' : ''} onchange="onEvalChange(this.closest('.student-eval-box'))"> الثوب (5)</label>
+                            <label class="eval-chip"><input type="checkbox" class="eval-notebook" ${saved.notebook ? 'checked' : ''} onchange="onEvalChange(this.closest('.student-eval-box'))"> الدفتر (5)</label>
+                            <label class="eval-chip"><input type="checkbox" class="eval-quran" ${saved.quran ? 'checked' : ''} onchange="onEvalChange(this.closest('.student-eval-box'))"> القرآن (5)</label>
+                            <label class="eval-chip"><input type="checkbox" class="eval-review-check" ${saved.reviewChecked ? 'checked' : ''} onchange="onEvalChange(this.closest('.student-eval-box'))"> المراجعة (10)</label>
+                        </div>
+                        <div class="student-eval-box">
+                            <span class="rating-pill">التقييم الأسبوعي — الحفظ: ${escapeHtml(hRating)} | المراجعة: ${escapeHtml(mRating)}</span>
                             <label>الحفظ (20):
-                                <input type="number" min="0" max="20" step="1" class="eval-input eval-hifz-input" value="${hifz20}" onchange="onEvalChange(this.closest('.student-eval-box'), false)">
+                                <input type="number" min="0" max="20" step="1" class="eval-input eval-hifz-input" value="${hifz20}" onchange="onEvalChange(this.closest('.student-eval-box'))">
                             </label>
                             <label>المراجعة (20):
-                                <input type="number" min="0" max="20" step="1" class="eval-input eval-murajaah-input" value="${murajaah20}" onchange="onEvalChange(this.closest('.student-eval-box'), false)">
-                            </label>
-                            <label>الهدوء (20):
-                                <input type="number" min="0" max="20" step="1" class="eval-input eval-calm-input" value="${calm20}" onchange="onEvalChange(this.closest('.student-eval-box'), false)">
+                                <input type="number" min="0" max="20" step="1" class="eval-input eval-murajaah-input" value="${murajaah20}" onchange="onEvalChange(this.closest('.student-eval-box'))">
                             </label>
                         </div>
                     </td>
@@ -534,25 +568,25 @@
 
             for (const row of rows) {
                 const key = row.dataset.studentKey;
-                const grade20 = clampGrade20(row.querySelector('.eval-grade-input').value);
+                const reviewText = row.querySelector('.eval-review-text').value.trim();
                 const thobe = row.querySelector('.eval-thobe').checked;
                 const notebook = row.querySelector('.eval-notebook').checked;
                 const quran = row.querySelector('.eval-quran').checked;
-                const review = row.querySelector('.eval-review').checked;
+                const reviewChecked = row.querySelector('.eval-review-check').checked;
                 const hifz20 = clampGrade20(row.querySelector('.eval-hifz-input').value);
                 const murajaah20 = clampGrade20(row.querySelector('.eval-murajaah-input').value);
-                const calm20 = clampGrade20(row.querySelector('.eval-calm-input').value);
 
                 const record = {
-                    grade20, thobe, notebook, quran, review,
-                    hifz20, murajaah20, calm20,
-                    rating: computeWeeklyRating(hifz20, murajaah20),
+                    reviewText, thobe, notebook, quran, reviewChecked,
+                    hifz20, murajaah20,
+                    hifzRating: scoreToRating(hifz20),
+                    murajaahRating: scoreToRating(murajaah20),
                     updatedAt: getLocalDateKey()
                 };
                 allEvals[key] = record;
 
                 const totalPoints = computeStudentPoints(record);
-                updates.push({ key, totalPoints, grade20 });
+                updates.push({ key, totalPoints, hifz20, murajaah20 });
             }
 
             localStorage.setItem(EVAL_STORAGE_KEY, JSON.stringify(allEvals));
@@ -564,7 +598,7 @@
                             await cloudStorage.supervisorSetStudentPoints({
                                 studentId: u.key,
                                 targetPoints: u.totalPoints,
-                                reason: `تقييم المعلم (تقدير ${u.grade20}/20)`
+                                reason: `تقييم المعلم الأسبوعي (حفظ ${u.hifz20}/20 - مراجعة ${u.murajaah20}/20)`
                             });
                         } catch {}
                     }
@@ -573,9 +607,9 @@
 
             const statusEl = document.getElementById('teacher-eval-status');
             if (statusEl) {
-                statusEl.textContent = `تم حفظ النقاط والتقدير الأسبوعي (${getLocalDateKey()})`;
+                statusEl.textContent = `تم حفظ النقاط والتقييم الأسبوعي (${getLocalDateKey()})`;
             }
-            alert('تم حفظ النقاط والتقدير الأسبوعي بنجاح.');
+            alert('تم حفظ النقاط والتقييم الأسبوعي بنجاح.');
         }
 
         async function checkTeacherAttendanceState() {
