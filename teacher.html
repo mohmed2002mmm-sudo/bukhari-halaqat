@@ -160,6 +160,29 @@
             align-items: center;
             max-width: 100%;
         }
+        .eval-split-row {
+            margin-top: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 14px;
+            width: 100%;
+        }
+        .eval-group-pair {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+        .eval-stacked-field {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
         .eval-chip {
             display: inline-flex;
             align-items: center;
@@ -174,7 +197,7 @@
             cursor: pointer;
         }
         .eval-input {
-            width: 72px;
+            width: 78px;
             padding: 5px 7px;
             border: 1.5px solid #cbd5e1;
             border-radius: 7px;
@@ -551,21 +574,23 @@
                             <label class="eval-chip"><input type="checkbox" class="eval-notebook" ${saved.notebook ? 'checked' : ''} onchange="onEvalChange(this.closest('tr'))"> الدفتر (5)</label>
                             <label class="eval-chip"><input type="checkbox" class="eval-quran" ${saved.quran ? 'checked' : ''} onchange="onEvalChange(this.closest('tr'))"> القرآن (5)</label>
                         </div>
-                        <div class="student-eval-box">
-                            <label>الحفظ (20):
-                                <input type="number" min="0" max="20" step="1" class="eval-input eval-hifz-input" value="${hifz20}" onchange="onEvalChange(this.closest('tr'))">
-                            </label>
-                            <label>المراجعة (20):
-                                <input type="number" min="0" max="20" step="1" class="eval-input eval-murajaah-input" value="${murajaah20}" onchange="onEvalChange(this.closest('tr'))">
-                            </label>
-                        </div>
-                        <div class="student-eval-box">
-                            <label>الإضافة:
-                                <input type="number" min="0" step="1" class="eval-input eval-add-input" value="${addPoints}" onchange="onEvalChange(this.closest('tr'))">
-                            </label>
-                            <label>الخصم:
-                                <input type="number" min="0" step="1" class="eval-input eval-sub-input" value="${subPoints}" onchange="onEvalChange(this.closest('tr'))">
-                            </label>
+                        <div class="eval-split-row">
+                            <div class="eval-group-pair">
+                                <label class="eval-stacked-field">الحفظ (20)
+                                    <input type="number" min="0" max="20" step="1" class="eval-input eval-hifz-input" value="${hifz20}" onchange="onEvalChange(this.closest('tr'))">
+                                </label>
+                                <label class="eval-stacked-field">المراجعة (20)
+                                    <input type="number" min="0" max="20" step="1" class="eval-input eval-murajaah-input" value="${murajaah20}" onchange="onEvalChange(this.closest('tr'))">
+                                </label>
+                            </div>
+                            <div class="eval-group-pair">
+                                <label class="eval-stacked-field">الإضافة
+                                    <input type="number" min="0" step="1" class="eval-input eval-add-input" value="${addPoints}" onchange="onEvalChange(this.closest('tr'))">
+                                </label>
+                                <label class="eval-stacked-field">الخصم
+                                    <input type="number" min="0" step="1" class="eval-input eval-sub-input" value="${subPoints}" onchange="onEvalChange(this.closest('tr'))">
+                                </label>
+                            </div>
                         </div>
                         <div class="student-eval-box">
                             <span class="rating-pill">التقييم الأسبوعي — الحفظ: ${escapeHtml(hRating)} | المراجعة: ${escapeHtml(mRating)}</span>
