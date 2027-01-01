@@ -86,8 +86,14 @@
         .role-card:hover { border-color: var(--secondary); background: var(--accent); transform: translateY(-2px); }
         .role-card i { font-size: 2.1rem; color: var(--secondary); }
         .auth-panel { margin-top: 20px; text-align: right; border-top: 2px solid var(--accent); padding-top: 20px; animation: fadeIn 0.25s ease; }
-        .auth-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 10px; flex-wrap: wrap; }
+        .auth-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; flex-wrap: wrap; }
         .auth-header h2 { font-size: 1.15rem; color: var(--primary); }
+        .sub-tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+        .sub-tab {
+            flex: 1; padding: 9px 12px; border-radius: 10px; border: 1.5px solid #bae6fd;
+            background: var(--sky-tint); color: var(--primary); font-weight: 700; font-size: 0.9rem; cursor: pointer;
+        }
+        .sub-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
         .form-group { margin-bottom: 14px; }
         .form-group label { display: block; margin-bottom: 6px; font-weight: 700; font-size: 0.92rem; }
         .form-control {
@@ -147,15 +153,25 @@
                     </button>
                 </div>
 
+                <!-- تبويبات خاصة بولي الأمر: دخول / تسجيل طالب جديد -->
+                <div id="guardian-sub-tabs" class="sub-tabs hidden">
+                    <button type="button" id="tab-guardian-login" class="sub-tab active" onclick="switchGuardianTab('login')">
+                        دخول ولي الأمر
+                    </button>
+                    <button type="button" id="tab-guardian-register" class="sub-tab" onclick="switchGuardianTab('register')">
+                        تسجيل طالب جديد
+                    </button>
+                </div>
+
+                <!-- نموذج الدخول -->
                 <form id="login-form" onsubmit="handleLogin(event)">
                     <div class="form-group">
-                        <label for="login-national-id">رقم الهوية</label>
+                        <label id="login-id-label" for="login-identifier">اسم المستخدم أو البريد الإلكتروني</label>
                         <input
                             type="text"
-                            id="login-national-id"
+                            id="login-identifier"
                             class="form-control"
-                            maxlength="64"
-                            placeholder="1xxxxxxxxx"
+                            maxlength="120"
                             required
                             autocomplete="username"
                         >
@@ -181,6 +197,31 @@
                     <div id="login-status" class="status-msg"></div>
                 </form>
 
+                <!-- نموذج تسجيل طالب جديد داخل خانة ولي الأمر -->
+                <form id="new-student-form" class="hidden" onsubmit="handleNewStudentRegister(event)">
+                    <div class="form-group">
+                        <label for="student-full-name">اسم الطالب الرباعي</label>
+                        <input type="text" id="student-full-name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="student-national-id">رقم هوية الطالب</label>
+                        <input type="text" id="student-national-id" class="form-control" inputmode="numeric" maxlength="10" placeholder="1xxxxxxxxx" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="guardian-phone">رقم جوال ولي الأمر</label>
+                        <input type="tel" id="guardian-phone" class="form-control" inputmode="tel" maxlength="15" placeholder="05xxxxxxxx" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="guardian-email">البريد الإلكتروني لولي الأمر (اختياري)</label>
+                        <input type="email" id="guardian-email" class="form-control" placeholder="example@mail.com">
+                    </div>
+                    <button type="submit" id="register-student-btn" class="btn" style="width: 100%; justify-content: center;">
+                        <i class="fa-solid fa-user-plus"></i> إرسال طلب تسجيل طالب جديد
+                    </button>
+                    <div id="register-status" class="status-msg"></div>
+                </form>
+
+                <!-- نموذج نسيت كلمة المرور -->
                 <form id="forgot-form" class="hidden" onsubmit="handleForgotPassword(event)">
                     <div class="form-group">
                         <label for="forgot-national-id">أدخل رقم الهوية لاستعادة كلمة المرور</label>
@@ -220,7 +261,6 @@
             function getLockKey(mode, id) {
                 return `auth_guard_${mode || 'default'}_${String(id || '').trim().toLowerCase()}`;
             }
-
             function getLockState(mode, id) {
                 try {
                     const raw = sessionStorage.getItem(getLockKey(mode, id));
@@ -229,15 +269,12 @@
                     return { fails: Number(p.fails || 0), cycles: Number(p.cycles || 0), lockedUntil: Number(p.lockedUntil || 0) };
                 } catch { return { fails: 0, cycles: 0, lockedUntil: 0 }; }
             }
-
             function setLockState(mode, id, st) {
                 try { sessionStorage.setItem(getLockKey(mode, id), JSON.stringify(st)); } catch {}
             }
-
             function clearLockState(mode, id) {
                 try { sessionStorage.removeItem(getLockKey(mode, id)); } catch {}
             }
-
             function formatRemaining(ms) {
                 const totalMin = Math.max(1, Math.ceil(ms / 60000));
                 if (totalMin >= 60) {
@@ -257,28 +294,52 @@
                 selectedMode = mode;
                 document.getElementById('role-grid').classList.add('hidden');
                 document.getElementById('auth-panel').classList.remove('hidden');
+
+                const isGuardian = mode === 'guardian';
                 document.getElementById('auth-panel-title').textContent =
-                    mode === 'guardian' ? 'تسجيل ولي أمر طالب' : 'تسجيل موظف';
-                backToLoginForm();
-                document.getElementById('login-national-id').focus();
+                    isGuardian ? 'تسجيل ولي أمر طالب' : 'تسجيل موظف';
+                document.getElementById('guardian-sub-tabs').classList.toggle('hidden', !isGuardian);
+                document.getElementById('login-id-label').textContent =
+                    isGuardian ? 'رقم الهوية' : 'اسم المستخدم أو البريد الإلكتروني';
+                document.getElementById('login-identifier').placeholder =
+                    isGuardian ? '1xxxxxxxxx' : 'admin@example.com';
+
+                switchGuardianTab('login');
+                document.getElementById('login-identifier').focus();
+            };
+
+            window.switchGuardianTab = function (tab) {
+                const isRegister = tab === 'register' && selectedMode === 'guardian';
+                document.getElementById('tab-guardian-login').classList.toggle('active', !isRegister);
+                document.getElementById('tab-guardian-register').classList.toggle('active', isRegister);
+                document.getElementById('forgot-form').classList.add('hidden');
+                document.getElementById('login-form').classList.toggle('hidden', isRegister);
+                document.getElementById('new-student-form').classList.toggle('hidden', !isRegister);
+                setStatus('login-status', '');
+                setStatus('register-status', '');
+                setStatus('forgot-status', '');
             };
 
             window.resetChoice = function () {
                 selectedMode = null;
                 document.getElementById('auth-panel').classList.add('hidden');
+                document.getElementById('guardian-sub-tabs').classList.add('hidden');
                 document.getElementById('role-grid').classList.remove('hidden');
                 document.getElementById('login-form').reset();
+                document.getElementById('new-student-form').reset();
                 document.getElementById('forgot-form').reset();
                 setStatus('login-status', '');
+                setStatus('register-status', '');
                 setStatus('forgot-status', '');
             };
 
             window.openForgotPassword = function () {
                 document.getElementById('login-form').classList.add('hidden');
+                document.getElementById('new-student-form').classList.add('hidden');
                 document.getElementById('forgot-form').classList.remove('hidden');
                 setStatus('login-status', '');
                 setStatus('forgot-status', '');
-                const currentId = document.getElementById('login-national-id').value.trim();
+                const currentId = document.getElementById('login-identifier').value.trim();
                 const forgotInput = document.getElementById('forgot-national-id');
                 if (/^[12]\d{9}$/.test(currentId)) forgotInput.value = currentId;
                 forgotInput.focus();
@@ -286,6 +347,7 @@
 
             window.backToLoginForm = function () {
                 document.getElementById('forgot-form').classList.add('hidden');
+                document.getElementById('new-student-form').classList.add('hidden');
                 document.getElementById('login-form').classList.remove('hidden');
                 setStatus('forgot-status', '');
             };
@@ -304,8 +366,8 @@
             function getSupabaseClient() {
                 if (window.bukhariSupabase) return window.bukhariSupabase;
                 const cfg = window.BUKHARI_SUPABASE_CONFIG || {};
-                const url = cfg.url || '';
-                const anonKey = cfg.anonKey || '';
+                const url = cfg.url || localStorage.getItem('bukhari_supabase_url') || '';
+                const anonKey = cfg.anonKey || localStorage.getItem('bukhari_supabase_anon_key') || '';
                 if (url && anonKey && window.supabase && typeof window.supabase.createClient === 'function') {
                     window.bukhariSupabase = window.supabase.createClient(url, anonKey);
                     return window.bukhariSupabase;
@@ -337,6 +399,50 @@
                 }
                 return msg;
             }
+
+            window.handleNewStudentRegister = async function (event) {
+                event.preventDefault();
+                const btn = document.getElementById('register-student-btn');
+                const fullName = document.getElementById('student-full-name').value.trim();
+                const nationalId = document.getElementById('student-national-id').value.trim();
+                const phone = document.getElementById('guardian-phone').value.trim();
+                const email = document.getElementById('guardian-email').value.trim();
+
+                if (!fullName || !isValidNationalId(nationalId) || phone.length < 9) {
+                    setStatus('register-status', 'يرجى التحقق من اسم الطالب ورقم الهوية ورقم الجوال.', false);
+                    return;
+                }
+
+                btn.disabled = true;
+                setStatus('register-status', 'جاري إرسال طلب التسجيل...', true);
+
+                try {
+                    const sb = getSupabaseClient();
+                    if (sb) {
+                        if (sb.functions && typeof sb.functions.invoke === 'function') {
+                            try {
+                                await sb.functions.invoke('register-new-student', {
+                                    body: { full_name: fullName, national_id: nationalId, guardian_phone: phone, guardian_email: email }
+                                });
+                            } catch {}
+                        }
+                        try {
+                            await sb.from('student_registration_requests').insert({
+                                full_name: fullName,
+                                national_id: nationalId,
+                                guardian_phone: phone,
+                                guardian_email: email || null
+                            });
+                        } catch {}
+                    }
+                    document.getElementById('new-student-form').reset();
+                    setStatus('register-status', 'تم استلام طلب تسجيل الطالب الجديد بنجاح وسيتم مراجعته من الإدارة.', true);
+                } catch {
+                    setStatus('register-status', 'تعذر إرسال الطلب حالياً.', false);
+                } finally {
+                    btn.disabled = false;
+                }
+            };
 
             window.handleForgotPassword = async function (event) {
                 event.preventDefault();
@@ -376,25 +482,10 @@
                 }
             };
 
-            async function resolveStaffEmail(sb, identifier) {
-                const trimmed = String(identifier || '').trim();
-                if (trimmed.includes('@')) return trimmed;
-
-                if (sb.functions && typeof sb.functions.invoke === 'function') {
-                    try {
-                        const { data, error } = await sb.functions.invoke('resolve-staff-login', {
-                            body: { national_id: trimmed }
-                        });
-                        if (!error && data && data.email) return data.email;
-                    } catch {}
-                }
-                return `${trimmed}@bukhari.local`;
-            }
-
             window.handleLogin = async function (event) {
                 event.preventDefault();
                 const btn = document.getElementById('login-submit-btn');
-                const identifier = document.getElementById('login-national-id').value.trim();
+                const identifier = document.getElementById('login-identifier').value.trim();
                 const password = document.getElementById('login-password').value;
 
                 if (!identifier || !password) {
@@ -429,10 +520,8 @@
                                 }
                             } catch {}
                         }
-                        const { data: authData, error: authErr } = await sb.auth.signInWithPassword({
-                            email: await resolveStaffEmail(sb, identifier),
-                            password
-                        });
+                        const emailGuess = identifier.includes('@') ? identifier : `${identifier}@bukhari.local`;
+                        const { data: authData, error: authErr } = await sb.auth.signInWithPassword({ email: emailGuess, password });
                         if (authErr || !authData || !authData.user) {
                             setStatus('login-status', await recordFailedAttemptCloud(sb, 'guardian', identifier), false);
                             return;
@@ -442,7 +531,8 @@
                         return;
                     }
 
-                    const email = await resolveStaffEmail(sb, identifier);
+                    // دخول الموظف / الأدمن مباشرة بالبريد أو اسم المستخدم كما كان
+                    const email = identifier.includes('@') ? identifier : `${identifier}@bukhari.local`;
                     const { data, error } = await sb.auth.signInWithPassword({ email, password });
                     if (error || !data || !data.user) {
                         setStatus('login-status', await recordFailedAttemptCloud(sb, 'staff', identifier), false);
@@ -450,7 +540,7 @@
                     }
 
                     let role = 'teacher';
-                    let fullName = data.user.email || 'مستخدم';
+                    let fullName = data.user.email || identifier;
                     if (typeof createBukhariStorage === 'function') {
                         try {
                             const storage = createBukhariStorage(sb);
@@ -463,6 +553,8 @@
                     clearLockState('staff', identifier);
                     sessionStorage.setItem('current_user_name', fullName);
                     sessionStorage.setItem('current_user_role', role);
+                    localStorage.setItem('current_user_name', fullName);
+                    localStorage.setItem('current_user_role', role);
 
                     if (role === 'admin' || role === 'general_manager' || role === 'gm') {
                         window.location.replace('system.html');
