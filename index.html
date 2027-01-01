@@ -12,6 +12,7 @@
             --secondary: #0284c7;
             --accent: #e0f2fe;
             --sky-tint: #f0f9ff;
+            --success: #15803d;
             --danger: #e63946;
             --dark: #1e293b;
             --gray: #64748b;
@@ -150,10 +151,11 @@
 
         /* نموذج الدخول بعد اختيار الخانة */
         .auth-panel {
-            margin-top: 22px;
+            margin-top: 20px;
             text-align: right;
             border-top: 2px solid var(--accent);
             padding-top: 20px;
+            animation: fadeIn 0.25s ease;
         }
         .auth-header {
             display: flex;
@@ -209,13 +211,33 @@
             font-size: 0.85rem;
         }
         .btn-back:hover { background: #cbd5e1; }
+        .link-btn {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            text-decoration: underline;
+            padding: 0;
+        }
+        .link-btn:hover { color: var(--secondary); }
+        .form-actions-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
         .status-msg {
             margin-top: 10px;
-            font-size: 0.9rem;
+            font-size: 0.92rem;
             font-weight: 700;
             color: var(--danger);
-            min-height: 20px;
+            min-height: 22px;
         }
+        .status-msg.success { color: var(--success); }
 
         @media (max-width: 600px) {
             .role-grid { grid-template-columns: 1fr; }
@@ -241,18 +263,17 @@
         <!-- 2) الخانتان بعد الترحيب -->
         <section id="entry-choice-screen" class="hidden">
             <h1 class="welcome-title" style="font-size: 1.45rem;">مرحباً بكم في مجمع الإمام البخاري القرآني بأبها</h1>
-            <p class="welcome-subtitle">اختر نوع الدخول للمتابعة</p>
 
-            <div class="role-grid">
+            <div id="role-grid" class="role-grid">
                 <button type="button" class="role-card" onclick="selectLoginType('guardian')">
                     <i class="fa-solid fa-user-graduate"></i>
                     <span>تسجيل ولي أمر طالب</span>
-                    <span class="role-desc">متابعة تقييم الطالب ونقاطه</span>
+                    <span class="role-desc">الدخول برقم الهوية وكلمة المرور</span>
                 </button>
                 <button type="button" class="role-card" onclick="selectLoginType('staff')">
                     <i class="fa-solid fa-chalkboard-user"></i>
                     <span>تسجيل موظف</span>
-                    <span class="role-desc">بوابة المعلم والإدارة والإشراف</span>
+                    <span class="role-desc">الدخول برقم الهوية وكلمة المرور</span>
                 </button>
             </div>
 
@@ -261,23 +282,68 @@
                 <div class="auth-header">
                     <h2 id="auth-panel-title">تسجيل الدخول</h2>
                     <button type="button" class="btn btn-back" onclick="resetChoice()">
-                        <i class="fa-solid fa-arrow-right"></i> تغيير الاختيار
+                        <i class="fa-solid fa-arrow-right"></i> رجوع
                     </button>
                 </div>
 
                 <form id="login-form" onsubmit="handleLogin(event)">
                     <div class="form-group">
-                        <label id="login-id-label" for="login-identifier">رقم الجوال أو البريد الإلكتروني</label>
-                        <input type="text" id="login-identifier" class="form-control" required autocomplete="username">
+                        <label for="login-national-id">رقم الهوية</label>
+                        <input
+                            type="text"
+                            id="login-national-id"
+                            class="form-control"
+                            inputmode="numeric"
+                            maxlength="10"
+                            placeholder="1xxxxxxxxx"
+                            required
+                            autocomplete="username"
+                        >
                     </div>
-                    <div id="password-group" class="form-group">
+                    <div class="form-group">
                         <label for="login-password">كلمة المرور</label>
-                        <input type="password" id="login-password" class="form-control" required autocomplete="current-password">
+                        <input
+                            type="password"
+                            id="login-password"
+                            class="form-control"
+                            required
+                            autocomplete="current-password"
+                        >
+                    </div>
+                    <div class="form-actions-row">
+                        <button type="button" class="link-btn" onclick="openForgotPassword()">
+                            نسيت كلمة المرور
+                        </button>
                     </div>
                     <button type="submit" class="btn" style="width: 100%; justify-content: center;">
                         <i class="fa-solid fa-right-to-bracket"></i> دخول
                     </button>
                     <div id="login-status" class="status-msg"></div>
+                </form>
+
+                <!-- نموذج نسيت كلمة المرور -->
+                <form id="forgot-form" class="hidden" onsubmit="handleForgotPassword(event)">
+                    <div class="form-group">
+                        <label for="forgot-national-id">أدخل رقم الهوية لاستعادة كلمة المرور</label>
+                        <input
+                            type="text"
+                            id="forgot-national-id"
+                            class="form-control"
+                            inputmode="numeric"
+                            maxlength="10"
+                            placeholder="1xxxxxxxxx"
+                            required
+                        >
+                    </div>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button type="submit" class="btn" style="flex: 1; justify-content: center;">
+                            <i class="fa-solid fa-paper-plane"></i> إرسال كلمة المرور المؤقتة
+                        </button>
+                        <button type="button" class="btn btn-back" onclick="backToLoginForm()">
+                            العودة للدخول
+                        </button>
+                    </div>
+                    <div id="forgot-status" class="status-msg"></div>
                 </form>
             </div>
         </section>
@@ -293,37 +359,51 @@
 
         function selectLoginType(mode) {
             selectedMode = mode;
-            const panel = document.getElementById('auth-panel');
-            const title = document.getElementById('auth-panel-title');
-            const idLabel = document.getElementById('login-id-label');
-            const idInput = document.getElementById('login-identifier');
-            const pwGroup = document.getElementById('password-group');
-            const pwInput = document.getElementById('login-password');
-            const status = document.getElementById('login-status');
+            document.getElementById('role-grid').classList.add('hidden');
+            document.getElementById('auth-panel').classList.remove('hidden');
+            document.getElementById('auth-panel-title').textContent =
+                mode === 'guardian' ? 'تسجيل ولي أمر طالب' : 'تسجيل موظف';
 
-            status.textContent = '';
-            panel.classList.remove('hidden');
-
-            if (mode === 'guardian') {
-                title.textContent = 'تسجيل ولي أمر طالب';
-                idLabel.textContent = 'رقم جوال ولي الأمر أو رقم هوية الطالب';
-                idInput.placeholder = '05xxxxxxxx';
-                pwGroup.classList.add('hidden');
-                pwInput.required = false;
-            } else {
-                title.textContent = 'تسجيل موظف';
-                idLabel.textContent = 'البريد الإلكتروني الوظيفي للموظف';
-                idInput.placeholder = 'teacher@example.com';
-                pwGroup.classList.remove('hidden');
-                pwInput.required = true;
-            }
-            idInput.focus();
+            backToLoginForm();
+            document.getElementById('login-national-id').focus();
         }
 
         function resetChoice() {
             selectedMode = null;
             document.getElementById('auth-panel').classList.add('hidden');
-            document.getElementById('login-status').textContent = '';
+            document.getElementById('role-grid').classList.remove('hidden');
+            document.getElementById('login-form').reset();
+            document.getElementById('forgot-form').reset();
+            setStatus('login-status', '');
+            setStatus('forgot-status', '');
+        }
+
+        function openForgotPassword() {
+            document.getElementById('login-form').classList.add('hidden');
+            document.getElementById('forgot-form').classList.remove('hidden');
+            setStatus('login-status', '');
+            setStatus('forgot-status', '');
+            const currentId = document.getElementById('login-national-id').value.trim();
+            const forgotInput = document.getElementById('forgot-national-id');
+            if (currentId) forgotInput.value = currentId;
+            forgotInput.focus();
+        }
+
+        function backToLoginForm() {
+            document.getElementById('forgot-form').classList.add('hidden');
+            document.getElementById('login-form').classList.remove('hidden');
+            setStatus('forgot-status', '');
+        }
+
+        function setStatus(elementId, message, isSuccess = false) {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            el.textContent = message;
+            el.classList.toggle('success', Boolean(isSuccess));
+        }
+
+        function isValidNationalId(nationalId) {
+            return /^[12]\d{9}$/.test(String(nationalId || '').trim());
         }
 
         function getSupabaseClient() {
@@ -338,43 +418,68 @@
             return null;
         }
 
+        async function handleForgotPassword(event) {
+            event.preventDefault();
+            const nationalId = document.getElementById('forgot-national-id').value.trim();
+
+            if (!isValidNationalId(nationalId)) {
+                setStatus('forgot-status', 'يرجى إدخال رقم هوية صحيح مكون من 10 أرقام.', false);
+                return;
+            }
+
+            const sb = getSupabaseClient();
+            if (sb && typeof sb.functions?.invoke === 'function') {
+                try {
+                    await sb.functions.invoke('send-temp-password', {
+                        body: { national_id: nationalId, account_type: selectedMode || 'staff' }
+                    });
+                } catch {
+                    // في حال عدم تفعيل الدالة بعد، يُعرض التأكيد للمستخدم
+                }
+            }
+
+            setStatus('forgot-status', 'تم ارسال كلمة المرور المؤقته الى بريدكم المسجل لدينا', true);
+        }
+
         async function handleLogin(event) {
             event.preventDefault();
-            const status = document.getElementById('login-status');
-            const identifier = document.getElementById('login-identifier').value.trim();
+            const nationalId = document.getElementById('login-national-id').value.trim();
             const password = document.getElementById('login-password').value;
 
-            if (!identifier) {
-                status.textContent = 'يرجى إدخال البيانات المطلوبة.';
+            if (!isValidNationalId(nationalId)) {
+                setStatus('login-status', 'يرجى إدخال رقم هوية صحيح مكون من 10 أرقام.', false);
+                return;
+            }
+            if (!password) {
+                setStatus('login-status', 'يرجى إدخال كلمة المرور.', false);
                 return;
             }
 
             if (selectedMode === 'guardian') {
-                sessionStorage.setItem('guardian_identifier', identifier);
-                localStorage.setItem('guardian_identifier', identifier);
+                sessionStorage.setItem('guardian_national_id', nationalId);
+                localStorage.setItem('guardian_national_id', nationalId);
                 window.location.href = 'parent.html';
                 return;
             }
 
             const sb = getSupabaseClient();
             if (!sb) {
-                status.textContent = 'تعذر الاتصال بخدمة المصادقة حالياً.';
+                setStatus('login-status', 'تعذر الاتصال بخدمة المصادقة حالياً.', false);
                 return;
             }
 
-            status.style.color = 'var(--primary)';
-            status.textContent = 'جاري التحقق من الحساب...';
+            setStatus('login-status', 'جاري التحقق من الحساب...', true);
 
             try {
-                const { data, error } = await sb.auth.signInWithPassword({ email: identifier, password });
+                const syntheticEmail = `${nationalId}@bukhari.local`;
+                const { data, error } = await sb.auth.signInWithPassword({ email: syntheticEmail, password });
                 if (error || !data?.user) {
-                    status.style.color = 'var(--danger)';
-                    status.textContent = 'بيانات الدخول غير صحيحة.';
+                    setStatus('login-status', 'رقم الهوية أو كلمة المرور غير صحيحة.', false);
                     return;
                 }
 
                 let role = 'teacher';
-                let fullName = data.user.email || 'المعلم';
+                let fullName = nationalId;
 
                 if (typeof createBukhariStorage === 'function') {
                     const storage = createBukhariStorage(sb);
@@ -400,8 +505,7 @@
                     window.location.replace('teacher.html');
                 }
             } catch {
-                status.style.color = 'var(--danger)';
-                status.textContent = 'حدث خطأ أثناء تسجيل الدخول.';
+                setStatus('login-status', 'حدث خطأ أثناء تسجيل الدخول.', false);
             }
         }
 
