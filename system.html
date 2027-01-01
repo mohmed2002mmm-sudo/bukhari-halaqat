@@ -3,1723 +3,1005 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>النظام الإداري الشامل - مجمع الإمام البخاري القرآني بأبها</title>
+    <title>لوحة المدير العام - مجمع الإمام البخاري القرآني بأبها</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --primary: #1b4332;
-            --secondary: #2d6a4f;
-            --accent: #d8f3dc;
-            --warning: #ffb703;
+            --primary: #0369a1;
+            --secondary: #0284c7;
+            --accent: #e0f2fe;
+            --sky-tint: #f0f9ff;
+            --success: #15803d;
             --danger: #e63946;
-            --light: #f8f9fa;
-            --dark: #212529;
-            --gray: #6c757d;
+            --warning: #b45309;
+            --dark: #1e293b;
+            --gray: #64748b;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
-        html, body {
-            width: 100%;
-            max-width: 100%;
+        body {
+            background: linear-gradient(135deg, #bae6fd 0%, #e0f2fe 55%, #f0f9ff 100%);
+            color: var(--dark);
+            min-height: 100vh;
+            padding: 18px;
             overflow-x: hidden;
+            position: relative;
         }
-        body { background-color: #f0f2f5; color: var(--dark); min-height: 100vh; display: flex; flex-direction: column; }
-
-        header {
-            background-color: var(--primary);
-            color: white;
-            padding: 15px 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            width: 100%;
-            max-width: 100%;
-        }
-        .logo-area h1 { font-size: 1.3rem; display: flex; align-items: center; gap: 10px; }
-        .user-panel { display: flex; align-items: center; gap: 15px; }
-
-        .container { max-width: 1200px; margin: 25px auto; padding: 0 15px; flex: 1; width: 100%; }
-
-        .btn {
-            background-color: var(--secondary);
-            color: white;
-            border: none;
-            padding: 8px 14px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: 700;
-            font-size: 0.9rem;
-            transition: 0.2s;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            max-width: 100%;
-        }
-        .btn:hover:not(:disabled) { opacity: 0.9; transform: translateY(-1px); }
-        .btn:disabled { opacity: 0.65; cursor: not-allowed; }
-        .btn-danger { background-color: var(--danger); }
-        .btn-warning { background-color: var(--warning); color: #000; }
-        .btn-info { background-color: #0077b6; color: white; }
-        .btn-success { background-color: #2a9d8f; color: white; }
-        .btn-disabled { background-color: #adb5bd !important; cursor: not-allowed !important; pointer-events: none; opacity: 0.55; }
-
-        .card {
-            background: white;
-            border-radius: 14px;
-            padding: 22px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-            margin-bottom: 20px;
-            width: 100%;
-            max-width: 100%;
-            overflow-x: hidden;
-        }
-        .card h3 {
-            color: var(--primary);
-            margin-bottom: 15px;
-            border-bottom: 2px solid var(--accent);
-            padding-bottom: 10px;
-            font-size: 1.15rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-        .card-header-flex {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 15px;
-            border-bottom: 2px solid var(--accent);
-            padding-bottom: 10px;
-        }
-        .card-header-flex h3 {
-            margin-bottom: 0;
-            border-bottom: none;
-            padding-bottom: 0;
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: url('لوقو البخاري.jpeg');
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: min(460px, 75vw);
+            opacity: 0.08;
+            pointer-events: none;
+            z-index: 0;
         }
 
-        .form-group { margin-bottom: 15px; text-align: right; width: 100%; min-width: 0; }
-        .form-group label { display: block; margin-bottom: 6px; font-weight: 600; color: var(--dark); font-size: 0.95rem; }
-        .form-control {
-            width: 100%;
-            max-width: 100%;
-            min-width: 0;
-            padding: 10px 14px;
-            border: 2px solid #e9ecef;
-            border-radius: 8px;
-            font-size: 0.95rem;
-        }
-        .form-control:focus { border-color: var(--secondary); outline: none; }
-
-        .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; width: 100%; }
-        .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; width: 100%; }
-        @media(max-width: 768px) { .grid-2, .grid-3 { grid-template-columns: minmax(0, 1fr); } }
-
-        .stats-box {
-            background: var(--accent);
-            color: var(--primary);
-            padding: 15px;
-            border-radius: 10px;
-            text-align: center;
-            font-weight: 700;
-            font-size: 1.05rem;
-            margin-bottom: 15px;
-            width: 100%;
-            max-width: 100%;
-            word-wrap: break-word;
-            overflow-wrap: break-word;
-        }
-
-        .table-wrap {
-            width: 100%;
-            max-width: 100%;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        .data-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-        .data-table th, .data-table td { padding: 12px; text-align: right; border-bottom: 1px solid #dee2e6; font-size: 0.9rem; }
-        .data-table th { background-color: #f1f3f5; color: var(--primary); }
-
-        .badge { padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; display: inline-block; }
-        .badge-yellow { background-color: var(--warning); color: #000; }
-        .badge-green { background-color: var(--secondary); color: white; }
-        .badge-gray { background-color: var(--gray); color: white; }
-        .badge-red { background-color: var(--danger); color: white; }
-
-        .view-section { display: none; width: 100%; max-width: 100%; }
-
-        .logo-area,
-        .user-panel,
         .container {
-            box-sizing: border-box;
-            max-width: 100%;
+            width: 100%;
+            max-width: 1180px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
         }
 
-        @media (max-width: 768px) {
-            header {
-                display: flex;
-                flex-wrap: wrap;
-                align-items: center;
-                justify-content: space-between;
-                gap: 10px;
-                padding: 12px 14px;
-            }
+        /* الهيدر */
+        .header {
+            background: #ffffff;
+            border: 1px solid #bae6fd;
+            border-radius: 20px;
+            padding: 16px 20px;
+            box-shadow: 0 12px 30px rgba(3, 105, 161, 0.12);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+        .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+        .brand img {
+            width: 60px; height: 60px; border-radius: 15px;
+            object-fit: cover; border: 2px solid var(--accent); background: #fff; flex-shrink: 0;
+        }
+        .brand h1 { font-size: clamp(1.05rem, 2.5vw, 1.35rem); font-weight: 900; color: var(--primary); }
+        .brand p { font-size: 0.85rem; color: var(--gray); font-weight: 600; }
+        .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
-            .logo-area {
-                width: 100%;
-            }
+        /* الأزرار */
+        .btn {
+            background: var(--primary); color: #fff; border: none;
+            padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 0.9rem;
+            cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
+            text-decoration: none; transition: 0.2s; white-space: nowrap;
+        }
+        .btn:hover:not(:disabled) { background: var(--secondary); }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+        .btn-outline { background: var(--sky-tint); color: var(--primary); border: 1.5px solid #bae6fd; }
+        .btn-outline:hover:not(:disabled) { background: var(--accent); }
+        .btn-success { background: var(--success); }
+        .btn-danger { background: var(--danger); }
+        .btn-warning { background: var(--warning); }
+        .btn-sm { padding: 6px 12px; font-size: 0.82rem; }
 
-            .logo-area h1 {
-                font-size: 1rem;
-                line-height: 1.45;
-                display: flex;
-                align-items: center;
-                gap: 8px;
-                flex-wrap: wrap;
-                word-break: break-word;
-            }
+        /* الإحصاءات */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        .stat-card {
+            background: #fff; border: 1px solid #bae6fd; border-radius: 16px;
+            padding: 16px; box-shadow: 0 8px 20px rgba(3, 105, 161, 0.08);
+        }
+        .stat-card .label { font-size: 0.85rem; color: var(--gray); font-weight: 700; }
+        .stat-card .value { font-size: 1.65rem; font-weight: 900; color: var(--primary); margin-top: 4px; }
 
-            .header-logo-img {
-                width: 34px;
-                height: 34px;
-                flex-shrink: 0;
-                object-fit: contain;
-            }
+        /* شريط الحالة العام */
+        .status-banner {
+            background: #fff; border: 1px solid #bae6fd; border-radius: 12px;
+            padding: 10px 14px; margin-bottom: 16px; font-size: 0.9rem; font-weight: 700;
+            color: var(--primary); display: none;
+        }
+        .status-banner.show { display: block; }
+        .status-banner.error { color: var(--danger); border-color: #fecaca; background: #fef2f2; }
+        .status-banner.success { color: var(--success); border-color: #bbf7d0; background: #f0fdf4; }
 
-            .user-panel {
-                width: 100%;
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                gap: 8px;
-                flex-wrap: wrap;
-            }
+        /* الأقسام المنسدلة (Accordion) */
+        .accordion-item {
+            background: #fff;
+            border: 1px solid #bae6fd;
+            border-radius: 18px;
+            box-shadow: 0 10px 24px rgba(3, 105, 161, 0.09);
+            margin-bottom: 14px;
+            overflow: hidden;
+        }
+        .accordion-header {
+            width: 100%;
+            background: #fff;
+            border: none;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            text-align: right;
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--primary);
+            transition: 0.2s;
+        }
+        .accordion-header:hover { background: var(--sky-tint); }
+        .accordion-title { display: flex; align-items: center; gap: 10px; }
+        .accordion-arrow { transition: transform 0.25s ease; color: var(--secondary); }
+        .accordion-item.open .accordion-arrow { transform: rotate(180deg); }
+        .accordion-body {
+            display: none;
+            padding: 0 20px 20px;
+            border-top: 1px solid var(--accent);
+            animation: fadeIn 0.25s ease;
+        }
+        .accordion-item.open .accordion-body { display: block; padding-top: 18px; }
 
-            .container {
-                width: 100%;
-                max-width: 100%;
-                padding: 12px;
-                margin: 12px auto;
-            }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
 
-            .card {
-                padding: 14px;
-            }
+        /* النماذج */
+        .form-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+        .form-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+        .form-group { margin-bottom: 12px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 700; font-size: 0.88rem; }
+        .form-control {
+            width: 100%; padding: 10px 12px; border: 2px solid #cbd5e1;
+            border-radius: 10px; background: var(--sky-tint); font-size: 0.92rem;
+        }
+        .form-control:focus { outline: none; border-color: var(--secondary); background: #fff; }
+        .hidden { display: none !important; }
 
-            .stats-box {
-                padding: 12px;
-                font-size: 0.92rem;
-            }
+        /* الجداول */
+        .table-wrap { width: 100%; overflow-x: auto; border-radius: 12px; border: 1px solid #e2e8f0; }
+        table { width: 100%; border-collapse: collapse; min-width: 680px; }
+        th, td {
+            padding: 11px 10px; border-bottom: 1px solid #e2e8f0;
+            text-align: right; font-size: 0.88rem; vertical-align: middle;
+        }
+        th { background: var(--sky-tint); color: var(--primary); font-weight: 800; white-space: nowrap; }
 
-            .data-table th, .data-table td {
-                padding: 8px 10px;
-                font-size: 0.85rem;
-            }
+        /* الشارات */
+        .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; white-space: nowrap; }
+        .badge-pending { background: #fef3c7; color: var(--warning); }
+        .badge-approved { background: #dcfce7; color: var(--success); }
+        .badge-rejected { background: #fee2e2; color: var(--danger); }
+        .badge-not-started { background: var(--accent); color: var(--primary); }
+
+        /* تقويم الإجازة المطولة (الخميس والجمعة والسبت شفافين) */
+        .holiday-box {
+            background: var(--sky-tint); border: 1.5px solid #bae6fd;
+            border-radius: 14px; padding: 16px; margin-bottom: 14px;
+        }
+        .holiday-box h3 { font-size: 1rem; color: var(--primary); margin-bottom: 10px; }
+        .calendar-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 10px; gap: 8px;
+        }
+        .calendar-grid {
+            display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 6px; text-align: center;
+        }
+        .cal-day-name { font-size: 0.78rem; font-weight: 800; color: var(--primary); padding: 6px 2px; }
+        .cal-day-name.weekend-name { opacity: 0.45; }
+        .cal-cell {
+            padding: 8px 4px; border-radius: 9px; font-size: 0.85rem; font-weight: 700;
+            background: #fff; border: 1px solid #cbd5e1; cursor: pointer;
+            transition: 0.15s; user-select: none;
+        }
+        .cal-cell:hover:not(.empty) { border-color: var(--secondary); background: var(--accent); }
+        .cal-cell.empty { background: transparent; border-color: transparent; cursor: default; }
+        /* أيام الخميس(4) والجمعة(5) والسبت(6) شفافة */
+        .cal-cell.weekend-transparent { opacity: 0.35; background: #f8fafc; }
+        .cal-cell.selected { background: var(--primary) !important; color: #fff !important; opacity: 1 !important; border-color: var(--primary); }
+        .cal-cell.in-range { background: #bae6fd !important; color: var(--primary) !important; opacity: 1 !important; }
+
+        .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 14px; }
+        .inline-msg { margin-top: 8px; font-size: 0.88rem; font-weight: 700; color: var(--primary); }
+        .inline-msg.success { color: var(--success); }
+        .inline-msg.error { color: var(--danger); }
+
+        @media (max-width: 700px) {
+            body { padding: 12px; }
+            .form-grid-2, .form-grid-3 { grid-template-columns: 1fr; }
+            .header { padding: 14px; }
+            .accordion-header { padding: 14px 16px; font-size: 0.98rem; }
+            .accordion-body { padding: 0 14px 16px; }
+            .accordion-item.open .accordion-body { padding-top: 14px; }
         }
     </style>
 
-<!-- تحميل مكتبة Supabase والملف السحابي -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
-<script src="storage.js"></script>
+    <!-- إيقاف سجل الأخطاء نهائياً -->
+    <script>
+        (function () {
+            const noop = function () {};
+            if (window.console) {
+                console.log = noop;
+                console.info = noop;
+                console.warn = noop;
+                console.error = noop;
+                console.debug = noop;
+            }
+            window.onerror = function () { return true; };
+            window.addEventListener('unhandledrejection', function (e) {
+                if (e && typeof e.preventDefault === 'function') e.preventDefault();
+            });
+        })();
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="storage.js"></script>
 </head>
 <body>
-
-    <header>
-        <div class="logo-area">
-            <h1><i class="fa-solid fa-mosque"></i> مجمع الإمام البخاري - النظام الإداري</h1>
-        </div>
-        <div class="user-panel">
-            <span id="header-user-name" style="font-weight: 700;">جاري التحقق...</span>
-            <button type="button" class="btn btn-danger" style="padding: 6px 12px; font-size: 0.85rem;" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> خروج</button>
-        </div>
-    </header>
-
     <div class="container">
-
-        <div id="section-manager" class="view-section">
-            <!-- نسب الحضور والغياب اليومية للطلاب والمعلمين والموظفين -->
-            <div class="grid-2">
-                <div class="stats-box" id="students-attendance-box">نسبة حضور الطلاب اليوم: 0% | نسبة غياب الطلاب اليوم: 0%</div>
-                <div class="stats-box" id="employees-attendance-box">نسبة حضور المعلمين والموظفين اليوم: 0% | حضور: 0 | غياب: 0</div>
-            </div>
-
-            <!-- تسجيل الحضور والانصراف للمدير العام / الأدمن -->
-            <div class="card">
-                <h3><i class="fa-solid fa-fingerprint"></i> تسجيل الحضور والانصراف للمدير العام</h3>
-                <div style="display: flex; gap: 15px; align-items: center; flex-wrap: wrap;">
-                    <button type="button" id="manager-start-btn" class="btn" onclick="markManagerShift('start')">
-                        <i class="fa-solid fa-clock"></i> تسجيل بداية الدوام
-                    </button>
-                    <span id="manager-start-time" style="font-weight: 700; color: var(--secondary);"></span>
-
-                    <button type="button" id="manager-end-btn" class="btn btn-warning" onclick="markManagerShift('end')">
-                        <i class="fa-solid fa-flag-checkered"></i> تسجيل نهاية الدوام
-                    </button>
-                    <span id="manager-end-time" style="font-weight: 700; color: var(--danger);"></span>
+        <header class="header">
+            <div class="brand">
+                <img src="لوقو البخاري.jpeg" alt="لوقو مجمع الإمام البخاري">
+                <div>
+                    <h1>لوحة المدير العام — مجمع الإمام البخاري القرآني بأبها</h1>
+                    <p id="manager-subtitle">الإدارة العامة للنظام</p>
                 </div>
             </div>
+            <div class="header-actions">
+                <a href="teacher.html" class="btn btn-outline"><i class="fa-solid fa-chalkboard-user"></i> المعلمين</a>
+                <a href="admin.html" class="btn btn-outline"><i class="fa-solid fa-user-shield"></i> الإشراف</a>
+                <button type="button" class="btn btn-danger" onclick="logoutManager()">
+                    <i class="fa-solid fa-right-from-bracket"></i> خروج
+                </button>
+            </div>
+        </header>
 
-            <!-- عدد مرات حضور وغياب الموظفين والمعلمين ونسبتهم -->
-            <div class="card">
-                <div class="card-header-flex">
-                    <h3><i class="fa-solid fa-user-check"></i> عدد حضور وغياب الموظفين والمعلمين ونسبتهم</h3>
-                    <button type="button" class="btn btn-warning" onclick="startNewMonthForStaff()">
-                        <i class="fa-solid fa-calendar-plus"></i> بداية شهر جديد
+        <div id="global-status" class="status-banner"></div>
+
+        <!-- الإحصاءات العامة (بدون المدير العام والأدمن في حضور/غياب الموظفين) -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="label">حضور الموظفين اليوم</div>
+                <div class="value" id="stat-staff-present">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">غياب / لم يبدأ الدوام</div>
+                <div class="value" id="stat-staff-absent">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">إجمالي الطلاب</div>
+                <div class="value" id="stat-students-count">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">طلبات التسجيل الجديدة</div>
+                <div class="value" id="stat-pending-requests">0</div>
+            </div>
+        </section>
+
+        <!-- 1) البحث عن بيانات طالب + التصدير إلى Google Sheets -->
+        <section class="accordion-item" id="sec-search">
+            <button type="button" class="accordion-header" onclick="toggleAccordion('sec-search')">
+                <span class="accordion-title"><i class="fa-solid fa-magnifying-glass"></i> البحث عن بيانات طالب وتصدير البيانات (Google Sheets)</span>
+                <i class="fa-solid fa-chevron-down accordion-arrow"></i>
+            </button>
+            <div class="accordion-body">
+                <div class="toolbar">
+                    <div style="flex: 2; min-width: 200px;">
+                        <label style="display:block;font-size:0.85rem;font-weight:700;margin-bottom:5px;">بحث بالاسم أو الهوية أو الجوال</label>
+                        <input type="text" id="search-student-input" class="form-control" oninput="filterStudentsTable()">
+                    </div>
+                    <div style="flex: 1; min-width: 170px;">
+                        <label style="display:block;font-size:0.85rem;font-weight:700;margin-bottom:5px;">تصفية حسب الحلقة</label>
+                        <select id="export-circle-select" class="form-control" onchange="filterStudentsTable()">
+                            <option value="all">جميع الحلقات</option>
+                        </select>
+                    </div>
+                    <button type="button" class="btn btn-success" onclick="exportStudentsToSheet('circle')">
+                        <i class="fa-solid fa-file-excel"></i> تصدير الحلقة
+                    </button>
+                    <button type="button" class="btn" onclick="exportStudentsToSheet('all')">
+                        <i class="fa-solid fa-table"></i> تصدير كل المجمع
                     </button>
                 </div>
                 <div class="table-wrap">
-                    <table class="data-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>اسم الطالب</th>
+                                <th>الهوية / الإقامة</th>
+                                <th>جوال ولي الأمر</th>
+                                <th>الحلقة</th>
+                                <th>المرحلة</th>
+                                <th>الجنسية</th>
+                                <th>الحالة النفسية</th>
+                                <th>الحالة الصحية</th>
+                            </tr>
+                        </thead>
+                        <tbody id="students-search-tbody">
+                            <tr><td colspan="8" style="text-align:center;">لا توجد بيانات معروضة حالياً.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2) إضافة طالب جديد -->
+        <section class="accordion-item" id="sec-add-student">
+            <button type="button" class="accordion-header" onclick="toggleAccordion('sec-add-student')">
+                <span class="accordion-title"><i class="fa-solid fa-user-plus"></i> إضافة طالب جديد</span>
+                <i class="fa-solid fa-chevron-down accordion-arrow"></i>
+            </button>
+            <div class="accordion-body">
+                <form id="manager-add-student-form" onsubmit="handleManagerAddStudent(event)">
+                    <div class="form-grid-3">
+                        <div class="form-group">
+                            <label for="ms-full-name">اسم الطالب</label>
+                            <input type="text" id="ms-full-name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ms-id-number">رقم الهوية / الإقامة</label>
+                            <input type="text" id="ms-id-number" class="form-control" inputmode="numeric" maxlength="10" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ms-guardian-phone">رقم ولي أمر الطالب</label>
+                            <input type="tel" id="ms-guardian-phone" class="form-control" inputmode="tel" maxlength="15" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ms-nationality">الجنسية</label>
+                            <input type="text" id="ms-nationality" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ms-grade">المرحلة الدراسية</label>
+                            <input type="text" id="ms-grade" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ms-birth-date">تاريخ الميلاد</label>
+                            <input type="date" id="ms-birth-date" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ms-circle-name">اسم الحلقة المنضم إليها الطالب</label>
+                            <input type="text" id="ms-circle-name" class="form-control" list="circles-datalist" required>
+                            <datalist id="circles-datalist"></datalist>
+                        </div>
+                        <div class="form-group">
+                            <label for="ms-family-status">حالة الطالب الأسرية</label>
+                            <input type="text" id="ms-family-status" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ms-email">البريد الإلكتروني</label>
+                            <input type="email" id="ms-email" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="ms-psych-status">حالة الطالب النفسية</label>
+                            <select id="ms-psych-status" class="form-control" onchange="toggleOther('psych')" required>
+                                <option value="">اختر...</option>
+                                <option value="سليم">سليم</option>
+                                <option value="أخرى">أخرى</option>
+                            </select>
+                            <input type="text" id="ms-psych-other" class="form-control hidden" style="margin-top:8px;">
+                        </div>
+                        <div class="form-group">
+                            <label for="ms-health-status">حالة الطالب الصحية</label>
+                            <select id="ms-health-status" class="form-control" onchange="toggleOther('health')" required>
+                                <option value="">اختر...</option>
+                                <option value="سليم">سليم</option>
+                                <option value="أخرى">أخرى</option>
+                            </select>
+                            <input type="text" id="ms-health-other" class="form-control hidden" style="margin-top:8px;">
+                        </div>
+                    </div>
+
+                    <button type="submit" id="ms-submit-btn" class="btn">
+                        <i class="fa-solid fa-plus"></i> حفظ وإضافة الطالب للحلقة
+                    </button>
+                    <div id="ms-status" class="inline-msg"></div>
+                </form>
+            </div>
+        </section>
+
+        <!-- 3) الإجازة (يومية + مطولة) -->
+        <section class="accordion-item" id="sec-holidays">
+            <button type="button" class="accordion-header" onclick="toggleAccordion('sec-holidays')">
+                <span class="accordion-title"><i class="fa-solid fa-calendar-xmark"></i> الإجازة</span>
+                <i class="fa-solid fa-chevron-down accordion-arrow"></i>
+            </button>
+            <div class="accordion-body">
+                <!-- إجازة يومية للكل -->
+                <div class="holiday-box">
+                    <h3><i class="fa-solid fa-sun"></i> إجازة يومية للكل</h3>
+                    <p style="font-size:0.88rem;color:var(--gray);margin-bottom:10px;">
+                        عند تفعيلها اليوم، لا يتم تسجيل حضور أو غياب للمعلمين والطلاب بتاريخ اليوم.
+                    </p>
+                    <button type="button" class="btn btn-warning" onclick="setDailyHolidayToday()">
+                        <i class="fa-solid fa-calendar-check"></i> اليوم إجازة (<span id="today-date-label"></span>)
+                    </button>
+                    <div id="daily-holiday-msg" class="inline-msg"></div>
+                </div>
+
+                <!-- إجازة مطولة -->
+                <div class="holiday-box">
+                    <h3><i class="fa-solid fa-calendar-days"></i> إجازة مطولة (تبدأ وتنتهي)</h3>
+                    <div class="form-grid-2" style="margin-bottom:12px;">
+                        <div class="form-group">
+                            <label>تاريخ البداية</label>
+                            <input type="date" id="long-holiday-start" class="form-control" onchange="renderHolidayCalendar()">
+                        </div>
+                        <div class="form-group">
+                            <label>تاريخ النهاية</label>
+                            <input type="date" id="long-holiday-end" class="form-control" onchange="renderHolidayCalendar()">
+                        </div>
+                    </div>
+
+                    <div class="calendar-header">
+                        <button type="button" class="btn btn-outline btn-sm" onclick="changeCalMonth(-1)">الشهر السابق</button>
+                        <strong id="cal-month-title" style="color:var(--primary);"></strong>
+                        <button type="button" class="btn btn-outline btn-sm" onclick="changeCalMonth(1)">الشهر التالي</button>
+                    </div>
+                    <div class="calendar-grid" id="holiday-calendar-grid"></div>
+
+                    <div style="margin-top:12px;">
+                        <button type="button" class="btn" onclick="saveLongHoliday()">
+                            <i class="fa-solid fa-floppy-disk"></i> اعتماد الإجازة المطولة
+                        </button>
+                    </div>
+                    <div id="long-holiday-msg" class="inline-msg"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4) حضور وغياب الموظفين (بدون المدير العام والأدمن + قاعدة قبل 6 مساءً) -->
+        <section class="accordion-item" id="sec-staff-attendance">
+            <button type="button" class="accordion-header" onclick="toggleAccordion('sec-staff-attendance')">
+                <span class="accordion-title"><i class="fa-solid fa-clipboard-user"></i> حضور وغياب الموظفين</span>
+                <i class="fa-solid fa-chevron-down accordion-arrow"></i>
+            </button>
+            <div class="accordion-body">
+                <div class="table-wrap">
+                    <table>
                         <thead>
                             <tr>
                                 <th>اسم الموظف / المعلم</th>
                                 <th>الدور</th>
-                                <th>عدد مرات الحضور</th>
-                                <th>عدد مرات الغياب</th>
-                                <th>نسبة الحضور</th>
+                                <th>وقت الحضور</th>
+                                <th>الحالة</th>
                             </tr>
                         </thead>
-                        <tbody id="employees-attendance-counts-body">
-                            <tr><td colspan="5" style="text-align: center; color: var(--gray);">لا توجد بيانات حضور أو غياب حالياً.</td></tr>
+                        <tbody id="staff-attendance-tbody">
+                            <tr><td colspan="4" style="text-align:center;">جاري التحميل...</td></tr>
                         </tbody>
                     </table>
                 </div>
             </div>
+        </section>
 
-            <!-- التميز الأسبوعي: الحلقة المثالية وفارس الحلقات والتجويد -->
-            <div class="card">
-                <h3><i class="fa-solid fa-award"></i> التميز الأسبوعي (الحلقة المثالية - فارس الحلقات - التجويد)</h3>
-                <div class="grid-3">
-                    <div class="stats-box" id="weekly-ideal-halaqa-box">الحلقة المثالية: لم تحدد بعد</div>
-                    <div class="stats-box" id="weekly-knight-box">فارس الحلقات: لم يحدد بعد</div>
-                    <div class="stats-box" id="weekly-tajweed-box">حلقة التجويد: لم تحدد بعد</div>
-                </div>
+        <!-- 5) المرحلية -->
+        <section class="accordion-item" id="sec-stages">
+            <button type="button" class="accordion-header" onclick="toggleAccordion('sec-stages')">
+                <span class="accordion-title"><i class="fa-solid fa-layer-group"></i> المرحلية</span>
+                <i class="fa-solid fa-chevron-down accordion-arrow"></i>
+            </button>
+            <div class="accordion-body">
+                <p style="font-size:0.9rem;color:var(--gray);margin-bottom:12px;">
+                    متابعة توزيع الطلاب حسب المرحلة الدراسية في المجمع.
+                </p>
                 <div class="table-wrap">
-                    <table class="data-table">
+                    <table>
                         <thead>
                             <tr>
-                                <th>الفئة</th>
-                                <th>الحلقة</th>
-                                <th>الطالب</th>
-                                <th>التاريخ</th>
+                                <th>المرحلة الدراسية</th>
+                                <th>عدد الطلاب</th>
                             </tr>
                         </thead>
-                        <tbody id="weekly-selections-manager-body">
-                            <tr><td colspan="4" style="text-align: center; color: var(--gray);">لا توجد اختيارات أسبوعية مسجلة حالياً.</td></tr>
+                        <tbody id="stages-tbody">
+                            <tr><td colspan="2" style="text-align:center;">جاري التحميل...</td></tr>
                         </tbody>
                     </table>
                 </div>
             </div>
+        </section>
 
-            <!-- الرسائل المرسلة من المعلمين والرد عليها وحذفها -->
-            <div class="card">
-                <h3><i class="fa-solid fa-envelope-open-text"></i> الرسائل المرسلة من المعلمين</h3>
+        <!-- 6) طلبات تسجيل الطلاب الجدد -->
+        <section class="accordion-item" id="sec-requests">
+            <button type="button" class="accordion-header" onclick="toggleAccordion('sec-requests')">
+                <span class="accordion-title"><i class="fa-solid fa-inbox"></i> طلبات تسجيل الطلاب الجدد</span>
+                <i class="fa-solid fa-chevron-down accordion-arrow"></i>
+            </button>
+            <div class="accordion-body">
                 <div class="table-wrap">
-                    <table class="data-table">
+                    <table>
                         <thead>
                             <tr>
-                                <th>اسم المعلم</th>
-                                <th>نص الرسالة</th>
-                                <th>الوقت / التاريخ</th>
-                                <th>الإجراءات</th>
+                                <th>اسم الطالب</th>
+                                <th>الهوية / الإقامة</th>
+                                <th>جوال ولي الأمر</th>
+                                <th>المرحلة</th>
+                                <th>الحالة</th>
+                                <th>الإجراء</th>
                             </tr>
                         </thead>
-                        <tbody id="teachers-messages-manager-body">
-                            <tr><td colspan="4" style="text-align: center; color: var(--gray);">لا توجد رسائل مرسلة من المعلمين حالياً.</td></tr>
+                        <tbody id="requests-tbody">
+                            <tr><td colspan="6" style="text-align:center;">جاري التحميل...</td></tr>
                         </tbody>
                     </table>
                 </div>
             </div>
-
-            <!-- جدول إدارة الموظفين والمعلمين وتعديل بياناتهم -->
-            <div class="card">
-                <h3><i class="fa-solid fa-users-gear"></i> إدارة الموظفين والمعلمين (إضافة وتعديل)</h3>
-                <div class="grid-2">
-                    <div class="form-group">
-                        <label>الاسم الشخصي للموظف / المعلم</label>
-                        <input type="text" id="emp-fullname" class="form-control" placeholder="الاسم الكامل">
-                    </div>
-                    <div class="form-group">
-                        <label>اسم المستخدم / المعرف الوظيفي (للدخول)</label>
-                        <input type="text" id="emp-username" class="form-control" placeholder="مثال: TCH01 أو ADM01">
-                    </div>
-                </div>
-                <div class="grid-2">
-                    <div class="form-group">
-                        <label>كلمة المرور</label>
-                        <input type="password" id="emp-password" class="form-control" placeholder="كلمة المرور (6 أحرف فأكثر)">
-                    </div>
-                    <div class="form-group">
-                        <label>الصلاحية / الدور</label>
-                        <select id="emp-role" class="form-control">
-                            <option value="معلم">معلم</option>
-                            <option value="إداري">إداري</option>
-                            <option value="مشرف حلقة">مشرف حلقة</option>
-                            <option value="مدير عام">مدير عام</option>
-                        </select>
-                    </div>
-                </div>
-                <button type="button" class="btn" onclick="addNewEmployee()"><i class="fa-solid fa-user-plus"></i> حفظ وإتاحة الدخول للموظف</button>
-
-                <hr style="margin: 20px 0; border: 0; border-top: 1px solid #dee2e6;">
-
-                <h4 style="color: var(--primary); margin-bottom: 10px; font-size: 1rem;">قائمة الموظفين المسجلين في النظام:</h4>
-                <div class="table-wrap">
-                    <table class="data-table">
-                        <thead>
-                            <tr>
-                                <th>الاسم الشخصي</th>
-                                <th>اسم المستخدم</th>
-                                <th>كلمة المرور</th>
-                                <th>الحالة / الدور</th>
-                                <th>الإجراءات</th>
-                            </tr>
-                        </thead>
-                        <tbody id="employees-table-body"></tbody>
-                    </table>
-                </div>
-            </div>
-
-            <!-- إدارة حلقات المجمع وإضافة وتعديل بياناتها وربطها بالشيخ -->
-            <div class="card">
-                <h3><i class="fa-solid fa-building-columns"></i> إدارة حلقات المجمع (إضافة وتعديل وربط بالشيخ)</h3>
-                <div class="grid-2">
-                    <div class="form-group">
-                        <label>اسم الحلقة الجديدة</label>
-                        <input type="text" id="ring-name-input" class="form-control" placeholder="مثال: حلقة الإمام عاصم">
-                    </div>
-                    <div class="form-group">
-                        <label>الشيخ / المعلم المسؤول (اختر معلم أو اكتب معرّفه الوظيفي)</label>
-                        <input type="text" id="ring-teacher-input" list="teachers-datalist" class="form-control" placeholder="مثال: TCH01 أو اسم الشيخ">
-                        <datalist id="teachers-datalist"></datalist>
-                    </div>
-                </div>
-                <button type="button" class="btn" onclick="addNewRing()"><i class="fa-solid fa-plus"></i> إضافة الحلقة وربطها بالشيخ</button>
-
-                <hr style="margin: 20px 0; border: 0; border-top: 1px solid #dee2e6;">
-
-                <h4 style="color: var(--primary); margin-bottom: 10px; font-size: 1rem;">قائمة الحلقات في المجمع:</h4>
-                <div class="table-wrap">
-                    <table class="data-table">
-                        <thead>
-                            <tr>
-                                <th>اسم الحلقة</th>
-                                <th>المعلم المسؤول</th>
-                                <th>الخيارات والإجراءات</th>
-                            </tr>
-                        </thead>
-                        <tbody id="rings-table-body"></tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-
+        </section>
     </div>
 
     <script>
-        let cloudStorage = null;
-        let cloudClient = null;
+        (function () {
+            'use strict';
 
-        function getSupabaseClient() {
-            if (window.bukhariSupabase) return window.bukhariSupabase;
-            if (window.supabaseClient) return window.supabaseClient;
+            let sbClient = null;
+            let allStudents = [];
+            let allStaff = [];
+            let allRequests = [];
+            let calDate = new Date();
+            let selectingStart = true;
 
-            const cfg = window.BUKHARI_SUPABASE_CONFIG || {};
-            const url = cfg.url || localStorage.getItem('bukhari_supabase_url') || '';
-            const anonKey = cfg.anonKey || localStorage.getItem('bukhari_supabase_anon_key') || '';
-
-            if (url && anonKey && window.supabase && typeof window.supabase.createClient === 'function') {
-                window.bukhariSupabase = window.supabase.createClient(url, anonKey);
-                return window.bukhariSupabase;
-            }
-            return null;
-        }
-
-        function initCloudStorage() {
-            const sb = getSupabaseClient();
-            if (sb && typeof createBukhariStorage === 'function') {
-                try {
-                    cloudClient = sb;
-                    cloudStorage = createBukhariStorage(sb);
-                    return cloudStorage;
-                } catch (e) {
-                    console.warn('تعذر تهيئة التخزين السحابي:', e);
+            function getSupabaseClient() {
+                if (sbClient) return sbClient;
+                if (window.bukhariSupabase) {
+                    sbClient = window.bukhariSupabase;
+                    return sbClient;
                 }
+                const cfg = window.BUKHARI_SUPABASE_CONFIG || {};
+                if (cfg.url && cfg.anonKey && window.supabase && typeof window.supabase.createClient === 'function') {
+                    sbClient = window.supabase.createClient(cfg.url, cfg.anonKey);
+                    window.bukhariSupabase = sbClient;
+                    return sbClient;
+                }
+                return null;
             }
-            return null;
-        }
 
-        function isAdminOrManagerRole(role) {
-            const r = String(role || '').trim().toLowerCase();
-            return ['admin', 'general_manager', 'gm', 'مدير عام', 'manager', 'أدمن'].includes(r);
-        }
+            function getTodayIso() {
+                const d = new Date();
+                const y = d.getFullYear();
+                const m = String(d.getMonth() + 1).padStart(2, '0');
+                const day = String(d.getDate()).padStart(2, '0');
+                return `${y}-${m}-${day}`;
+            }
 
-        function arRoleToDbRole(arRole) {
-            const r = String(arRole || '').trim().toLowerCase();
-            if (['admin', 'general_manager', 'gm', 'مدير عام', 'manager', 'أدمن'].includes(r)) return 'admin';
-            if (['supervisor', 'إداري'].includes(r)) return 'supervisor';
-            if (['monitor', 'مشرف حلقة', 'مشرف'].includes(r)) return 'monitor';
-            return 'teacher';
-        }
+            function setGlobalStatus(msg, type) {
+                const el = document.getElementById('global-status');
+                if (!el) return;
+                el.textContent = msg || '';
+                el.className = 'status-banner' + (msg ? ` show ${type || ''}` : '');
+            }
 
-        function dbRoleToArRole(dbRole) {
-            const r = String(dbRole || '').trim().toLowerCase();
-            if (r === 'admin' || r === 'general_manager' || r === 'gm') return 'مدير عام';
-            if (r === 'supervisor') return 'إداري';
-            if (r === 'monitor') return 'مشرف حلقة';
-            if (r === 'teacher') return 'معلم';
-            return dbRole || 'موظف';
-        }
+            function setInlineMsg(id, msg, type) {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.textContent = msg || '';
+                el.className = `inline-msg ${type || ''}`;
+            }
 
-        function escapeHtml(text) {
-            return String(text || '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
-        }
+            function escapeHtml(v) {
+                const d = document.createElement('div');
+                d.textContent = String(v ?? '');
+                return d.innerHTML;
+            }
 
-        function getLocalDateKey() {
-            const now = new Date();
-            const year = now.getFullYear();
-            const month = String(now.getMonth() + 1).padStart(2, '0');
-            const day = String(now.getDate()).padStart(2, '0');
-            return `${year}-${month}-${day}`;
-        }
-
-        function getCurrentMonthKey() {
-            const now = new Date();
-            const year = now.getFullYear();
-            const month = String(now.getMonth() + 1).padStart(2, '0');
-            return `${year}-${month}`;
-        }
-
-        function getActiveManagerName() {
-            const headerName = document.getElementById('header-user-name').innerText.trim();
-            return sessionStorage.getItem('current_user_name') || localStorage.getItem('current_user_name') || headerName || 'المدير العام';
-        }
-
-        function getManagerShiftKeys() {
-            const managerName = getActiveManagerName();
-            const todayKey = getLocalDateKey();
-            return {
-                startKey: `manager_start_time_${managerName}_${todayKey}`,
-                endKey: `manager_end_time_${managerName}_${todayKey}`
+            window.toggleAccordion = function (sectionId) {
+                const el = document.getElementById(sectionId);
+                if (el) el.classList.toggle('open');
             };
-        }
 
-        async function syncAdminDataFromCloud() {
-            if (!cloudStorage || !cloudClient) return;
-            try {
-                const [staffRows, halaqatRows] = await Promise.all([
-                    cloudStorage.adminListStaff(),
-                    cloudStorage.adminListHalaqat()
-                ]);
+            window.toggleOther = function (kind) {
+                const sel = document.getElementById(`ms-${kind}-status`);
+                const inp = document.getElementById(`ms-${kind}-other`);
+                const show = sel.value === 'أخرى';
+                inp.classList.toggle('hidden', !show);
+                inp.required = show;
+                if (!show) inp.value = '';
+            };
 
-                const mappedStaff = (staffRows || []).map(s => ({
-                    userId: s.user_id,
-                    fullname: s.full_name,
-                    username: s.staff_id,
-                    password: '••••••',
-                    role: dbRoleToArRole(s.role),
-                    rawRole: s.role,
-                    status: s.is_active ? 'نشط' : 'مجمد'
-                }));
-                localStorage.setItem('mamma_employees', JSON.stringify(mappedStaff));
-
-                const staffById = {};
-                (staffRows || []).forEach(s => {
-                    staffById[String(s.staff_id || '').toUpperCase()] = s.full_name;
-                });
-
-                const existingRings = getRings();
-                const existingById = {};
-                existingRings.forEach(r => {
-                    if (r.id !== undefined) existingById[String(r.id)] = r;
-                });
-
-                const mappedRings = (halaqatRows || []).map(h => {
-                    const prev = existingById[String(h.id)] || {};
-                    const teacherStaffId = h.teacher_staff_id || '';
-                    const teacherLabel = teacherStaffId
-                        ? (staffById[teacherStaffId.toUpperCase()] ? `${staffById[teacherStaffId.toUpperCase()]} (${teacherStaffId})` : teacherStaffId)
-                        : (prev.teacher || 'غير محدد');
-                    return {
-                        id: h.id,
-                        name: h.name,
-                        teacher: teacherLabel,
-                        teacherStaffId: teacherStaffId,
-                        attendanceRate: prev.attendanceRate || '%',
-                        absenceRate: prev.absenceRate || '%',
-                        totalPoints: prev.totalPoints || '0 نقطة',
-                        studentsCount: prev.studentsCount || '0 طالباً',
-                        studentsData: prev.studentsData || []
-                    };
-                });
-                localStorage.setItem('mamma_rings', JSON.stringify(mappedRings));
-            } catch (err) {
-                console.warn('تعذر مزامنة بيانات الأدمن من السحابة:', err);
-            }
-        }
-
-        function populateTeachersDatalist() {
-            const dl = document.getElementById('teachers-datalist');
-            if (!dl) return;
-            const emps = getEmployees().filter(e => e.role === 'معلم' || e.rawRole === 'teacher');
-            dl.innerHTML = emps.map(e => `<option value="${escapeHtml(e.username)}">${escapeHtml(e.fullname)}</option>`).join('');
-        }
-
-        window.onload = async function() {
-            const storage = initCloudStorage();
-            if (storage) {
+            async function guardManagerAccess() {
+                const sb = getSupabaseClient();
+                if (!sb || !sb.auth) {
+                    window.location.replace('index.html');
+                    return false;
+                }
                 try {
-                    const profile = await storage.getCurrentStaffProfile();
-                    if (!isAdminOrManagerRole(profile.role)) {
-                        const r = String(profile.role || '').toLowerCase();
-                        if (r === 'supervisor') window.location.replace('admin.html');
-                        else if (r === 'teacher') window.location.replace('teacher.html');
-                        else if (r === 'monitor') window.location.replace('supervisor.html');
-                        else window.location.replace('index.html');
-                        return;
+                    const { data } = await sb.auth.getSession();
+                    if (!data || !data.session) {
+                        window.location.replace('index.html');
+                        return false;
                     }
-                    sessionStorage.setItem('current_user_name', profile.full_name);
-                    sessionStorage.setItem('current_user_role', profile.role);
-                    localStorage.setItem('current_user_name', profile.full_name);
-                    localStorage.setItem('current_user_role', profile.role);
+                    if (typeof createBukhariStorage === 'function') {
+                        try {
+                            const storage = createBukhariStorage(sb);
+                            const profile = await storage.getCurrentStaffProfile();
+                            const role = String(profile?.role || '').toLowerCase();
+                            if (profile?.full_name) {
+                                document.getElementById('manager-subtitle').textContent = `${profile.full_name} — المدير العام`;
+                            }
+                            if (role && !['admin', 'general_manager', 'gm'].includes(role)) {
+                                window.location.replace('index.html');
+                                return false;
+                            }
+                        } catch {}
+                    }
+                    return true;
                 } catch {
-                    // السماح بالاستمرار في وضع التوافق المحلي عند عدم توفر جلسة سحابية مفعّلة
+                    window.location.replace('index.html');
+                    return false;
                 }
             }
 
-            const currentName = getActiveManagerName();
-            document.getElementById('header-user-name').innerText = currentName;
-            document.getElementById('section-manager').style.display = 'block';
-
-            await syncAdminDataFromCloud();
-            populateTeachersDatalist();
-            await refreshManagerView();
-
-            setInterval(() => { checkManagerShift(); }, 60000);
-        };
-
-        async function refreshManagerView() {
-            populateTeachersDatalist();
-            await checkManagerShift();
-            loadEmployeesTable();
-            loadRingsTable();
-            await updateStudentsAttendanceStats();
-            await updateEmployeesAttendanceStatsAndTable();
-            await loadWeeklyExcellenceForManager();
-            await loadTeachersMessagesForManager();
-        }
-
-        async function checkManagerShift() {
-            const { startKey, endKey } = getManagerShiftKeys();
-            const todayKey = getLocalDateKey();
-
-            const startBtn = document.getElementById('manager-start-btn');
-            const endBtn = document.getElementById('manager-end-btn');
-            const startTimeEl = document.getElementById('manager-start-time');
-            const endTimeEl = document.getElementById('manager-end-time');
-
-            startBtn.classList.remove('btn-disabled');
-            startBtn.disabled = false;
-            startTimeEl.innerText = '';
-
-            endBtn.classList.remove('btn-disabled');
-            endBtn.disabled = false;
-            endTimeEl.innerText = '';
-
-            let savedStart = localStorage.getItem(startKey);
-            const savedEnd = localStorage.getItem(endKey);
-
-            if (!savedStart && cloudStorage) {
-                try {
-                    const cloudAtt = await cloudStorage.getTodayOwnStaffAttendance(todayKey);
-                    if (cloudAtt && cloudAtt.status) {
-                        const timeLabel = cloudAtt.created_at
-                            ? new Date(cloudAtt.created_at).toLocaleTimeString('ar-SA')
-                            : todayKey;
-                        savedStart = timeLabel;
-                        localStorage.setItem(startKey, savedStart);
-                    }
-                } catch (err) {
-                    console.warn('تعذر التحقق من حضور المدير اليومي في السحابة:', err);
-                }
+            function populateCircles() {
+                const circles = Array.from(new Set(allStudents.map((s) => String(s.circle_name || '').trim()).filter(Boolean)));
+                const sel = document.getElementById('export-circle-select');
+                const dl = document.getElementById('circles-datalist');
+                sel.innerHTML = '<option value="all">جميع الحلقات</option>' +
+                    circles.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+                dl.innerHTML = circles.map((c) => `<option value="${escapeHtml(c)}">`).join('');
             }
 
-            if (savedStart) {
-                startBtn.classList.add('btn-disabled');
-                startBtn.disabled = true;
-                startTimeEl.innerText = `بداية الدوام: ${savedStart}`;
-            }
-
-            if (savedEnd) {
-                endBtn.classList.add('btn-disabled');
-                endBtn.disabled = true;
-                endTimeEl.innerText = `نهاية الدوام: ${savedEnd}`;
-            }
-        }
-
-        async function markManagerShift(type) {
-            const nowTime = new Date().toLocaleTimeString('ar-SA');
-            const todayKey = getLocalDateKey();
-            const managerName = getActiveManagerName();
-            const { startKey, endKey } = getManagerShiftKeys();
-
-            if (cloudStorage) {
-                try {
-                    await cloudStorage.recordOwnStaffAttendance('present', todayKey);
-                } catch (err) {
-                    console.warn('تعذر تسجيل دوام المدير في السحابة:', err);
-                }
-            }
-
-            if (type === 'start') {
-                const btn = document.getElementById('manager-start-btn');
-                btn.classList.add('btn-disabled');
-                btn.disabled = true;
-                document.getElementById('manager-start-time').innerText = `بداية الدوام: ${nowTime}`;
-                localStorage.setItem(startKey, nowTime);
-
-                const logs = JSON.parse(localStorage.getItem('mamma_employees_attendance') || '[]');
-                logs.unshift({
-                    name: managerName,
-                    role: 'مدير عام',
-                    status: 'حاضر',
-                    date: todayKey,
-                    month: getCurrentMonthKey(),
-                    time: nowTime
+            window.filterStudentsTable = function () {
+                const q = document.getElementById('search-student-input').value.trim().toLowerCase();
+                const circle = document.getElementById('export-circle-select').value;
+                const filtered = allStudents.filter((s) => {
+                    const matchCircle = circle === 'all' || String(s.circle_name || '') === circle;
+                    const text = `${s.full_name || ''} ${s.id_number || ''} ${s.guardian_phone || ''}`.toLowerCase();
+                    return matchCircle && (!q || text.includes(q));
                 });
-                localStorage.setItem('mamma_employees_attendance', JSON.stringify(logs.slice(0, 1000)));
 
-                await updateEmployeesAttendanceStatsAndTable();
-
-                if (typeof syncToCloud === 'function') {
-                    syncToCloud(
-                        'تسجيل دوام مدير عام - بداية',
-                        managerName,
-                        `وقت الحضور: ${nowTime} | التاريخ: ${todayKey}`,
-                        { sheet: typeof SHEETS_12 !== 'undefined' ? SHEETS_12.STAFF_ATTENDANCE : undefined }
-                    );
-                }
-                alert('تم تسجيل بداية الدوام وحفظه بنجاح.');
-            } else {
-                const btn = document.getElementById('manager-end-btn');
-                btn.classList.add('btn-disabled');
-                btn.disabled = true;
-                document.getElementById('manager-end-time').innerText = `نهاية الدوام: ${nowTime}`;
-                localStorage.setItem(endKey, nowTime);
-
-                if (typeof syncToCloud === 'function') {
-                    syncToCloud(
-                        'تسجيل دوام مدير عام - نهاية',
-                        managerName,
-                        `وقت الانصراف: ${nowTime} | التاريخ: ${todayKey}`,
-                        { sheet: typeof SHEETS_12 !== 'undefined' ? SHEETS_12.STAFF_ATTENDANCE : undefined }
-                    );
-                }
-                alert('تم تسجيل نهاية الدوام وحفظه بنجاح.');
-            }
-        }
-
-        async function startNewMonthForStaff() {
-            const monthKey = getCurrentMonthKey();
-            const todayKey = getLocalDateKey();
-            if (!confirm(`هل أنت متأكد من إعلان (بداية شهر جديد: ${monthKey}) وتصفير سجلات حضور وغياب المعلمين والموظفين؟`)) {
-                return;
-            }
-
-            localStorage.setItem('mamma_employees_attendance', JSON.stringify([]));
-            localStorage.setItem('mamma_employees_absence', JSON.stringify([]));
-            localStorage.setItem('mamma_staff_attendance', JSON.stringify([]));
-            localStorage.setItem('mamma_staff_absence', JSON.stringify([]));
-            localStorage.setItem('mamma_current_month_key', monthKey);
-            localStorage.setItem('mamma_month_reset_date', todayKey);
-
-            if (cloudClient) {
-                try {
-                    await cloudClient
-                        .from('attendance')
-                        .delete()
-                        .eq('person_type', 'staff')
-                        .gte('record_date', `${monthKey}-01`);
-                } catch (err) {
-                    console.warn('تعذر حذف سجلات الشهر من السحابة:', err);
-                }
-            }
-
-            const keysToRemove = [];
-            for (let i = 0; i < localStorage.length; i++) {
-                const k = localStorage.key(i);
-                if (!k) continue;
-                if (
-                    k.startsWith('manager_present_') ||
-                    k.startsWith('manager_absent_') ||
-                    k.startsWith('manager_start_time_') ||
-                    k.startsWith('manager_end_time_') ||
-                    k.startsWith('admin_start_time_') ||
-                    k.startsWith('admin_end_time_')
-                ) {
-                    keysToRemove.push(k);
-                }
-            }
-            keysToRemove.forEach(k => localStorage.removeItem(k));
-
-            await checkManagerShift();
-            await updateEmployeesAttendanceStatsAndTable();
-
-            if (typeof syncToCloud === 'function') {
-                syncToCloud(
-                    'بداية شهر جديد - تصفير غياب وحضور الموظفين والمعلمين',
-                    getActiveManagerName(),
-                    `الشهر الجديد: ${monthKey} | تم تصفير عدادات حضور وغياب الكادر`,
-                    { sheet: typeof SHEETS_12 !== 'undefined' ? SHEETS_12.STAFF_ATTENDANCE : undefined }
-                );
-            }
-
-            alert(`تم بدء الشهر الجديد (${monthKey}) وتصفير حضور وغياب المعلمين والموظفين بنجاح.`);
-        }
-
-        function getEmployees() { return JSON.parse(localStorage.getItem('mamma_employees') || '[]'); }
-        function saveEmployees(emps) { localStorage.setItem('mamma_employees', JSON.stringify(emps)); }
-
-        function getRings() { return JSON.parse(localStorage.getItem('mamma_rings') || '[]'); }
-        function saveRings(rings) { localStorage.setItem('mamma_rings', JSON.stringify(rings)); }
-
-        // حساب نسبة حضور وغياب الطلاب اليومية (ليوم todayKey فقط)
-        async function updateStudentsAttendanceStats() {
-            const box = document.getElementById('students-attendance-box');
-            if (!box) return;
-
-            const todayKey = getLocalDateKey();
-
-            if (cloudClient) {
-                try {
-                    const { data: todayStudentRows, error } = await cloudClient
-                        .from('attendance')
-                        .select('status')
-                        .eq('person_type', 'student')
-                        .eq('record_date', todayKey);
-
-                    if (!error && Array.isArray(todayStudentRows)) {
-                        const total = todayStudentRows.length;
-                        const absentCount = todayStudentRows.filter(r => String(r.status || '').trim().toLowerCase() === 'absent').length;
-                        const presentCount = total - absentCount;
-                        const presentPct = total > 0 ? Math.round((presentCount / total) * 100) : 0;
-                        const absentPct = total > 0 ? Math.round((absentCount / total) * 100) : 0;
-                        box.innerHTML = `نسبة حضور الطلاب اليوم: <strong>${presentPct}%</strong> | نسبة غياب الطلاب اليوم: <strong>${absentPct}%</strong>`;
-                        return;
-                    }
-                } catch {}
-            }
-
-            const rings = getRings();
-            const studentAttendanceLogs = JSON.parse(localStorage.getItem('mamma_student_attendance') || localStorage.getItem('mamma_attendance_logs') || '[]');
-            const todayLogs = studentAttendanceLogs.filter(item => String(item.date || '').trim() === todayKey);
-
-            let presentCount = 0;
-            let absentCount = 0;
-
-            if (todayLogs.length > 0) {
-                todayLogs.forEach(item => {
-                    const st = String(item.status || item.state || '').trim();
-                    if (st === 'غائب' || st === 'غياب' || st.toLowerCase() === 'absent') absentCount++;
-                    else presentCount++;
-                });
-            } else {
-                rings.forEach(ring => {
-                    (ring.studentsData || []).forEach(st => {
-                        if (String(st.lastAttendanceDate || '').trim() !== todayKey) return;
-                        const statusVal = String(st.attendanceStatus || '').trim();
-                        if (statusVal === 'غائب' || statusVal === 'غياب') absentCount++;
-                        else if (statusVal === 'حاضر' || statusVal === 'متأخر' || statusVal === 'غائب بعذر') presentCount++;
-                    });
-                });
-            }
-
-            const total = presentCount + absentCount;
-            if (total === 0) {
-                box.innerHTML = 'نسبة حضور الطلاب اليوم: 0% | نسبة غياب الطلاب اليوم: 0%';
-                return;
-            }
-
-            const presentPct = Math.round((presentCount / total) * 100);
-            const absentPct = Math.round((absentCount / total) * 100);
-            box.innerHTML = `نسبة حضور الطلاب اليوم: <strong>${presentPct}%</strong> | نسبة غياب الطلاب اليوم: <strong>${absentPct}%</strong>`;
-        }
-
-        // حساب نسبة حضور وغياب المعلمين والموظفين اليومية (ليوم todayKey فقط) وتحديث الجدول
-        async function updateEmployeesAttendanceStatsAndTable() {
-            const summaryBox = document.getElementById('employees-attendance-box');
-            const tbody = document.getElementById('employees-attendance-counts-body');
-            const todayKey = getLocalDateKey();
-
-            const emps = getEmployees();
-            const mapByStaffId = {};
-            const mapByName = {};
-            const allRows = [];
-
-            emps.forEach(emp => {
-                const name = String(emp.fullname || emp.name || emp.username || '').trim();
-                const staffId = String(emp.username || '').trim().toUpperCase();
-                if (!name && !staffId) return;
-                const entry = {
-                    name: name || staffId,
-                    staffId,
-                    role: String(emp.role || 'موظف').trim(),
-                    present: 0,
-                    absent: 0
-                };
-                allRows.push(entry);
-                if (staffId) mapByStaffId[staffId] = entry;
-                if (name) mapByName[name] = entry;
-            });
-
-            let todayPresent = 0;
-            let todayAbsent = 0;
-
-            if (cloudStorage) {
-                try {
-                    const resetDate = localStorage.getItem('mamma_month_reset_date');
-                    const defaultStart = `${getCurrentMonthKey()}-01`;
-                    const fromDate = (resetDate && resetDate.startsWith(getCurrentMonthKey())) ? resetDate : defaultStart;
-                    const cloudAttRows = await cloudStorage.adminListStaffAttendance(fromDate);
-
-                    (cloudAttRows || []).forEach(row => {
-                        const pid = String(row.person_id || '').trim().toUpperCase();
-                        const st = String(row.status || '').trim().toLowerCase();
-                        const isAbsent = st === 'absent';
-                        const isToday = String(row.record_date || '').trim() === todayKey;
-
-                        let target = mapByStaffId[pid] || mapByName[pid];
-                        if (!target && pid) {
-                            target = {
-                                name: pid,
-                                staffId: pid,
-                                role: 'موظف',
-                                present: 0,
-                                absent: 0
-                            };
-                            mapByStaffId[pid] = target;
-                            allRows.push(target);
-                        }
-
-                        if (isAbsent) {
-                            if (isToday) todayAbsent++;
-                            if (target) target.absent++;
-                        } else {
-                            if (isToday) todayPresent++;
-                            if (target) target.present++;
-                        }
-                    });
-
-                    const todaySum = todayPresent + todayAbsent;
-                    const presentPct = todaySum > 0 ? Math.round((todayPresent / todaySum) * 100) : 0;
-                    const absentPct = todaySum > 0 ? Math.round((todayAbsent / todaySum) * 100) : 0;
-
-                    if (summaryBox) {
-                        summaryBox.innerHTML = `نسبة حضور المعلمين والموظفين اليوم: <strong>${presentPct}%</strong> | حضور: <strong>${todayPresent}</strong> | غياب: <strong>${todayAbsent}</strong> (${absentPct}%)`;
-                    }
-
-                    if (tbody) {
-                        if (allRows.length === 0) {
-                            tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--gray);">لا توجد بيانات حضور أو غياب حالياً.</td></tr>`;
-                        } else {
-                            tbody.innerHTML = allRows.map(item => {
-                                const rowTotal = item.present + item.absent;
-                                const pRate = rowTotal > 0 ? Math.round((item.present / rowTotal) * 100) : 0;
-                                return `
-                                    <tr>
-                                        <td><strong>${escapeHtml(item.name)}</strong></td>
-                                        <td><span class="badge badge-yellow">${escapeHtml(item.role)}</span></td>
-                                        <td><span class="badge badge-green">${item.present}</span></td>
-                                        <td><span class="badge badge-red">${item.absent}</span></td>
-                                        <td><strong>${pRate}%</strong></td>
-                                    </tr>
-                                `;
-                            }).join('');
-                        }
-                    }
+                const tbody = document.getElementById('students-search-tbody');
+                if (!filtered.length) {
+                    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;">لا توجد نتائج مطابقة.</td></tr>';
                     return;
-                } catch (err) {
-                    console.warn('تعذر جلب حضور وغياب المعلمين من السحابة:', err);
                 }
-            }
-
-            const empLogs = JSON.parse(localStorage.getItem('mamma_employees_attendance') || localStorage.getItem('mamma_staff_attendance') || '[]');
-            const empAbsences = JSON.parse(localStorage.getItem('mamma_employees_absence') || localStorage.getItem('mamma_staff_absence') || '[]');
-
-            empLogs.forEach(log => {
-                const name = String(log.name || log.fullname || log.employee || log.teacher || '').trim();
-                const role = String(log.role || 'موظف').trim();
-                const status = String(log.status || log.state || 'حاضر').trim();
-                const isAbsent = status === 'غائب' || status === 'غياب';
-                const isToday = String(log.date || '').trim() === todayKey;
-
-                if (!mapByName[name] && name) {
-                    const entry = { name, role, present: 0, absent: 0 };
-                    mapByName[name] = entry;
-                    allRows.push(entry);
-                }
-
-                if (isAbsent) {
-                    if (isToday) todayAbsent++;
-                    if (name && mapByName[name]) mapByName[name].absent++;
-                } else {
-                    if (isToday) todayPresent++;
-                    if (name && mapByName[name]) mapByName[name].present++;
-                }
-            });
-
-            empAbsences.forEach(abs => {
-                const name = String(abs.name || abs.fullname || abs.employee || abs.teacher || '').trim();
-                const role = String(abs.role || 'موظف').trim();
-                const isToday = String(abs.date || '').trim() === todayKey;
-                if (!mapByName[name] && name) {
-                    const entry = { name, role, present: 0, absent: 0 };
-                    mapByName[name] = entry;
-                    allRows.push(entry);
-                }
-                if (isToday) todayAbsent++;
-                if (name && mapByName[name]) mapByName[name].absent++;
-            });
-
-            const todaySum = todayPresent + todayAbsent;
-            const presentPct = todaySum > 0 ? Math.round((todayPresent / todaySum) * 100) : 0;
-            const absentPct = todaySum > 0 ? Math.round((todayAbsent / todaySum) * 100) : 0;
-
-            if (summaryBox) {
-                summaryBox.innerHTML = `نسبة حضور المعلمين والموظفين اليوم: <strong>${presentPct}%</strong> | حضور: <strong>${todayPresent}</strong> | غياب: <strong>${todayAbsent}</strong> (${absentPct}%)`;
-            }
-
-            if (tbody) {
-                if (allRows.length === 0) {
-                    tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--gray);">لا توجد بيانات حضور أو غياب حالياً.</td></tr>`;
-                } else {
-                    tbody.innerHTML = allRows.map(item => {
-                        const rowTotal = item.present + item.absent;
-                        const pRate = rowTotal > 0 ? Math.round((item.present / rowTotal) * 100) : 0;
-                        return `
-                            <tr>
-                                <td><strong>${escapeHtml(item.name)}</strong></td>
-                                <td><span class="badge badge-yellow">${escapeHtml(item.role)}</span></td>
-                                <td><span class="badge badge-green">${item.present}</span></td>
-                                <td><span class="badge badge-red">${item.absent}</span></td>
-                                <td><strong>${pRate}%</strong></td>
-                            </tr>
-                        `;
-                    }).join('');
-                }
-            }
-        }
-
-        function selectionTypeToArLabel(type) {
-            if (type === 'ideal_halaqa') return 'الحلقة المثالية';
-            if (type === 'halaqat_knight') return 'فارس الحلقات';
-            if (type === 'tajweed') return 'التجويد';
-            return type || '-';
-        }
-
-        async function loadWeeklyExcellenceForManager() {
-            const idealBox = document.getElementById('weekly-ideal-halaqa-box');
-            const knightBox = document.getElementById('weekly-knight-box');
-            const tajweedBox = document.getElementById('weekly-tajweed-box');
-            const tbody = document.getElementById('weekly-selections-manager-body');
-            if (!tbody) return;
-
-            const rings = getRings();
-            const halaqaNameById = {};
-            rings.forEach(r => {
-                if (r.id !== undefined) halaqaNameById[String(r.id)] = r.name;
-            });
-
-            if (cloudStorage && cloudClient) {
-                try {
-                    const [selections, studentsRes] = await Promise.all([
-                        cloudStorage.listWeeklySelections({ limit: 30 }),
-                        cloudClient.from('students').select('id, full_name')
-                    ]);
-
-                    const studentNameById = {};
-                    (studentsRes?.data || []).forEach(s => {
-                        studentNameById[String(s.id)] = s.full_name;
-                    });
-
-                    const latestIdeal = selections.find(s => s.selection_type === 'ideal_halaqa');
-                    const latestKnight = selections.find(s => s.selection_type === 'halaqat_knight');
-                    const latestTajweed = selections.find(s => s.selection_type === 'tajweed');
-
-                    if (idealBox) {
-                        const hName = latestIdeal ? (halaqaNameById[String(latestIdeal.halaqa_id)] || latestIdeal.notes || '-') : 'لم تحدد بعد';
-                        idealBox.innerHTML = `الحلقة المثالية: <strong>${escapeHtml(hName)}</strong>`;
-                    }
-                    if (knightBox) {
-                        const stName = latestKnight ? (studentNameById[String(latestKnight.student_id)] || latestKnight.notes || '-') : 'لم يحدد بعد';
-                        knightBox.innerHTML = `فارس الحلقات: <strong>${escapeHtml(stName)}</strong>`;
-                    }
-                    if (tajweedBox) {
-                        const tHalaqa = latestTajweed ? (halaqaNameById[String(latestTajweed.halaqa_id)] || latestTajweed.notes || '-') : 'لم تحدد بعد';
-                        tajweedBox.innerHTML = `حلقة التجويد: <strong>${escapeHtml(tHalaqa)}</strong>`;
-                    }
-
-                    if (!selections || selections.length === 0) {
-                        tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: var(--gray);">لا توجد اختيارات أسبوعية مسجلة حالياً.</td></tr>`;
-                        return;
-                    }
-
-                    tbody.innerHTML = selections.map(item => {
-                        const catLabel = selectionTypeToArLabel(item.selection_type);
-                        const hName = halaqaNameById[String(item.halaqa_id)] || '-';
-                        const stName = item.student_id ? (studentNameById[String(item.student_id)] || item.student_id) : '-';
-                        return `
-                            <tr>
-                                <td><span class="badge badge-green">${escapeHtml(catLabel)}</span></td>
-                                <td><strong>${escapeHtml(hName)}</strong></td>
-                                <td>${escapeHtml(stName)}</td>
-                                <td><small style="color: var(--gray);">${escapeHtml(item.period_date || '-')}</small></td>
-                            </tr>
-                        `;
-                    }).join('');
-                    return;
-                } catch (err) {
-                    console.warn('تعذر جلب التميز الأسبوعي من السحابة:', err);
-                }
-            }
-        }
-
-        function getTeacherMessagesList() {
-            const fromTeachersKey = JSON.parse(localStorage.getItem('teachers_messages') || '[]');
-            if (fromTeachersKey.length > 0) {
-                return { storageKey: 'teachers_messages', items: fromTeachersKey };
-            }
-            const fromManagerKey = JSON.parse(localStorage.getItem('manager_messages') || '[]');
-            return { storageKey: 'manager_messages', items: fromManagerKey };
-        }
-
-        async function loadTeachersMessagesForManager() {
-            const tbody = document.getElementById('teachers-messages-manager-body');
-            if (!tbody) return;
-
-            if (cloudStorage) {
-                try {
-                    const cloudMsgs = await cloudStorage.supervisorListStaffMessages();
-                    if (!cloudMsgs || cloudMsgs.length === 0) {
-                        tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: var(--gray);">لا توجد رسائل مرسلة من المعلمين حالياً.</td></tr>`;
-                        return;
-                    }
-
-                    tbody.innerHTML = cloudMsgs.map(msg => {
-                        const senderName = msg.sender_name || msg.subject || 'معلم';
-                        const timeStr = msg.created_at ? new Date(msg.created_at).toLocaleString('ar-SA') : '-';
-                        const replyHtml = msg.reply_body
-                            ? `<div style="margin-top: 6px; padding: 6px 10px; background: var(--accent); border-radius: 6px; font-size: 0.85rem; color: var(--primary);"><strong>رد الإدارة:</strong> ${escapeHtml(msg.reply_body)}</div>`
-                            : '';
-                        return `
-                            <tr>
-                                <td><strong>${escapeHtml(senderName)}</strong></td>
-                                <td>${escapeHtml(msg.message_body || '')}${replyHtml}</td>
-                                <td><small style="color: var(--gray);">${escapeHtml(timeStr)}</small></td>
-                                <td>
-                                    <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-                                        <button type="button" class="btn btn-success" style="padding: 5px 10px; font-size: 0.82rem;" onclick="replyToTeacherMessage('${escapeHtml(msg.id)}')">
-                                            <i class="fa-solid fa-reply"></i> رد
-                                        </button>
-                                        <button type="button" class="btn btn-danger" style="padding: 5px 10px; font-size: 0.82rem;" onclick="deleteTeacherMessageInSystem('${escapeHtml(msg.id)}')">
-                                            <i class="fa-solid fa-trash"></i> حذف
-                                        </button>
-                                    </div>
-                                </td>
-                            </tr>
-                        `;
-                    }).join('');
-                    return;
-                } catch (err) {
-                    console.warn('تعذر جلب رسائل المعلمين من السحابة:', err);
-                }
-            }
-
-            const { items } = getTeacherMessagesList();
-            if (!items || items.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: var(--gray);">لا توجد رسائل مرسلة من المعلمين حالياً.</td></tr>`;
-                return;
-            }
-
-            tbody.innerHTML = items.map((msg, index) => {
-                const teacherName = msg.teacher || msg.sender || msg.name || 'معلم';
-                const text = msg.text || msg.message || '';
-                const time = msg.time || msg.date || '-';
-                const replyHtml = msg.reply
-                    ? `<div style="margin-top: 6px; padding: 6px 10px; background: var(--accent); border-radius: 6px; font-size: 0.85rem; color: var(--primary);"><strong>رد الإدارة:</strong> ${escapeHtml(msg.reply)}</div>`
-                    : '';
-                return `
+                tbody.innerHTML = filtered.map((s) => `
                     <tr>
-                        <td><strong>${escapeHtml(teacherName)}</strong></td>
-                        <td>${escapeHtml(text)}${replyHtml}</td>
-                        <td><small style="color: var(--gray);">${escapeHtml(time)}</small></td>
-                        <td>
-                            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-                                <button type="button" class="btn btn-success" style="padding: 5px 10px; font-size: 0.82rem;" onclick="replyToLocalTeacherMessage(${index})">
-                                    <i class="fa-solid fa-reply"></i> رد
-                                </button>
-                                <button type="button" class="btn btn-danger" style="padding: 5px 10px; font-size: 0.82rem;" onclick="deleteLocalTeacherMessage(${index})">
-                                    <i class="fa-solid fa-trash"></i> حذف
-                                </button>
-                            </div>
-                        </td>
+                        <td><strong>${escapeHtml(s.full_name)}</strong></td>
+                        <td>${escapeHtml(s.id_number)}</td>
+                        <td>${escapeHtml(s.guardian_phone)}</td>
+                        <td>${escapeHtml(s.circle_name || '—')}</td>
+                        <td>${escapeHtml(s.grade || '—')}</td>
+                        <td>${escapeHtml(s.nationality || '—')}</td>
+                        <td>${escapeHtml(s.psychological_status || '—')}</td>
+                        <td>${escapeHtml(s.health_status || '—')}</td>
                     </tr>
-                `;
-            }).join('');
-        }
+                `).join('');
+            };
 
-        async function replyToTeacherMessage(messageId) {
-            const replyText = prompt('اكتب رد الإدارة على المعلم:');
-            if (replyText === null || !replyText.trim()) return;
+            window.exportStudentsToSheet = function (scope) {
+                const circle = document.getElementById('export-circle-select').value;
+                const rows = scope === 'circle' && circle !== 'all'
+                    ? allStudents.filter((s) => String(s.circle_name || '') === circle)
+                    : allStudents;
 
-            if (!cloudStorage) return;
-            try {
-                await cloudStorage.supervisorReplyToMessage(messageId, replyText.trim());
-                await loadTeachersMessagesForManager();
-                alert('تم إرسال الرد على المعلم بنجاح.');
-            } catch (err) {
-                alert(err?.message || 'تعذر إرسال الرد.');
-            }
-        }
-
-        async function deleteTeacherMessageInSystem(messageId) {
-            if (!confirm('هل أنت متأكد من حذف هذه الرسالة نهائياً؟')) return;
-
-            if (!cloudStorage) return;
-            try {
-                await cloudStorage.deleteStaffMessage(messageId);
-                await loadTeachersMessagesForManager();
-                alert('تم حذف الرسالة بنجاح.');
-            } catch (err) {
-                alert(err?.message || 'تعذر حذف الرسالة.');
-            }
-        }
-
-        function replyToLocalTeacherMessage(index) {
-            const { storageKey, items } = getTeacherMessagesList();
-            if (!items[index]) return;
-            const replyText = prompt('اكتب رد الإدارة على المعلم:', items[index].reply || '');
-            if (replyText === null || !replyText.trim()) return;
-            items[index].reply = replyText.trim();
-            localStorage.setItem(storageKey, JSON.stringify(items));
-            loadTeachersMessagesForManager();
-            alert('تم حفظ الرد بنجاح.');
-        }
-
-        function deleteLocalTeacherMessage(index) {
-            const { storageKey, items } = getTeacherMessagesList();
-            if (!items[index]) return;
-            if (!confirm('هل أنت متأكد من حذف هذه الرسالة نهائياً؟')) return;
-            items.splice(index, 1);
-            localStorage.setItem(storageKey, JSON.stringify(items));
-            loadTeachersMessagesForManager();
-            alert('تم حذف الرسالة بنجاح.');
-        }
-
-        async function addNewEmployee() {
-            const fullname = document.getElementById('emp-fullname').value.trim();
-            const username = document.getElementById('emp-username').value.trim();
-            const password = document.getElementById('emp-password').value.trim();
-            const role = document.getElementById('emp-role').value;
-
-            if (!fullname || !username || !password) {
-                alert('يرجى تعبئة جميع حقول الموظف.');
-                return;
-            }
-
-            if (cloudStorage) {
-                try {
-                    await cloudStorage.adminCreateStaff({
-                        staffId: username,
-                        fullName: fullname,
-                        role: arRoleToDbRole(role),
-                        password: password
-                    });
-                    await syncAdminDataFromCloud();
-                    alert(`تمت إضافة (${fullname}) وإتاحة دخوله سحابياً بنجاح.`);
-                    document.getElementById('emp-fullname').value = '';
-                    document.getElementById('emp-username').value = '';
-                    document.getElementById('emp-password').value = '';
-                    await refreshManagerView();
-                    return;
-                } catch (err) {
-                    alert(err?.message || 'تعذر إضافة الموظف في السحابة.');
+                if (!rows.length) {
+                    setGlobalStatus('لا توجد بيانات طلاب للتصدير.', 'error');
                     return;
                 }
-            }
 
-            const emps = getEmployees();
-            const exists = emps.some(e =>
-                String(e.username || '').trim().toLowerCase() === username.toLowerCase()
-            );
-            if (exists) {
-                alert(`اسم المستخدم (${username}) مسجل مسبقاً. اختر اسم مستخدم مختلف أو عدّل الموظف الحالي.`);
-                return;
-            }
-
-            emps.push({ fullname, username, password, role, status: 'نشط' });
-            saveEmployees(emps);
-
-            if (typeof syncToCloud === 'function') {
-                syncToCloud(
-                    'إضافة موظف',
-                    getActiveManagerName(),
-                    `الاسم: ${fullname} | الدور: ${role}`,
-                    {
-                        sheet: typeof SHEETS_12 !== 'undefined' ? SHEETS_12.EMPLOYEES : 'employees',
-                        data: { fullname, username, password, role, status: 'نشط' }
-                    }
-                );
-            }
-
-            alert(`تمت إضافة (${fullname}) بنجاح.`);
-            document.getElementById('emp-fullname').value = '';
-            document.getElementById('emp-username').value = '';
-            document.getElementById('emp-password').value = '';
-            await refreshManagerView();
-        }
-
-        function loadEmployeesTable() {
-            const tbody = document.getElementById('employees-table-body');
-            const emps = getEmployees();
-
-            if (emps.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--gray);">لا يوجد موظفون مضافون حتى الآن.</td></tr>`;
-                return;
-            }
-
-            tbody.innerHTML = '';
-            emps.forEach((emp, index) => {
-                const statusBadge = emp.status === 'مجمد'
-                    ? '<span class="badge badge-gray">مجمد</span>'
-                    : '<span class="badge badge-green">نشط</span>';
-                const tr = document.createElement('tr');
-                tr.innerHTML = `
-                    <td><strong>${escapeHtml(emp.fullname)}</strong></td>
-                    <td>${escapeHtml(emp.username)}</td>
-                    <td>
-                        <div style="display: flex; align-items: center; gap: 8px;">
-                            <span id="pass-text-${index}" style="letter-spacing: 2px;">••••••</span>
-                            <button type="button" class="btn" style="padding: 3px 8px; font-size: 0.75rem; background-color: var(--gray);" onclick="toggleTablePassword(${index})">
-                                <i class="fa-solid fa-eye" id="eye-btn-${index}"></i>
-                            </button>
-                        </div>
-                    </td>
-                    <td><span class="badge badge-yellow">${escapeHtml(emp.role)}</span> ${statusBadge}</td>
-                    <td>
-                        <button type="button" class="btn" style="padding: 4px 8px; font-size: 0.75rem;" onclick="editEmployee(${index})"><i class="fa-solid fa-pen-to-square"></i> تعديل</button>
-                        <button type="button" class="btn btn-info" style="padding: 4px 8px; font-size: 0.75rem;" onclick="changeEmpRole(${index})">الصلاحية</button>
-                        <button type="button" class="btn btn-warning" style="padding: 4px 8px; font-size: 0.75rem;" onclick="toggleFreezeEmp(${index})">${emp.status === 'مجمد' ? 'تنشيط' : 'تجميد'}</button>
-                        <button type="button" class="btn btn-danger" style="padding: 4px 8px; font-size: 0.75rem;" onclick="deleteEmp(${index})">حذف</button>
-                    </td>
-                `;
-                tbody.appendChild(tr);
-            });
-        }
-
-        async function editEmployee(index) {
-            const emps = getEmployees();
-            const emp = emps[index];
-            if (!emp) return;
-
-            const oldFullname = emp.fullname;
-            const newFullname = prompt('تعديل الاسم الشخصي للموظف / المعلم:', emp.fullname);
-            if (newFullname === null) return;
-
-            const newUsername = prompt('تعديل اسم المستخدم / المعرف:', emp.username);
-            if (newUsername === null) return;
-
-            const newRole = prompt('تعديل الصلاحية / الدور (معلم، إداري، مشرف حلقة، مدير عام):', emp.role);
-            if (newRole === null) return;
-
-            emp.fullname = newFullname.trim() || emp.fullname;
-            emp.username = newUsername.trim() || emp.username;
-            emp.role = newRole.trim() || emp.role;
-
-            if (cloudStorage && emp.userId) {
-                try {
-                    await cloudStorage.adminUpdateStaffProfile(emp.userId, {
-                        fullName: emp.fullname,
-                        role: arRoleToDbRole(emp.role)
-                    });
-                } catch (err) {
-                    alert(err?.message || 'تعذر تحديث بيانات الموظف في السحابة.');
-                    return;
-                }
-            }
-
-            emps[index] = emp;
-            saveEmployees(emps);
-
-            if (oldFullname && emp.fullname !== oldFullname) {
-                const rings = getRings();
-                rings.forEach(r => {
-                    if (r.teacher === oldFullname) r.teacher = emp.fullname;
+                const headers = ['اسم الطالب', 'رقم الهوية/الإقامة', 'جوال ولي الأمر', 'الحلقة', 'المرحلة الدراسية', 'الجنسية', 'تاريخ الميلاد', 'الحالة النفسية', 'الحالة الأسرية', 'الحالة الصحية', 'البريد الإلكتروني'];
+                const csvLines = [headers.join(',')];
+                rows.forEach((s) => {
+                    const vals = [
+                        s.full_name, s.id_number, s.guardian_phone, s.circle_name, s.grade,
+                        s.nationality, s.birth_date, s.psychological_status, s.family_status, s.health_status, s.email
+                    ].map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`);
+                    csvLines.push(vals.join(','));
                 });
-                saveRings(rings);
+
+                const blob = new Blob(['\uFEFF' + csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = scope === 'circle' && circle !== 'all'
+                    ? `طلاب_حلقة_${circle}_${getTodayIso()}.csv`
+                    : `طلاب_مجمع_البخاري_${getTodayIso()}.csv`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                setGlobalStatus('تم تصدير البيانات بصيغة CSV جاهزة للاستيراد في Google Sheets.', 'success');
+            };
+
+            function renderStages() {
+                const counts = {};
+                allStudents.forEach((s) => {
+                    const g = String(s.grade || 'غير محدد').trim() || 'غير محدد';
+                    counts[g] = (counts[g] || 0) + 1;
+                });
+                const entries = Object.entries(counts);
+                const tbody = document.getElementById('stages-tbody');
+                if (!entries.length) {
+                    tbody.innerHTML = '<tr><td colspan="2" style="text-align:center;">لا توجد مراحل مسجلة حالياً.</td></tr>';
+                    return;
+                }
+                tbody.innerHTML = entries.map(([g, c]) => `
+                    <tr><td><strong>${escapeHtml(g)}</strong></td><td>${c}</td></tr>
+                `).join('');
             }
 
-            if (typeof syncToCloud === 'function') {
-                syncToCloud(
-                    'تعديل بيانات موظف',
-                    getActiveManagerName(),
-                    `الاسم: ${emp.fullname} | الدور: ${emp.role}`,
-                    { sheet: typeof SHEETS_12 !== 'undefined' ? SHEETS_12.EMPLOYEES : undefined }
-                );
+            function renderStaffAttendance(isHolidayToday) {
+                const tbody = document.getElementById('staff-attendance-tbody');
+                // استثناء المدير العام والأدمن بالكامل
+                const filteredStaff = allStaff.filter((m) => {
+                    const role = String(m.role || '').toLowerCase();
+                    return !['admin', 'general_manager', 'gm'].includes(role);
+                });
+
+                const nowHour = new Date().getHours();
+                let present = 0;
+                let absentOrNotStarted = 0;
+
+                if (!filteredStaff.length) {
+                    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">لا يوجد موظفون مسجلون.</td></tr>';
+                    document.getElementById('stat-staff-present').textContent = '0';
+                    document.getElementById('stat-staff-absent').textContent = '0';
+                    return;
+                }
+
+                tbody.innerHTML = filteredStaff.map((m) => {
+                    const checkIn = m.today_check_in || null;
+                    let badge = '';
+                    if (isHolidayToday) {
+                        badge = '<span class="badge badge-not-started">إجازة</span>';
+                    } else if (checkIn) {
+                        present++;
+                        badge = '<span class="badge badge-approved">حاضر</span>';
+                    } else if (nowHour < 18) {
+                        absentOrNotStarted++;
+                        badge = '<span class="badge badge-not-started">لم يبدا دوام حتى الان</span>';
+                    } else {
+                        absentOrNotStarted++;
+                        badge = '<span class="badge badge-rejected">غائب</span>';
+                    }
+                    return `
+                        <tr>
+                            <td><strong>${escapeHtml(m.full_name || m.email || 'موظف')}</strong></td>
+                            <td>${escapeHtml(m.role || 'teacher')}</td>
+                            <td>${escapeHtml(checkIn || '—')}</td>
+                            <td>${badge}</td>
+                        </tr>
+                    `;
+                }).join('');
+
+                document.getElementById('stat-staff-present').textContent = String(present);
+                document.getElementById('stat-staff-absent').textContent = String(absentOrNotStarted);
             }
 
-            await refreshManagerView();
-            alert('تم تعديل بيانات الموظف بنجاح.');
-        }
+            function renderRequests() {
+                const tbody = document.getElementById('requests-tbody');
+                const pending = allRequests.filter((r) => r.status === 'pending').length;
+                document.getElementById('stat-pending-requests').textContent = String(pending);
 
-        function toggleTablePassword(index) {
-            const emps = getEmployees();
-            const emp = emps[index];
-            if (!emp) return;
-
-            const passSpan = document.getElementById(`pass-text-${index}`);
-            const eyeBtn = document.getElementById(`eye-btn-${index}`);
-            if (!passSpan || !eyeBtn) return;
-
-            if (passSpan.innerText === '••••••') {
-                passSpan.textContent = emp.userId ? 'محمي في Supabase' : String(emp.password || '');
-                passSpan.style.letterSpacing = 'normal';
-                eyeBtn.classList.remove('fa-eye');
-                eyeBtn.classList.add('fa-eye-slash');
-            } else {
-                passSpan.textContent = '••••••';
-                passSpan.style.letterSpacing = '2px';
-                eyeBtn.classList.remove('fa-eye-slash');
-                eyeBtn.classList.add('fa-eye');
+                if (!allRequests.length) {
+                    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">لا توجد طلبات حالياً.</td></tr>';
+                    return;
+                }
+                tbody.innerHTML = allRequests.map((r) => {
+                    const st = String(r.status || 'pending');
+                    const bc = st === 'approved' ? 'badge-approved' : st === 'rejected' ? 'badge-rejected' : 'badge-pending';
+                    const bt = st === 'approved' ? 'مقبول' : st === 'rejected' ? 'مرفوض' : 'بانتظار المراجعة';
+                    const act = st === 'pending'
+                        ? `<button type="button" class="btn btn-success btn-sm" onclick="decideRequest('${escapeHtml(r.id)}','approved')">قبول</button>
+                           <button type="button" class="btn btn-danger btn-sm" onclick="decideRequest('${escapeHtml(r.id)}','rejected')">رفض</button>`
+                        : '—';
+                    return `
+                        <tr>
+                            <td><strong>${escapeHtml(r.full_name)}</strong></td>
+                            <td>${escapeHtml(r.id_number)}</td>
+                            <td>${escapeHtml(r.guardian_phone)}</td>
+                            <td>${escapeHtml(r.grade)}</td>
+                            <td><span class="badge ${bc}">${bt}</span></td>
+                            <td style="white-space:nowrap;display:flex;gap:6px;">${act}</td>
+                        </tr>
+                    `;
+                }).join('');
             }
-        }
 
-        async function changeEmpRole(index) {
-            const emps = getEmployees();
-            if (!emps[index]) return;
-            const newRole = prompt('اختر الصلاحية الجديدة (معلم، إداري، مشرف حلقة، مدير عام):', emps[index].role);
-            if (newRole && newRole.trim()) {
-                emps[index].role = newRole.trim();
-                if (cloudStorage && emps[index].userId) {
-                    try {
-                        await cloudStorage.adminUpdateStaffProfile(emps[index].userId, {
-                            fullName: emps[index].fullname,
-                            role: arRoleToDbRole(emps[index].role)
+            window.handleManagerAddStudent = async function (e) {
+                e.preventDefault();
+                const sb = getSupabaseClient();
+                if (!sb) { setInlineMsg('ms-status', 'تعذر الإضافة حالياً.', 'error'); return; }
+
+                const psychSel = document.getElementById('ms-psych-status').value;
+                const healthSel = document.getElementById('ms-health-status').value;
+                const payload = {
+                    full_name: document.getElementById('ms-full-name').value.trim(),
+                    id_number: document.getElementById('ms-id-number').value.trim(),
+                    guardian_phone: document.getElementById('ms-guardian-phone').value.trim(),
+                    nationality: document.getElementById('ms-nationality').value.trim(),
+                    grade: document.getElementById('ms-grade').value.trim(),
+                    birth_date: document.getElementById('ms-birth-date').value,
+                    circle_name: document.getElementById('ms-circle-name').value.trim(),
+                    family_status: document.getElementById('ms-family-status').value.trim(),
+                    psychological_status: psychSel === 'أخرى' ? document.getElementById('ms-psych-other').value.trim() : psychSel,
+                    health_status: healthSel === 'أخرى' ? document.getElementById('ms-health-other').value.trim() : healthSel,
+                    email: document.getElementById('ms-email').value.trim()
+                };
+
+                try {
+                    const { error } = await sb.from('students').insert(payload);
+                    if (error) { setInlineMsg('ms-status', 'تعذر حفظ الطالب.', 'error'); return; }
+                    document.getElementById('manager-add-student-form').reset();
+                    toggleOther('psych');
+                    toggleOther('health');
+                    setInlineMsg('ms-status', 'تمت إضافة الطالب وإسناده للحلقة بنجاح.', 'success');
+                    await loadAllData();
+                } catch {
+                    setInlineMsg('ms-status', 'تعذر حفظ الطالب.', 'error');
+                }
+            };
+
+            window.setDailyHolidayToday = async function () {
+                const sb = getSupabaseClient();
+                const today = getTodayIso();
+                try {
+                    if (sb) {
+                        await sb.from('holidays').insert({ holiday_type: 'daily', start_date: today, end_date: today });
+                    }
+                    setInlineMsg('daily-holiday-msg', `تم اعتماد اليوم (${today}) إجازة للجميع.`, 'success');
+                    renderStaffAttendance(true);
+                } catch {
+                    setInlineMsg('daily-holiday-msg', 'تعذر حفظ الإجازة اليومية.', 'error');
+                }
+            };
+
+            window.changeCalMonth = function (delta) {
+                calDate = new Date(calDate.getFullYear(), calDate.getMonth() + delta, 1);
+                renderHolidayCalendar();
+            };
+
+            window.renderHolidayCalendar = function () {
+                const grid = document.getElementById('holiday-calendar-grid');
+                const title = document.getElementById('cal-month-title');
+                const year = calDate.getFullYear();
+                const month = calDate.getMonth();
+                title.textContent = calDate.toLocaleDateString('ar-SA', { year: 'numeric', month: 'long' });
+
+                const startVal = document.getElementById('long-holiday-start').value;
+                const endVal = document.getElementById('long-holiday-end').value;
+
+                // أسماء الأيام من الأحد (0) إلى السبت (6)
+                const dayNames = ['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
+                let html = dayNames.map((n, i) => {
+                    const isWk = i === 4 || i === 5 || i === 6; // الخميس، الجمعة، السبت
+                    return `<div class="cal-day-name ${isWk ? 'weekend-name' : ''}">${n}</div>`;
+                }).join('');
+
+                const firstDay = new Date(year, month, 1).getDay();
+                const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+                for (let i = 0; i < firstDay; i++) {
+                    html += '<div class="cal-cell empty"></div>';
+                }
+
+                for (let d = 1; d <= daysInMonth; d++) {
+                    const dow = new Date(year, month, d).getDay();
+                    const isWk = dow === 4 || dow === 5 || dow === 6; // خميس، جمعة، سبت شفاف
+                    const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+                    const isSel = iso === startVal || iso === endVal;
+                    const inRange = startVal && endVal && iso > startVal && iso < endVal;
+                    html += `<div class="cal-cell ${isWk ? 'weekend-transparent' : ''} ${isSel ? 'selected' : ''} ${inRange ? 'in-range' : ''}" onclick="pickCalendarDate('${iso}')">${d}</div>`;
+                }
+                grid.innerHTML = html;
+            };
+
+            window.pickCalendarDate = function (iso) {
+                const startEl = document.getElementById('long-holiday-start');
+                const endEl = document.getElementById('long-holiday-end');
+                if (selectingStart || !startEl.value) {
+                    startEl.value = iso;
+                    endEl.value = '';
+                    selectingStart = false;
+                } else {
+                    if (iso < startEl.value) {
+                        endEl.value = startEl.value;
+                        startEl.value = iso;
+                    } else {
+                        endEl.value = iso;
+                    }
+                    selectingStart = true;
+                }
+                renderHolidayCalendar();
+            };
+
+            window.saveLongHoliday = async function () {
+                const startDate = document.getElementById('long-holiday-start').value;
+                const endDate = document.getElementById('long-holiday-end').value;
+                if (!startDate || !endDate) {
+                    setInlineMsg('long-holiday-msg', 'يرجى تحديد تاريخ البداية والنهاية.', 'error');
+                    return;
+                }
+                try {
+                    const sb = getSupabaseClient();
+                    if (sb) {
+                        await sb.from('holidays').insert({ holiday_type: 'extended', start_date: startDate, end_date: endDate });
+                    }
+                    setInlineMsg('long-holiday-msg', `تم اعتماد الإجازة المطولة من ${startDate} إلى ${endDate}.`, 'success');
+                } catch {
+                    setInlineMsg('long-holiday-msg', 'تعذر حفظ الإجازة المطولة.', 'error');
+                }
+            };
+
+            window.decideRequest = async function (id, decision) {
+                const sb = getSupabaseClient();
+                if (!sb) return;
+                const row = allRequests.find((x) => String(x.id) === String(id));
+                try {
+                    await sb.from('student_registration_requests').update({ status: decision, reviewed_at: new Date().toISOString() }).eq('id', id);
+                    if (decision === 'approved' && row) {
+                        await sb.from('students').insert({
+                            full_name: row.full_name,
+                            id_number: row.id_number,
+                            guardian_phone: row.guardian_phone,
+                            nationality: row.nationality,
+                            grade: row.grade,
+                            birth_date: row.birth_date,
+                            psychological_status: row.psychological_status,
+                            family_status: row.family_status,
+                            health_status: row.health_status,
+                            email: row.email
                         });
-                    } catch (err) {
-                        alert(err?.message || 'تعذر تحديث الصلاحية في السحابة.');
-                        return;
                     }
+                    await loadAllData();
+                } catch {
+                    setGlobalStatus('تعذر تحديث الطلب.', 'error');
                 }
-                saveEmployees(emps);
-                if (typeof syncToCloud === 'function') {
-                    syncToCloud(
-                        'تعديل صلاحية موظف',
-                        getActiveManagerName(),
-                        `الاسم: ${emps[index].fullname} | الصلاحية الجديدة: ${emps[index].role}`,
-                        { sheet: typeof SHEETS_12 !== 'undefined' ? SHEETS_12.EMPLOYEES : undefined }
-                    );
-                }
-                await refreshManagerView();
-                alert('تم تحديث الصلاحية بنجاح.');
-            }
-        }
+            };
 
-        async function toggleFreezeEmp(index) {
-            const emps = getEmployees();
-            if (!emps[index]) return;
-            const nextFrozen = emps[index].status !== 'مجمد';
-            if (cloudStorage && emps[index].userId) {
+            async function loadAllData() {
+                const sb = getSupabaseClient();
+                if (!sb) return;
+
                 try {
-                    await cloudStorage.adminToggleStaffFreeze(emps[index].userId, nextFrozen);
-                } catch (err) {
-                    alert(err?.message || 'تعذر تحديث حالة الحساب في السحابة.');
-                    return;
-                }
-            }
-            emps[index].status = nextFrozen ? 'مجمد' : 'نشط';
-            saveEmployees(emps);
-            if (typeof syncToCloud === 'function') {
-                syncToCloud(
-                    'تحديث حالة موظف',
-                    getActiveManagerName(),
-                    `الاسم: ${emps[index].fullname} | الحالة: ${emps[index].status}`,
-                    { sheet: typeof SHEETS_12 !== 'undefined' ? SHEETS_12.EMPLOYEES : undefined }
-                );
-            }
-            await refreshManagerView();
-        }
+                    const { data: students } = await sb.from('students').select('*').order('full_name', { ascending: true });
+                    allStudents = students || [];
+                } catch { allStudents = []; }
 
-        async function deleteEmp(index) {
-            const emps = getEmployees();
-            const deleted = emps[index];
-            if (!deleted) return;
-
-            if (confirm(`هل أنت متأكد من حذف الموظف (${deleted.fullname}) نهائياً من النظام؟`)) {
-                if (cloudStorage && deleted.userId) {
-                    try {
-                        await cloudStorage.adminDeleteStaff(deleted.userId);
-                    } catch (err) {
-                        alert(err?.message || 'تعذر حذف الموظف من السحابة.');
-                        return;
-                    }
-                }
-                emps.splice(index, 1);
-                saveEmployees(emps);
-
-                if (typeof syncToCloud === 'function') {
-                    syncToCloud(
-                        'حذف موظف',
-                        getActiveManagerName(),
-                        `الاسم: ${deleted.fullname} | المستخدم: ${deleted.username || ''}`,
-                        {
-                            sheet: typeof SHEETS_12 !== 'undefined' ? SHEETS_12.EMPLOYEES : 'employees',
-                            data: { fullname: deleted.fullname, username: deleted.username || '' }
-                        }
-                    );
-                }
-
-                await refreshManagerView();
-                alert('تم حذف الموظف بنجاح.');
-            }
-        }
-
-        function resolveTeacherStaffId(inputVal) {
-            const raw = String(inputVal || '').trim();
-            if (!raw) return null;
-            const emps = getEmployees();
-            const byId = emps.find(e => String(e.username || '').trim().toLowerCase() === raw.toLowerCase());
-            if (byId) return String(byId.username).trim().toUpperCase();
-            const byName = emps.find(e => String(e.fullname || '').trim() === raw);
-            if (byName && byName.username) return String(byName.username).trim().toUpperCase();
-            if (/^[a-zA-Z0-9_-]{2,20}$/.test(raw)) return raw.toUpperCase();
-            return null;
-        }
-
-        async function addNewRing() {
-            const name = document.getElementById('ring-name-input').value.trim();
-            const teacher = document.getElementById('ring-teacher-input').value.trim();
-
-            if (!name || !teacher) {
-                alert('يرجى إدخال اسم الحلقة واسم المعلم المسؤول.');
-                return;
-            }
-
-            const teacherStaffId = resolveTeacherStaffId(teacher);
-
-            if (cloudStorage) {
                 try {
-                    await cloudStorage.adminCreateHalaqa({
-                        name,
-                        teacherStaffId
-                    });
-                    await syncAdminDataFromCloud();
-                    alert(`تمت إضافة الحلقة (${name}) وربطها بالشيخ بنجاح.`);
-                    document.getElementById('ring-name-input').value = '';
-                    document.getElementById('ring-teacher-input').value = '';
-                    await refreshManagerView();
-                    return;
-                } catch (err) {
-                    alert(err?.message || 'تعذر إضافة الحلقة في السحابة.');
-                    return;
-                }
-            }
+                    const { data: reqs } = await sb.from('student_registration_requests').select('*').order('created_at', { ascending: false });
+                    allRequests = reqs || [];
+                } catch { allRequests = []; }
 
-            const rings = getRings();
-            rings.push({
-                name,
-                teacher,
-                teacherStaffId,
-                attendanceRate: '%',
-                absenceRate: '%',
-                totalPoints: '0 نقطة',
-                studentsCount: '0 طالباً',
-                studentsData: []
-            });
-            saveRings(rings);
-
-            if (typeof syncToCloud === 'function') {
-                syncToCloud(
-                    'إضافة حلقة',
-                    getActiveManagerName(),
-                    `الحلقة: ${name} | المعلم: ${teacher}`,
-                    { sheet: typeof SHEETS_12 !== 'undefined' ? SHEETS_12.RINGS : undefined }
-                );
-            }
-
-            alert(`تمت إضافة الحلقة (${name}) بنجاح.`);
-            document.getElementById('ring-name-input').value = '';
-            document.getElementById('ring-teacher-input').value = '';
-            await refreshManagerView();
-        }
-
-        function loadRingsTable() {
-            const tbody = document.getElementById('rings-table-body');
-            const rings = getRings();
-
-            if (rings.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="3" style="text-align: center; color: var(--gray);">لا توجد حلقات مضافة حتى الآن.</td></tr>`;
-                return;
-            }
-
-            tbody.innerHTML = '';
-            rings.forEach((ring, index) => {
-                const tr = document.createElement('tr');
-                tr.innerHTML = `
-                    <td><strong>${escapeHtml(ring.name)}</strong></td>
-                    <td>${escapeHtml(ring.teacher)}</td>
-                    <td>
-                        <button type="button" class="btn" style="padding: 5px 10px; font-size: 0.8rem;" onclick="editRing(${index})"><i class="fa-solid fa-pen-to-square"></i> تعديل</button>
-                        <button type="button" class="btn btn-info" style="padding: 5px 10px; font-size: 0.8rem;" onclick="showRingDetails(${index})"><i class="fa-solid fa-circle-info"></i> بيانات الحلقة</button>
-                        <button type="button" class="btn btn-danger" style="padding: 5px 10px; font-size: 0.8rem;" onclick="deleteRing(${index})"><i class="fa-solid fa-trash"></i> حذف</button>
-                        <button type="button" class="btn btn-success" style="padding: 5px 10px; font-size: 0.8rem;" onclick="exportRingToSheet(${index})"><i class="fa-solid fa-file-excel"></i> تصدير لجوجل شيت</button>
-                    </td>
-                `;
-                tbody.appendChild(tr);
-            });
-        }
-
-        async function editRing(index) {
-            const rings = getRings();
-            const ring = rings[index];
-            if (!ring) return;
-
-            const newName = prompt('تعديل اسم الحلقة:', ring.name);
-            if (newName === null) return;
-
-            const newTeacher = prompt('تعديل الشيخ / المعلم المسؤول (المعرف الوظيفي أو الاسم):', ring.teacherStaffId || ring.teacher);
-            if (newTeacher === null) return;
-
-            ring.name = newName.trim() || ring.name;
-            ring.teacher = newTeacher.trim() || ring.teacher;
-            const resolvedId = resolveTeacherStaffId(ring.teacher);
-
-            if (cloudStorage && ring.id) {
                 try {
-                    await cloudStorage.adminUpdateHalaqa(ring.id, {
-                        name: ring.name,
-                        teacherStaffId: resolvedId
-                    });
-                    await syncAdminDataFromCloud();
-                    await refreshManagerView();
-                    alert('تم تعديل بيانات الحلقة وربط الشيخ بنجاح.');
-                    return;
-                } catch (err) {
-                    alert(err?.message || 'تعذر تعديل الحلقة في السحابة.');
-                    return;
-                }
-            }
+                    const { data: staff } = await sb.from('staff_profiles').select('*');
+                    allStaff = staff || [];
+                } catch { allStaff = []; }
 
-            rings[index] = ring;
-            saveRings(rings);
-
-            if (typeof syncToCloud === 'function') {
-                syncToCloud(
-                    'تعديل بيانات حلقة',
-                    getActiveManagerName(),
-                    `الحلقة: ${ring.name} | المعلم: ${ring.teacher}`,
-                    { sheet: typeof SHEETS_12 !== 'undefined' ? SHEETS_12.RINGS : undefined }
-                );
-            }
-
-            await refreshManagerView();
-            alert('تم تعديل بيانات الحلقة بنجاح.');
-        }
-
-        function showRingDetails(index) {
-            const rings = getRings();
-            const r = rings[index];
-            if (!r) return;
-            const count = Array.isArray(r.studentsData) ? r.studentsData.length : 0;
-            alert(`📊 تقرير بيانات (${r.name}):\n- المعلم المسؤول: ${r.teacher}\n- عدد الطلاب: ${count} طالباً\n- نسبة الحضور: ${r.attendanceRate || '95%'}\n- نسبة الغياب: ${r.absenceRate || '5%'}\n- إجمالي النقاط: ${r.totalPoints || '0 نقطة'}`);
-        }
-
-        async function deleteRing(index) {
-            const rings = getRings();
-            const deleted = rings[index];
-            if (!deleted) return;
-
-            if (confirm(`هل أنت متأكد من حذف الحلقة (${deleted.name})؟`)) {
-                if (cloudStorage && deleted.id) {
-                    try {
-                        await cloudStorage.adminDeleteHalaqa(deleted.id);
-                    } catch (err) {
-                        alert(err?.message || 'تعذر حذف الحلقة من السحابة.');
-                        return;
-                    }
-                }
-                rings.splice(index, 1);
-                saveRings(rings);
-
-                if (typeof syncToCloud === 'function') {
-                    syncToCloud(
-                        'حذف حلقة',
-                        getActiveManagerName(),
-                        `الحلقة: ${deleted.name}`,
-                        {
-                            sheet: typeof SHEETS_12 !== 'undefined' ? SHEETS_12.RINGS : 'rings',
-                            data: { ringName: deleted.name }
-                        }
-                    );
-                }
-
-                await refreshManagerView();
-                alert('تم حذف الحلقة بنجاح.');
-            }
-        }
-
-        async function exportRingToSheet(index) {
-            const rings = getRings();
-            const r = rings[index];
-            if (!r) return;
-
-            let report = `📈 تم تصدير بيانات حلقة (${r.name}) إلى Google Sheets بنجاح:\n`;
-            if (!r.studentsData || r.studentsData.length === 0) {
-                report += `(لا توجد بيانات طلاب مسجلة في هذه الحلقة بعد)`;
-            } else {
-                r.studentsData.forEach(st => {
-                    report += `• الطالب: ${st.name} | الحضور: ${Number(st.presentDays || 0)} | الغياب: ${Number(st.absentDays || 0)} | النقاط: ${Number(st.points || 0)}\n`;
-                });
-            }
-
-            if (typeof exportAllDataToCloud === 'function') {
+                let isHolidayToday = false;
                 try {
-                    await exportAllDataToCloud();
-                } catch (e) {
-                    console.warn('تعذر التصدير الكامل:', e);
-                }
-            } else if (typeof syncToCloud === 'function') {
-                syncToCloud(
-                    'تصدير حلقة لجوجل شيت',
-                    getActiveManagerName(),
-                    `الحلقة: ${r.name}`,
-                    { sheet: typeof SHEETS_12 !== 'undefined' ? SHEETS_12.RINGS : undefined }
-                );
-            }
-            alert(report);
-        }
-
-        async function logout() {
-            if (cloudStorage) {
-                try {
-                    await cloudStorage.logout();
+                    const today = getTodayIso();
+                    const { data: hols } = await sb.from('holidays').select('*').lte('start_date', today).gte('end_date', today);
+                    isHolidayToday = Array.isArray(hols) && hols.length > 0;
                 } catch {}
+
+                document.getElementById('stat-students-count').textContent = String(allStudents.length);
+                populateCircles();
+                filterStudentsTable();
+                renderStages();
+                renderStaffAttendance(isHolidayToday);
+                renderRequests();
             }
-            sessionStorage.removeItem('current_user_role');
-            sessionStorage.removeItem('current_user_name');
-            localStorage.removeItem('current_user_role');
-            localStorage.removeItem('current_user_name');
-            window.location.href = 'index.html';
-        }
+
+            window.logoutManager = async function () {
+                const sb = getSupabaseClient();
+                try { if (sb && sb.auth) await sb.auth.signOut(); } catch {}
+                window.location.replace('index.html');
+            };
+
+            window.addEventListener('DOMContentLoaded', async () => {
+                document.getElementById('today-date-label').textContent = getTodayIso();
+                renderHolidayCalendar();
+                const ok = await guardManagerAccess();
+                if (ok) await loadAllData();
+            });
+        })();
     </script>
 </body>
 </html>
