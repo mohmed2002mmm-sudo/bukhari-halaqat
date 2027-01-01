@@ -71,7 +71,7 @@
             text-decoration: none;
         }
         .btn:hover:not(:disabled) { background-color: var(--secondary); transform: translateY(-1px); }
-        .btn:disabled { opacity: 0.65; cursor: not-allowed; }
+        .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
         .btn-danger { background-color: var(--danger); }
         .btn-danger:hover:not(:disabled) { background-color: #c82333; }
         .btn-wa { background-color: #16a34a; color: #fff; padding: 6px 10px; font-size: 0.82rem; }
@@ -84,6 +84,8 @@
             border: 1px solid #bae6fd;
             box-shadow: 0 14px 35px rgba(3, 105, 161, 0.12);
             margin-bottom: 20px;
+            max-width: 100%;
+            overflow: hidden;
         }
         .card h3 {
             color: var(--primary);
@@ -105,6 +107,7 @@
             font-size: 1.05rem;
             margin-bottom: 14px;
             border: 1px solid #bae6fd;
+            word-break: break-word;
         }
 
         .form-group { margin-bottom: 15px; text-align: right; }
@@ -121,7 +124,13 @@
         }
         .form-control:focus { border-color: var(--secondary); background-color: #ffffff; outline: none; }
 
-        .data-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        .table-responsive {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .data-table { width: 100%; border-collapse: collapse; margin-top: 10px; min-width: 560px; }
         .data-table th, .data-table td { padding: 12px; text-align: right; border-bottom: 1px solid #e2e8f0; font-size: 0.9rem; vertical-align: top; }
         .data-table th { background-color: var(--sky-tint); color: var(--primary); }
 
@@ -140,6 +149,7 @@
             flex-wrap: wrap;
             gap: 8px;
             align-items: center;
+            max-width: 100%;
         }
         .eval-chip {
             display: inline-flex;
@@ -155,17 +165,8 @@
             cursor: pointer;
         }
         .eval-input {
-            width: 72px;
+            width: 68px;
             padding: 5px 7px;
-            border: 1.5px solid #cbd5e1;
-            border-radius: 7px;
-            font-size: 0.84rem;
-            font-weight: 700;
-            background: #ffffff;
-        }
-        .eval-text-input {
-            width: 150px;
-            padding: 5px 8px;
             border: 1.5px solid #cbd5e1;
             border-radius: 7px;
             font-size: 0.84rem;
@@ -199,6 +200,9 @@
             .logo-area h1 { font-size: 1rem; line-height: 1.45; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; word-break: break-word; }
             .user-panel { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
             .container { width: 100%; max-width: 100%; padding: 12px; }
+            .card { padding: 14px; }
+            .data-table { min-width: 100%; }
+            .data-table th, .data-table td { padding: 9px 7px; font-size: 0.82rem; }
         }
     </style>
 
@@ -223,15 +227,45 @@
     <div class="container">
 
         <div class="card">
-            <h3><i class="fa-solid fa-fingerprint"></i> تسجيل حضور وغياب المعلم</h3>
+            <h3><i class="fa-solid fa-fingerprint"></i> تسجيل دوام المعلم</h3>
             <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
-                <button type="button" id="teacher-present-btn" class="btn" onclick="markTeacherAttendance('present')">
-                    <i class="fa-solid fa-user-check"></i> تسجيل حضور
+                <button type="button" id="teacher-shift-start-btn" class="btn" onclick="markTeacherShift('start')">
+                    <i class="fa-solid fa-right-to-bracket"></i> بداية الدوام
                 </button>
-                <button type="button" id="teacher-absent-btn" class="btn btn-danger" onclick="markTeacherAttendance('absent')">
-                    <i class="fa-solid fa-user-xmark"></i> تسجيل غياب
+                <button type="button" id="teacher-shift-end-btn" class="btn btn-danger" onclick="markTeacherShift('end')">
+                    <i class="fa-solid fa-right-from-bracket"></i> نهاية الدوام
                 </button>
                 <span id="teacher-attendance-status" style="font-weight: 700; color: var(--secondary);"></span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3><i class="fa-solid fa-book-quran"></i> التجويد (الحلقة المختارة يومياً)</h3>
+            <div id="teacher-tajweed-banner" class="halaqa-banner">حلقة التجويد اليومية: جاري التحميل...</div>
+        </div>
+
+        <div class="card">
+            <h3><i class="fa-solid fa-users"></i> حلقتي وطلابي</h3>
+            <div id="teacher-halaqa-name-banner" class="halaqa-banner">الحلقة: جاري التحميل...</div>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>اسم الطالب، النقاط والتقييم الأسبوعي</th>
+                            <th>رقم ولي الأمر / واتساب</th>
+                            <th>اللون</th>
+                        </tr>
+                    </thead>
+                    <tbody id="teacher-students-body">
+                        <tr><td colspan="3" style="text-align: center; color: var(--gray);">جاري تحميل بيانات الطلاب...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div style="margin-top: 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                <button type="button" class="btn" onclick="saveStudentsEvaluation()">
+                    <i class="fa-solid fa-floppy-disk"></i> حفظ النقاط والتقييم الأسبوعي
+                </button>
+                <span id="teacher-eval-status" style="font-weight: 700; color: var(--secondary);"></span>
             </div>
         </div>
 
@@ -249,57 +283,20 @@
                 <i class="fa-solid fa-paper-plane"></i> إرسال للإدارة
             </button>
 
-            <table class="data-table" style="margin-top: 18px;">
-                <thead>
-                    <tr>
-                        <th>الرسالة</th>
-                        <th>رد الإدارة</th>
-                        <th>التاريخ</th>
-                    </tr>
-                </thead>
-                <tbody id="teacher-messages-history-body">
-                    <tr><td colspan="3" style="text-align: center; color: var(--gray);">لا توجد رسائل سابقة.</td></tr>
-                </tbody>
-            </table>
-        </div>
-
-        <div class="card">
-            <h3><i class="fa-solid fa-users"></i> حلقتي وطلابي</h3>
-            <div id="teacher-halaqa-name-banner" class="halaqa-banner">الحلقة: جاري التحميل...</div>
-            <table class="data-table">
-                <thead>
-                    <tr>
-                        <th>اسم الطالب، النقاط والتقييم الأسبوعي</th>
-                        <th>رقم ولي الأمر / واتساب</th>
-                        <th>اللون</th>
-                    </tr>
-                </thead>
-                <tbody id="teacher-students-body">
-                    <tr><td colspan="3" style="text-align: center; color: var(--gray);">جاري تحميل بيانات الطلاب...</td></tr>
-                </tbody>
-            </table>
-            <div style="margin-top: 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
-                <button type="button" class="btn" onclick="saveStudentsEvaluation()">
-                    <i class="fa-solid fa-floppy-disk"></i> حفظ النقاط والتقييم الأسبوعي
-                </button>
-                <span id="teacher-eval-status" style="font-weight: 700; color: var(--secondary);"></span>
+            <div class="table-responsive">
+                <table class="data-table" style="margin-top: 18px;">
+                    <thead>
+                        <tr>
+                            <th>الرسالة</th>
+                            <th>رد الإدارة</th>
+                            <th>التاريخ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="teacher-messages-history-body">
+                        <tr><td colspan="3" style="text-align: center; color: var(--gray);">لا توجد رسائل سابقة.</td></tr>
+                    </tbody>
+                </table>
             </div>
-        </div>
-
-        <div class="card">
-            <h3><i class="fa-solid fa-book-quran"></i> التجويد (الحلقة المختارة أسبوعياً)</h3>
-            <div id="teacher-tajweed-banner" class="halaqa-banner">حلقة التجويد لهذا الأسبوع: جاري التحميل...</div>
-            <table class="data-table">
-                <thead>
-                    <tr>
-                        <th>الحلقة المختارة للتجويد</th>
-                        <th>التاريخ</th>
-                    </tr>
-                </thead>
-                <tbody id="teacher-tajweed-history-body">
-                    <tr><td colspan="2" style="text-align: center; color: var(--gray);">لا يوجد سجل للتجويد حالياً.</td></tr>
-                </tbody>
-            </table>
         </div>
 
     </div>
@@ -308,8 +305,11 @@
         let cloudStorage = null;
         let cloudClient = null;
         let currentHalaqaId = null;
+        let sessionLocked = false;
+        let inactivityTimer = null;
 
         const EVAL_STORAGE_KEY = 'bukhari_teacher_student_evals_v1';
+        const IDLE_TIMEOUT_MS = 15 * 60 * 1000;
 
         function getSupabaseClient() {
             if (window.bukhariSupabase) return window.bukhariSupabase;
@@ -355,6 +355,11 @@
             const month = String(now.getMonth() + 1).padStart(2, '0');
             const day = String(now.getDate()).padStart(2, '0');
             return `${year}-${month}-${day}`;
+        }
+
+        function isWeekendOffDay() {
+            const day = new Date().getDay(); // 4=الخميس، 5=الجمعة، 6=السبت
+            return day === 4 || day === 5 || day === 6;
         }
 
         function colorCodeToHex(code) {
@@ -417,7 +422,6 @@
                 Boolean(evalData.notebook) ||
                 Boolean(evalData.quran) ||
                 Boolean(evalData.reviewChecked) ||
-                Boolean(String(evalData.reviewText || '').trim()) ||
                 Number(evalData.hifz20 || 0) > 0 ||
                 Number(evalData.murajaah20 || 0) > 0;
 
@@ -462,7 +466,7 @@
         }
 
         function onEvalChange(rowEl) {
-            const reviewTextInput = rowEl.querySelector('.eval-review-text');
+            if (sessionLocked) return;
             const thobeCb = rowEl.querySelector('.eval-thobe');
             const notebookCb = rowEl.querySelector('.eval-notebook');
             const quranCb = rowEl.querySelector('.eval-quran');
@@ -479,7 +483,6 @@
             murajaahInput.value = String(murajaah20);
 
             const record = {
-                reviewText: reviewTextInput.value,
                 thobe: thobeCb.checked,
                 notebook: notebookCb.checked,
                 quran: quranCb.checked,
@@ -504,7 +507,6 @@
 
         function renderStudentRow(studentName, phone, colorHex, studentKey) {
             const saved = getSavedEvals()[studentKey] || {
-                reviewText: '',
                 thobe: false,
                 notebook: false,
                 quran: false,
@@ -526,24 +528,21 @@
                         <strong>${escapeHtml(studentName)}</strong>
                         <div class="student-eval-box">
                             <span class="points-pill">النقاط: ${pts}</span>
-                            <label>المراجعة:
-                                <input type="text" class="eval-text-input eval-review-text" value="${escapeHtml(saved.reviewText || '')}" placeholder="ممتاز / جيد جداً" onchange="onEvalChange(this.closest('.student-eval-box'))">
-                            </label>
+                            <label class="eval-chip"><input type="checkbox" class="eval-thobe" ${saved.thobe ? 'checked' : ''} onchange="onEvalChange(this.closest('tr').querySelector('.student-eval-box'))"> الثوب (5)</label>
+                            <label class="eval-chip"><input type="checkbox" class="eval-notebook" ${saved.notebook ? 'checked' : ''} onchange="onEvalChange(this.closest('tr').querySelector('.student-eval-box'))"> الدفتر (5)</label>
+                            <label class="eval-chip"><input type="checkbox" class="eval-quran" ${saved.quran ? 'checked' : ''} onchange="onEvalChange(this.closest('tr').querySelector('.student-eval-box'))"> القرآن (5)</label>
+                            <label class="eval-chip"><input type="checkbox" class="eval-review-check" ${saved.reviewChecked ? 'checked' : ''} onchange="onEvalChange(this.closest('tr').querySelector('.student-eval-box'))"> المراجعة (10)</label>
                         </div>
                         <div class="student-eval-box">
-                            <label class="eval-chip"><input type="checkbox" class="eval-thobe" ${saved.thobe ? 'checked' : ''} onchange="onEvalChange(this.closest('.student-eval-box'))"> الثوب (5)</label>
-                            <label class="eval-chip"><input type="checkbox" class="eval-notebook" ${saved.notebook ? 'checked' : ''} onchange="onEvalChange(this.closest('.student-eval-box'))"> الدفتر (5)</label>
-                            <label class="eval-chip"><input type="checkbox" class="eval-quran" ${saved.quran ? 'checked' : ''} onchange="onEvalChange(this.closest('.student-eval-box'))"> القرآن (5)</label>
-                            <label class="eval-chip"><input type="checkbox" class="eval-review-check" ${saved.reviewChecked ? 'checked' : ''} onchange="onEvalChange(this.closest('.student-eval-box'))"> المراجعة (10)</label>
+                            <label>الحفظ (20):
+                                <input type="number" min="0" max="20" step="1" class="eval-input eval-hifz-input" value="${hifz20}" onchange="onEvalChange(this.closest('tr').querySelector('.student-eval-box'))">
+                            </label>
+                            <label>المراجعة (20):
+                                <input type="number" min="0" max="20" step="1" class="eval-input eval-murajaah-input" value="${murajaah20}" onchange="onEvalChange(this.closest('tr').querySelector('.student-eval-box'))">
+                            </label>
                         </div>
                         <div class="student-eval-box">
                             <span class="rating-pill">التقييم الأسبوعي — الحفظ: ${escapeHtml(hRating)} | المراجعة: ${escapeHtml(mRating)}</span>
-                            <label>الحفظ (20):
-                                <input type="number" min="0" max="20" step="1" class="eval-input eval-hifz-input" value="${hifz20}" onchange="onEvalChange(this.closest('.student-eval-box'))">
-                            </label>
-                            <label>المراجعة (20):
-                                <input type="number" min="0" max="20" step="1" class="eval-input eval-murajaah-input" value="${murajaah20}" onchange="onEvalChange(this.closest('.student-eval-box'))">
-                            </label>
                         </div>
                     </td>
                     <td>
@@ -560,6 +559,7 @@
         }
 
         async function saveStudentsEvaluation() {
+            if (sessionLocked) return;
             const rows = document.querySelectorAll('#teacher-students-body tr[data-student-key]');
             if (!rows.length) return;
 
@@ -568,7 +568,6 @@
 
             for (const row of rows) {
                 const key = row.dataset.studentKey;
-                const reviewText = row.querySelector('.eval-review-text').value.trim();
                 const thobe = row.querySelector('.eval-thobe').checked;
                 const notebook = row.querySelector('.eval-notebook').checked;
                 const quran = row.querySelector('.eval-quran').checked;
@@ -577,7 +576,7 @@
                 const murajaah20 = clampGrade20(row.querySelector('.eval-murajaah-input').value);
 
                 const record = {
-                    reviewText, thobe, notebook, quran, reviewChecked,
+                    thobe, notebook, quran, reviewChecked,
                     hifz20, murajaah20,
                     hifzRating: scoreToRating(hifz20),
                     murajaahRating: scoreToRating(murajaah20),
@@ -612,52 +611,88 @@
             alert('تم حفظ النقاط والتقييم الأسبوعي بنجاح.');
         }
 
+        function updateShiftButtonsState(startDone, endDone) {
+            const startBtn = document.getElementById('teacher-shift-start-btn');
+            const endBtn = document.getElementById('teacher-shift-end-btn');
+            const offDay = isWeekendOffDay();
+
+            if (startBtn) startBtn.disabled = offDay || Boolean(startDone);
+            if (endBtn) endBtn.disabled = offDay || Boolean(endDone);
+        }
+
         async function checkTeacherAttendanceState() {
             const userName = getActiveTeacherName();
             const todayKey = getLocalDateKey();
-            const key = `teacher_attendance_${userName}_${todayKey}`;
-            let saved = localStorage.getItem(key);
+            const startKey = `teacher_shift_start_${userName}_${todayKey}`;
+            const endKey = `teacher_shift_end_${userName}_${todayKey}`;
+            const startSaved = localStorage.getItem(startKey);
+            const endSaved = localStorage.getItem(endKey);
             const statusEl = document.getElementById('teacher-attendance-status');
 
-            if (!saved && cloudStorage) {
+            if (isWeekendOffDay()) {
+                updateShiftButtonsState(true, true);
+                if (statusEl) statusEl.textContent = 'تسجيل الدوام معطل يوم الخميس والجمعة والسبت.';
+                return;
+            }
+
+            if (!startSaved && !endSaved && cloudStorage) {
                 try {
                     const cloudAtt = await cloudStorage.getTodayOwnStaffAttendance(todayKey);
                     if (cloudAtt && cloudAtt.status) {
-                        const label = cloudAtt.status === 'absent' ? 'غائب' : 'حاضر';
                         const timeLabel = cloudAtt.created_at
                             ? new Date(cloudAtt.created_at).toLocaleTimeString('ar-SA')
                             : todayKey;
-                        saved = `${label} (${timeLabel})`;
-                        localStorage.setItem(key, saved);
+                        if (cloudAtt.status === 'absent') {
+                            localStorage.setItem(endKey, timeLabel);
+                        } else {
+                            localStorage.setItem(startKey, timeLabel);
+                        }
                     }
                 } catch (err) {
                     console.warn('تعذر التحقق من حضور المعلم اليومي في السحابة:', err);
                 }
             }
 
-            if (saved && statusEl) {
-                statusEl.textContent = `حالة اليوم: ${saved}`;
+            const s = localStorage.getItem(startKey);
+            const e = localStorage.getItem(endKey);
+            updateShiftButtonsState(Boolean(s), Boolean(e));
+
+            if (statusEl) {
+                const parts = [];
+                if (s) parts.push(`بداية الدوام: ${s}`);
+                if (e) parts.push(`نهاية الدوام: ${e}`);
+                statusEl.textContent = parts.length ? parts.join(' | ') : 'لم يتم تسجيل الدوام اليوم.';
             }
         }
 
-        async function markTeacherAttendance(mode) {
+        async function markTeacherShift(mode) {
+            if (sessionLocked || isWeekendOffDay()) return;
+
             const userName = getActiveTeacherName();
             const todayKey = getLocalDateKey();
+            const key = mode === 'end'
+                ? `teacher_shift_end_${userName}_${todayKey}`
+                : `teacher_shift_start_${userName}_${todayKey}`;
+
+            if (localStorage.getItem(key)) {
+                alert('تم تسجيل هذا الإجراء مسبقاً لليوم ولا يمكن تكراره.');
+                return;
+            }
+
             const nowTime = new Date().toLocaleTimeString('ar-SA');
-            const label = mode === 'absent' ? 'غائب' : 'حاضر';
+            const label = mode === 'end' ? 'نهاية الدوام' : 'بداية الدوام';
 
             if (cloudStorage) {
                 try {
-                    await cloudStorage.recordOwnStaffAttendance(mode === 'absent' ? 'absent' : 'present', todayKey);
+                    await cloudStorage.recordOwnStaffAttendance(mode === 'end' ? 'absent' : 'present', todayKey);
                 } catch (err) {
-                    alert(err?.message || 'تعذر تسجيل الحضور في السحابة.');
+                    alert(err?.message || 'تعذر تسجيل الدوام في السحابة.');
                     return;
                 }
             }
 
-            localStorage.setItem(`teacher_attendance_${userName}_${todayKey}`, `${label} (${nowTime})`);
-            const statusEl = document.getElementById('teacher-attendance-status');
-            if (statusEl) statusEl.textContent = `حالة اليوم: ${label} (${nowTime})`;
+            localStorage.setItem(key, nowTime);
+            await checkTeacherAttendanceState();
 
             if (typeof syncToCloud === 'function') {
                 syncToCloud(
@@ -734,8 +769,7 @@
 
         async function loadTeacherTajweedSelection(myHalaqa = null) {
             const banner = document.getElementById('teacher-tajweed-banner');
-            const tbody = document.getElementById('teacher-tajweed-history-body');
-            if (!banner || !tbody) return;
+            if (!banner) return;
 
             const halaqaNameMap = {};
             if (myHalaqa && myHalaqa.id !== undefined) {
@@ -757,7 +791,7 @@
                             halaqaNameMap[String(h.id)] = h.name;
                         });
                     }
-                    const cloudTajweed = await cloudStorage.listWeeklySelections({ selectionType: 'tajweed', limit: 15 });
+                    const cloudTajweed = await cloudStorage.listWeeklySelections({ selectionType: 'tajweed', limit: 10 });
                     items = (cloudTajweed || []).map(row => ({
                         halaqa_name: halaqaNameMap[String(row.halaqa_id)] || row.notes || '-',
                         period_date: row.period_date || '-'
@@ -778,19 +812,13 @@
             }
 
             if (items.length === 0) {
-                banner.textContent = 'حلقة التجويد لهذا الأسبوع: لم تحدد بعد';
-                tbody.innerHTML = `<tr><td colspan="2" style="text-align: center; color: var(--gray);">لا يوجد سجل للتجويد حالياً.</td></tr>`;
+                banner.textContent = 'حلقة التجويد اليومية: لم تحدد بعد';
                 return;
             }
 
-            const latest = items[0];
-            banner.textContent = `حلقة التجويد لهذا الأسبوع: ${latest.halaqa_name} (${latest.period_date})`;
-            tbody.innerHTML = items.map(item => `
-                <tr>
-                    <td><strong>${escapeHtml(item.halaqa_name)}</strong></td>
-                    <td><small style="color: var(--gray);">${escapeHtml(item.period_date)}</small></td>
-                </tr>
-            `).join('');
+            const todayKey = getLocalDateKey();
+            const todayItem = items.find(i => i.period_date === todayKey) || items[0];
+            banner.textContent = `حلقة التجويد اليومية: ${todayItem.halaqa_name} (${todayItem.period_date})`;
         }
 
         async function renderTeacherMessagesHistory() {
@@ -833,6 +861,7 @@
         }
 
         async function sendTeacherMessage() {
+            if (sessionLocked) return;
             const teacherName = getActiveTeacherName() || 'المعلم';
             const textEl = document.getElementById('teacher-message-text');
             const text = textEl ? textEl.value.trim() : '';
@@ -871,6 +900,19 @@
             textEl.value = '';
             await renderTeacherMessagesHistory();
             alert('تم إرسال الرسالة إلى الإدارة بنجاح.');
+        }
+
+        function resetInactivityTimer() {
+            if (sessionLocked) return;
+            if (inactivityTimer) clearTimeout(inactivityTimer);
+            inactivityTimer = setTimeout(() => {
+                sessionLocked = true;
+                document.querySelectorAll('button, input, textarea, select, a').forEach(el => {
+                    el.setAttribute('disabled', 'true');
+                    el.style.pointerEvents = 'none';
+                });
+                logout();
+            }, IDLE_TIMEOUT_MS);
         }
 
         window.onload = async function() {
@@ -913,9 +955,16 @@
             const myHalaqa = await loadTeacherHalaqaAndStudents();
             await loadTeacherTajweedSelection(myHalaqa);
             await renderTeacherMessagesHistory();
+
+            ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(evt => {
+                window.addEventListener(evt, resetInactivityTimer, { passive: true });
+            });
+            resetInactivityTimer();
         };
 
         async function logout() {
+            sessionLocked = true;
+            if (inactivityTimer) clearTimeout(inactivityTimer);
             if (cloudStorage) {
                 try { await cloudStorage.logout(); } catch {}
             }
@@ -923,7 +972,7 @@
             sessionStorage.removeItem('current_user_name');
             localStorage.removeItem('current_user_role');
             localStorage.removeItem('current_user_name');
-            window.location.href = 'index.html';
+            window.location.replace('index.html');
         }
     </script>
 </body>
