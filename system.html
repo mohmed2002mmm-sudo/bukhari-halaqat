@@ -40,27 +40,13 @@
             z-index: 0;
         }
 
-        .container {
-            width: 100%;
-            max-width: 1180px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 1;
-        }
+        .container { width: 100%; max-width: 1180px; margin: 0 auto; position: relative; z-index: 1; }
 
-        /* الهيدر */
         .header {
-            background: #ffffff;
-            border: 1px solid #bae6fd;
-            border-radius: 20px;
-            padding: 16px 20px;
-            box-shadow: 0 12px 30px rgba(3, 105, 161, 0.12);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-bottom: 18px;
+            background: #ffffff; border: 1px solid #bae6fd; border-radius: 20px;
+            padding: 16px 20px; box-shadow: 0 12px 30px rgba(3, 105, 161, 0.12);
+            display: flex; justify-content: space-between; align-items: center;
+            gap: 12px; flex-wrap: wrap; margin-bottom: 18px;
         }
         .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
         .brand img {
@@ -69,9 +55,7 @@
         }
         .brand h1 { font-size: clamp(1.05rem, 2.5vw, 1.35rem); font-weight: 900; color: var(--primary); }
         .brand p { font-size: 0.85rem; color: var(--gray); font-weight: 600; }
-        .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
-        /* الأزرار */
         .btn {
             background: var(--primary); color: #fff; border: none;
             padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 0.9rem;
@@ -85,14 +69,11 @@
         .btn-success { background: var(--success); }
         .btn-danger { background: var(--danger); }
         .btn-warning { background: var(--warning); }
-        .btn-sm { padding: 6px 12px; font-size: 0.82rem; }
+        .btn-sm { padding: 6px 11px; font-size: 0.8rem; }
 
-        /* الإحصاءات */
         .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-            gap: 12px;
-            margin-bottom: 18px;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 12px; margin-bottom: 18px;
         }
         .stat-card {
             background: #fff; border: 1px solid #bae6fd; border-radius: 16px;
@@ -101,7 +82,6 @@
         .stat-card .label { font-size: 0.85rem; color: var(--gray); font-weight: 700; }
         .stat-card .value { font-size: 1.65rem; font-weight: 900; color: var(--primary); margin-top: 4px; }
 
-        /* شريط الحالة العام */
         .status-banner {
             background: #fff; border: 1px solid #bae6fd; border-radius: 12px;
             padding: 10px 14px; margin-bottom: 16px; font-size: 0.9rem; font-weight: 700;
@@ -111,45 +91,25 @@
         .status-banner.error { color: var(--danger); border-color: #fecaca; background: #fef2f2; }
         .status-banner.success { color: var(--success); border-color: #bbf7d0; background: #f0fdf4; }
 
-        /* الأقسام المنسدلة (Accordion) */
         .accordion-item {
-            background: #fff;
-            border: 1px solid #bae6fd;
-            border-radius: 18px;
+            background: #fff; border: 1px solid #bae6fd; border-radius: 18px;
             box-shadow: 0 10px 24px rgba(3, 105, 161, 0.09);
-            margin-bottom: 14px;
-            overflow: hidden;
+            margin-bottom: 14px; overflow: hidden;
         }
         .accordion-header {
-            width: 100%;
-            background: #fff;
-            border: none;
-            padding: 16px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            cursor: pointer;
-            text-align: right;
-            font-size: 1.05rem;
-            font-weight: 800;
-            color: var(--primary);
-            transition: 0.2s;
+            width: 100%; background: #fff; border: none; padding: 16px 20px;
+            display: flex; justify-content: space-between; align-items: center;
+            cursor: pointer; text-align: right; font-size: 1.05rem;
+            font-weight: 800; color: var(--primary); transition: 0.2s;
         }
         .accordion-header:hover { background: var(--sky-tint); }
         .accordion-title { display: flex; align-items: center; gap: 10px; }
         .accordion-arrow { transition: transform 0.25s ease; color: var(--secondary); }
         .accordion-item.open .accordion-arrow { transform: rotate(180deg); }
-        .accordion-body {
-            display: none;
-            padding: 0 20px 20px;
-            border-top: 1px solid var(--accent);
-            animation: fadeIn 0.25s ease;
-        }
+        .accordion-body { display: none; padding: 0 20px 20px; border-top: 1px solid var(--accent); animation: fadeIn 0.25s ease; }
         .accordion-item.open .accordion-body { display: block; padding-top: 18px; }
-
         @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* النماذج */
         .form-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
         .form-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
         .form-group { margin-bottom: 12px; }
@@ -161,46 +121,35 @@
         .form-control:focus { outline: none; border-color: var(--secondary); background: #fff; }
         .hidden { display: none !important; }
 
-        /* الجداول */
         .table-wrap { width: 100%; overflow-x: auto; border-radius: 12px; border: 1px solid #e2e8f0; }
-        table { width: 100%; border-collapse: collapse; min-width: 680px; }
+        table { width: 100%; border-collapse: collapse; min-width: 700px; }
         th, td {
             padding: 11px 10px; border-bottom: 1px solid #e2e8f0;
             text-align: right; font-size: 0.88rem; vertical-align: middle;
         }
         th { background: var(--sky-tint); color: var(--primary); font-weight: 800; white-space: nowrap; }
 
-        /* الشارات */
         .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; white-space: nowrap; }
         .badge-pending { background: #fef3c7; color: var(--warning); }
         .badge-approved { background: #dcfce7; color: var(--success); }
         .badge-rejected { background: #fee2e2; color: var(--danger); }
         .badge-not-started { background: var(--accent); color: var(--primary); }
 
-        /* تقويم الإجازة المطولة (الخميس والجمعة والسبت شفافين) */
         .holiday-box {
             background: var(--sky-tint); border: 1.5px solid #bae6fd;
             border-radius: 14px; padding: 16px; margin-bottom: 14px;
         }
         .holiday-box h3 { font-size: 1rem; color: var(--primary); margin-bottom: 10px; }
-        .calendar-header {
-            display: flex; justify-content: space-between; align-items: center;
-            margin-bottom: 10px; gap: 8px;
-        }
-        .calendar-grid {
-            display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
-            gap: 6px; text-align: center;
-        }
+        .calendar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
+        .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; text-align: center; }
         .cal-day-name { font-size: 0.78rem; font-weight: 800; color: var(--primary); padding: 6px 2px; }
         .cal-day-name.weekend-name { opacity: 0.45; }
         .cal-cell {
             padding: 8px 4px; border-radius: 9px; font-size: 0.85rem; font-weight: 700;
-            background: #fff; border: 1px solid #cbd5e1; cursor: pointer;
-            transition: 0.15s; user-select: none;
+            background: #fff; border: 1px solid #cbd5e1; cursor: pointer; transition: 0.15s; user-select: none;
         }
         .cal-cell:hover:not(.empty) { border-color: var(--secondary); background: var(--accent); }
         .cal-cell.empty { background: transparent; border-color: transparent; cursor: default; }
-        /* أيام الخميس(4) والجمعة(5) والسبت(6) شفافة */
         .cal-cell.weekend-transparent { opacity: 0.35; background: #f8fafc; }
         .cal-cell.selected { background: var(--primary) !important; color: #fff !important; opacity: 1 !important; border-color: var(--primary); }
         .cal-cell.in-range { background: #bae6fd !important; color: var(--primary) !important; opacity: 1 !important; }
@@ -209,6 +158,18 @@
         .inline-msg { margin-top: 8px; font-size: 0.88rem; font-weight: 700; color: var(--primary); }
         .inline-msg.success { color: var(--success); }
         .inline-msg.error { color: var(--danger); }
+
+        /* نافذة اختيار الحلقة عند قبول الطلب */
+        .modal-backdrop {
+            position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45);
+            display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+        }
+        .modal-backdrop.open { display: flex; }
+        .modal-card {
+            width: 100%; max-width: 440px; background: #fff; border-radius: 18px;
+            border: 1px solid #bae6fd; padding: 20px; box-shadow: 0 20px 45px rgba(3, 105, 161, 0.25);
+        }
+        .modal-card h3 { color: var(--primary); font-size: 1.1rem; margin-bottom: 12px; }
 
         @media (max-width: 700px) {
             body { padding: 12px; }
@@ -220,16 +181,12 @@
         }
     </style>
 
-    <!-- إيقاف سجل الأخطاء نهائياً -->
     <script>
         (function () {
             const noop = function () {};
             if (window.console) {
-                console.log = noop;
-                console.info = noop;
-                console.warn = noop;
-                console.error = noop;
-                console.debug = noop;
+                console.log = noop; console.info = noop; console.warn = noop;
+                console.error = noop; console.debug = noop;
             }
             window.onerror = function () { return true; };
             window.addEventListener('unhandledrejection', function (e) {
@@ -252,18 +209,14 @@
                     <p id="manager-subtitle">الإدارة العامة للنظام</p>
                 </div>
             </div>
-            <div class="header-actions">
-                <a href="teacher.html" class="btn btn-outline"><i class="fa-solid fa-chalkboard-user"></i> المعلمين</a>
-                <a href="admin.html" class="btn btn-outline"><i class="fa-solid fa-user-shield"></i> الإشراف</a>
-                <button type="button" class="btn btn-danger" onclick="logoutManager()">
-                    <i class="fa-solid fa-right-from-bracket"></i> خروج
-                </button>
-            </div>
+            <button type="button" class="btn btn-danger" onclick="logoutManager()">
+                <i class="fa-solid fa-right-from-bracket"></i> خروج
+            </button>
         </header>
 
         <div id="global-status" class="status-banner"></div>
 
-        <!-- الإحصاءات العامة (بدون المدير العام والأدمن في حضور/غياب الموظفين) -->
+        <!-- الإحصاءات (بدون المدير العام والأدمن في حضور/غياب الموظفين) -->
         <section class="stats-grid">
             <div class="stat-card">
                 <div class="label">حضور الموظفين اليوم</div>
@@ -283,22 +236,22 @@
             </div>
         </section>
 
-        <!-- 1) البحث عن بيانات طالب + التصدير إلى Google Sheets -->
+        <!-- 1) سجل البحث عن بيانات طالب + التصدير -->
         <section class="accordion-item" id="sec-search">
             <button type="button" class="accordion-header" onclick="toggleAccordion('sec-search')">
-                <span class="accordion-title"><i class="fa-solid fa-magnifying-glass"></i> البحث عن بيانات طالب وتصدير البيانات (Google Sheets)</span>
+                <span class="accordion-title"><i class="fa-solid fa-magnifying-glass"></i> سجل البحث عن بيانات طالب وتصدير البيانات (Google Sheets)</span>
                 <i class="fa-solid fa-chevron-down accordion-arrow"></i>
             </button>
             <div class="accordion-body">
                 <div class="toolbar">
-                    <div style="flex: 2; min-width: 200px;">
+                    <div style="flex: 2; min-width: 190px;">
                         <label style="display:block;font-size:0.85rem;font-weight:700;margin-bottom:5px;">بحث بالاسم أو الهوية أو الجوال</label>
                         <input type="text" id="search-student-input" class="form-control" oninput="filterStudentsTable()">
                     </div>
-                    <div style="flex: 1; min-width: 170px;">
-                        <label style="display:block;font-size:0.85rem;font-weight:700;margin-bottom:5px;">تصفية حسب الحلقة</label>
-                        <select id="export-circle-select" class="form-control" onchange="filterStudentsTable()">
-                            <option value="all">جميع الحلقات</option>
+                    <div style="flex: 1; min-width: 180px;">
+                        <label style="display:block;font-size:0.85rem;font-weight:700;margin-bottom:5px;">اختر الحلقة</label>
+                        <select id="search-circle-select" class="form-control" onchange="filterStudentsTable()">
+                            <option value="all">اختر الحلقة (الكل)</option>
                         </select>
                     </div>
                     <button type="button" class="btn btn-success" onclick="exportStudentsToSheet('circle')">
@@ -316,14 +269,13 @@
                                 <th>الهوية / الإقامة</th>
                                 <th>جوال ولي الأمر</th>
                                 <th>الحلقة</th>
-                                <th>المرحلة</th>
                                 <th>الجنسية</th>
                                 <th>الحالة النفسية</th>
                                 <th>الحالة الصحية</th>
                             </tr>
                         </thead>
                         <tbody id="students-search-tbody">
-                            <tr><td colspan="8" style="text-align:center;">لا توجد بيانات معروضة حالياً.</td></tr>
+                            <tr><td colspan="7" style="text-align:center;">لا توجد بيانات معروضة حالياً.</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -364,9 +316,10 @@
                             <input type="date" id="ms-birth-date" class="form-control" required>
                         </div>
                         <div class="form-group">
-                            <label for="ms-circle-name">اسم الحلقة المنضم إليها الطالب</label>
-                            <input type="text" id="ms-circle-name" class="form-control" list="circles-datalist" required>
-                            <datalist id="circles-datalist"></datalist>
+                            <label for="ms-circle-select">الحلقة المنضم إليها الطالب</label>
+                            <select id="ms-circle-select" class="form-control" required>
+                                <option value="">اختر الحلقة...</option>
+                            </select>
                         </div>
                         <div class="form-group">
                             <label for="ms-family-status">حالة الطالب الأسرية</label>
@@ -377,7 +330,6 @@
                             <input type="email" id="ms-email" class="form-control" required>
                         </div>
                     </div>
-
                     <div class="form-grid-2">
                         <div class="form-group">
                             <label for="ms-psych-status">حالة الطالب النفسية</label>
@@ -398,35 +350,114 @@
                             <input type="text" id="ms-health-other" class="form-control hidden" style="margin-top:8px;">
                         </div>
                     </div>
-
-                    <button type="submit" id="ms-submit-btn" class="btn">
-                        <i class="fa-solid fa-plus"></i> حفظ وإضافة الطالب للحلقة
-                    </button>
+                    <button type="submit" class="btn"><i class="fa-solid fa-plus"></i> حفظ وإضافة الطالب</button>
                     <div id="ms-status" class="inline-msg"></div>
                 </form>
             </div>
         </section>
 
-        <!-- 3) الإجازة (يومية + مطولة) -->
+        <!-- 3) الحلقات وإضافة حلقة -->
+        <section class="accordion-item" id="sec-circles">
+            <button type="button" class="accordion-header" onclick="toggleAccordion('sec-circles')">
+                <span class="accordion-title"><i class="fa-solid fa-mosque"></i> الحلقات وإضافة حلقة</span>
+                <i class="fa-solid fa-chevron-down accordion-arrow"></i>
+            </button>
+            <div class="accordion-body">
+                <form class="form-grid-3" onsubmit="handleAddCircle(event)" style="margin-bottom:14px;">
+                    <div class="form-group">
+                        <label for="new-circle-name">اسم الحلقة</label>
+                        <input type="text" id="new-circle-name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="new-circle-capacity">الحد الأقصى للطلاب</label>
+                        <input type="number" id="new-circle-capacity" class="form-control" min="1" value="25" required>
+                    </div>
+                    <div class="form-group" style="display:flex;align-items:flex-end;">
+                        <button type="submit" class="btn" style="width:100%;justify-content:center;">
+                            <i class="fa-solid fa-plus"></i> إضافة حلقة
+                        </button>
+                    </div>
+                </form>
+                <div id="circle-status" class="inline-msg" style="margin-bottom:10px;"></div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>اسم الحلقة</th>
+                                <th>عدد الطلاب</th>
+                                <th>السعة</th>
+                                <th>الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="circles-tbody">
+                            <tr><td colspan="4" style="text-align:center;">جاري التحميل...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4) الموظفين وإضافة موظف -->
+        <section class="accordion-item" id="sec-staff">
+            <button type="button" class="accordion-header" onclick="toggleAccordion('sec-staff')">
+                <span class="accordion-title"><i class="fa-solid fa-users-gear"></i> الموظفين وإضافة موظف</span>
+                <i class="fa-solid fa-chevron-down accordion-arrow"></i>
+            </button>
+            <div class="accordion-body">
+                <form class="form-grid-3" onsubmit="handleAddStaff(event)" style="margin-bottom:14px;">
+                    <div class="form-group">
+                        <label for="staff-full-name">اسم الموظف</label>
+                        <input type="text" id="staff-full-name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="staff-email">البريد الإلكتروني</label>
+                        <input type="email" id="staff-email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="staff-role">الدور</label>
+                        <select id="staff-role" class="form-control" required>
+                            <option value="teacher">معلم</option>
+                            <option value="supervisor">مشرف</option>
+                            <option value="monitor">مراقب</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <button type="submit" class="btn"><i class="fa-solid fa-user-tie"></i> إضافة موظف</button>
+                    </div>
+                </form>
+                <div id="staff-status" class="inline-msg" style="margin-bottom:10px;"></div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>الاسم</th>
+                                <th>البريد الإلكتروني</th>
+                                <th>الدور</th>
+                            </tr>
+                        </thead>
+                        <tbody id="staff-list-tbody">
+                            <tr><td colspan="3" style="text-align:center;">جاري التحميل...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5) الإجازة -->
         <section class="accordion-item" id="sec-holidays">
             <button type="button" class="accordion-header" onclick="toggleAccordion('sec-holidays')">
                 <span class="accordion-title"><i class="fa-solid fa-calendar-xmark"></i> الإجازة</span>
                 <i class="fa-solid fa-chevron-down accordion-arrow"></i>
             </button>
             <div class="accordion-body">
-                <!-- إجازة يومية للكل -->
                 <div class="holiday-box">
                     <h3><i class="fa-solid fa-sun"></i> إجازة يومية للكل</h3>
-                    <p style="font-size:0.88rem;color:var(--gray);margin-bottom:10px;">
-                        عند تفعيلها اليوم، لا يتم تسجيل حضور أو غياب للمعلمين والطلاب بتاريخ اليوم.
-                    </p>
                     <button type="button" class="btn btn-warning" onclick="setDailyHolidayToday()">
                         <i class="fa-solid fa-calendar-check"></i> اليوم إجازة (<span id="today-date-label"></span>)
                     </button>
                     <div id="daily-holiday-msg" class="inline-msg"></div>
                 </div>
 
-                <!-- إجازة مطولة -->
                 <div class="holiday-box">
                     <h3><i class="fa-solid fa-calendar-days"></i> إجازة مطولة (تبدأ وتنتهي)</h3>
                     <div class="form-grid-2" style="margin-bottom:12px;">
@@ -439,14 +470,12 @@
                             <input type="date" id="long-holiday-end" class="form-control" onchange="renderHolidayCalendar()">
                         </div>
                     </div>
-
                     <div class="calendar-header">
                         <button type="button" class="btn btn-outline btn-sm" onclick="changeCalMonth(-1)">الشهر السابق</button>
                         <strong id="cal-month-title" style="color:var(--primary);"></strong>
                         <button type="button" class="btn btn-outline btn-sm" onclick="changeCalMonth(1)">الشهر التالي</button>
                     </div>
                     <div class="calendar-grid" id="holiday-calendar-grid"></div>
-
                     <div style="margin-top:12px;">
                         <button type="button" class="btn" onclick="saveLongHoliday()">
                             <i class="fa-solid fa-floppy-disk"></i> اعتماد الإجازة المطولة
@@ -457,7 +486,7 @@
             </div>
         </section>
 
-        <!-- 4) حضور وغياب الموظفين (بدون المدير العام والأدمن + قاعدة قبل 6 مساءً) -->
+        <!-- 6) حضور وغياب الموظفين -->
         <section class="accordion-item" id="sec-staff-attendance">
             <button type="button" class="accordion-header" onclick="toggleAccordion('sec-staff-attendance')">
                 <span class="accordion-title"><i class="fa-solid fa-clipboard-user"></i> حضور وغياب الموظفين</span>
@@ -468,7 +497,7 @@
                     <table>
                         <thead>
                             <tr>
-                                <th>اسم الموظف / المعلم</th>
+                                <th>الاسم</th>
                                 <th>الدور</th>
                                 <th>وقت الحضور</th>
                                 <th>الحالة</th>
@@ -482,33 +511,33 @@
             </div>
         </section>
 
-        <!-- 5) المرحلية -->
+        <!-- 7) الطلاب المسجلين لاختبار المرحلية -->
         <section class="accordion-item" id="sec-stages">
             <button type="button" class="accordion-header" onclick="toggleAccordion('sec-stages')">
-                <span class="accordion-title"><i class="fa-solid fa-layer-group"></i> المرحلية</span>
+                <span class="accordion-title"><i class="fa-solid fa-graduation-cap"></i> الطلاب المسجلين لاختبار المرحلية</span>
                 <i class="fa-solid fa-chevron-down accordion-arrow"></i>
             </button>
             <div class="accordion-body">
-                <p style="font-size:0.9rem;color:var(--gray);margin-bottom:12px;">
-                    متابعة توزيع الطلاب حسب المرحلة الدراسية في المجمع.
-                </p>
                 <div class="table-wrap">
                     <table>
                         <thead>
                             <tr>
-                                <th>المرحلة الدراسية</th>
-                                <th>عدد الطلاب</th>
+                                <th>اسم الطالب</th>
+                                <th>الهوية / الإقامة</th>
+                                <th>الحلقة</th>
+                                <th>المرحلة</th>
+                                <th>الحالة</th>
                             </tr>
                         </thead>
                         <tbody id="stages-tbody">
-                            <tr><td colspan="2" style="text-align:center;">جاري التحميل...</td></tr>
+                            <tr><td colspan="5" style="text-align:center;">جاري التحميل...</td></tr>
                         </tbody>
                     </table>
                 </div>
             </div>
         </section>
 
-        <!-- 6) طلبات تسجيل الطلاب الجدد -->
+        <!-- 8) طلبات تسجيل الطلاب الجدد -->
         <section class="accordion-item" id="sec-requests">
             <button type="button" class="accordion-header" onclick="toggleAccordion('sec-requests')">
                 <span class="accordion-title"><i class="fa-solid fa-inbox"></i> طلبات تسجيل الطلاب الجدد</span>
@@ -522,13 +551,12 @@
                                 <th>اسم الطالب</th>
                                 <th>الهوية / الإقامة</th>
                                 <th>جوال ولي الأمر</th>
-                                <th>المرحلة</th>
                                 <th>الحالة</th>
                                 <th>الإجراء</th>
                             </tr>
                         </thead>
                         <tbody id="requests-tbody">
-                            <tr><td colspan="6" style="text-align:center;">جاري التحميل...</td></tr>
+                            <tr><td colspan="5" style="text-align:center;">جاري التحميل...</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -536,23 +564,39 @@
         </section>
     </div>
 
+    <!-- نافذة اختيار الحلقة عند قبول الطلب -->
+    <div id="approve-modal" class="modal-backdrop">
+        <div class="modal-card">
+            <h3>قبول الطلب وإسناد الحلقة</h3>
+            <p id="approve-student-name" style="font-size:0.92rem;font-weight:700;margin-bottom:10px;"></p>
+            <div class="form-group">
+                <label for="approve-circle-select">اختر الحلقة المنضم إليها الطالب</label>
+                <select id="approve-circle-select" class="form-control"></select>
+            </div>
+            <div style="display:flex;gap:8px;justify-content:flex-end;">
+                <button type="button" class="btn btn-success" onclick="confirmApproveRequest()">تأكيد القبول</button>
+                <button type="button" class="btn btn-outline" onclick="closeApproveModal()">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
     <script>
         (function () {
             'use strict';
 
             let sbClient = null;
+            let allCircles = [];
             let allStudents = [];
             let allStaff = [];
             let allRequests = [];
+            let stageStudents = [];
+            let pendingApproveId = null;
             let calDate = new Date();
             let selectingStart = true;
 
             function getSupabaseClient() {
                 if (sbClient) return sbClient;
-                if (window.bukhariSupabase) {
-                    sbClient = window.bukhariSupabase;
-                    return sbClient;
-                }
+                if (window.bukhariSupabase) { sbClient = window.bukhariSupabase; return sbClient; }
                 const cfg = window.BUKHARI_SUPABASE_CONFIG || {};
                 if (cfg.url && cfg.anonKey && window.supabase && typeof window.supabase.createClient === 'function') {
                     sbClient = window.supabase.createClient(cfg.url, cfg.anonKey);
@@ -564,10 +608,13 @@
 
             function getTodayIso() {
                 const d = new Date();
-                const y = d.getFullYear();
-                const m = String(d.getMonth() + 1).padStart(2, '0');
-                const day = String(d.getDate()).padStart(2, '0');
-                return `${y}-${m}-${day}`;
+                return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+            }
+
+            function escapeHtml(v) {
+                const d = document.createElement('div');
+                d.textContent = String(v ?? '');
+                return d.innerHTML;
             }
 
             function setGlobalStatus(msg, type) {
@@ -584,14 +631,8 @@
                 el.className = `inline-msg ${type || ''}`;
             }
 
-            function escapeHtml(v) {
-                const d = document.createElement('div');
-                d.textContent = String(v ?? '');
-                return d.innerHTML;
-            }
-
-            window.toggleAccordion = function (sectionId) {
-                const el = document.getElementById(sectionId);
+            window.toggleAccordion = function (id) {
+                const el = document.getElementById(id);
                 if (el) el.classList.toggle('open');
             };
 
@@ -606,16 +647,10 @@
 
             async function guardManagerAccess() {
                 const sb = getSupabaseClient();
-                if (!sb || !sb.auth) {
-                    window.location.replace('index.html');
-                    return false;
-                }
+                if (!sb || !sb.auth) { window.location.replace('index.html'); return false; }
                 try {
                     const { data } = await sb.auth.getSession();
-                    if (!data || !data.session) {
-                        window.location.replace('index.html');
-                        return false;
-                    }
+                    if (!data || !data.session) { window.location.replace('index.html'); return false; }
                     if (typeof createBukhariStorage === 'function') {
                         try {
                             const storage = createBukhariStorage(sb);
@@ -637,27 +672,52 @@
                 }
             }
 
-            function populateCircles() {
-                const circles = Array.from(new Set(allStudents.map((s) => String(s.circle_name || '').trim()).filter(Boolean)));
-                const sel = document.getElementById('export-circle-select');
-                const dl = document.getElementById('circles-datalist');
-                sel.innerHTML = '<option value="all">جميع الحلقات</option>' +
-                    circles.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
-                dl.innerHTML = circles.map((c) => `<option value="${escapeHtml(c)}">`).join('');
+            function renderCircleSelects() {
+                const options = allCircles.map((c) => {
+                    const name = c.name || c.circle_name || '';
+                    return `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`;
+                }).join('');
+
+                document.getElementById('search-circle-select').innerHTML =
+                    '<option value="all">اختر الحلقة (الكل)</option>' + options;
+                document.getElementById('ms-circle-select').innerHTML =
+                    '<option value="">اختر الحلقة...</option>' + options;
+                document.getElementById('approve-circle-select').innerHTML =
+                    '<option value="">اختر الحلقة...</option>' + options;
+
+                const tbody = document.getElementById('circles-tbody');
+                if (!allCircles.length) {
+                    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">لا توجد حلقات مسجلة في السحابة.</td></tr>';
+                    return;
+                }
+                tbody.innerHTML = allCircles.map((c) => {
+                    const name = c.name || c.circle_name || '—';
+                    const count = allStudents.filter((s) => String(s.circle_name || '') === String(name)).length;
+                    const cap = Number(c.capacity || 25);
+                    const full = count >= cap;
+                    return `
+                        <tr>
+                            <td><strong>${escapeHtml(name)}</strong></td>
+                            <td>${count}</td>
+                            <td>${cap}</td>
+                            <td><span class="badge ${full ? 'badge-rejected' : 'badge-approved'}">${full ? 'مكتمل العدد' : 'متاح'}</span></td>
+                        </tr>
+                    `;
+                }).join('');
             }
 
             window.filterStudentsTable = function () {
                 const q = document.getElementById('search-student-input').value.trim().toLowerCase();
-                const circle = document.getElementById('export-circle-select').value;
+                const circle = document.getElementById('search-circle-select').value;
                 const filtered = allStudents.filter((s) => {
                     const matchCircle = circle === 'all' || String(s.circle_name || '') === circle;
-                    const text = `${s.full_name || ''} ${s.id_number || ''} ${s.guardian_phone || ''}`.toLowerCase();
-                    return matchCircle && (!q || text.includes(q));
+                    const txt = `${s.full_name || ''} ${s.id_number || ''} ${s.guardian_phone || ''}`.toLowerCase();
+                    return matchCircle && (!q || txt.includes(q));
                 });
 
                 const tbody = document.getElementById('students-search-tbody');
                 if (!filtered.length) {
-                    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;">لا توجد نتائج مطابقة.</td></tr>';
+                    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;">لا توجد بيانات طلاب مطابقة.</td></tr>';
                     return;
                 }
                 tbody.innerHTML = filtered.map((s) => `
@@ -666,7 +726,6 @@
                         <td>${escapeHtml(s.id_number)}</td>
                         <td>${escapeHtml(s.guardian_phone)}</td>
                         <td>${escapeHtml(s.circle_name || '—')}</td>
-                        <td>${escapeHtml(s.grade || '—')}</td>
                         <td>${escapeHtml(s.nationality || '—')}</td>
                         <td>${escapeHtml(s.psychological_status || '—')}</td>
                         <td>${escapeHtml(s.health_status || '—')}</td>
@@ -674,131 +733,184 @@
                 `).join('');
             };
 
-            window.exportStudentsToSheet = function (scope) {
-                const circle = document.getElementById('export-circle-select').value;
-                const rows = scope === 'circle' && circle !== 'all'
-                    ? allStudents.filter((s) => String(s.circle_name || '') === circle)
-                    : allStudents;
-
-                if (!rows.length) {
-                    setGlobalStatus('لا توجد بيانات طلاب للتصدير.', 'error');
-                    return;
-                }
-
-                const headers = ['اسم الطالب', 'رقم الهوية/الإقامة', 'جوال ولي الأمر', 'الحلقة', 'المرحلة الدراسية', 'الجنسية', 'تاريخ الميلاد', 'الحالة النفسية', 'الحالة الأسرية', 'الحالة الصحية', 'البريد الإلكتروني'];
-                const csvLines = [headers.join(',')];
-                rows.forEach((s) => {
-                    const vals = [
-                        s.full_name, s.id_number, s.guardian_phone, s.circle_name, s.grade,
-                        s.nationality, s.birth_date, s.psychological_status, s.family_status, s.health_status, s.email
-                    ].map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`);
-                    csvLines.push(vals.join(','));
+            function downloadCsv(filename, headers, rows) {
+                const lines = [headers.join(',')];
+                rows.forEach((r) => {
+                    lines.push(r.map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','));
                 });
-
-                const blob = new Blob(['\uFEFF' + csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+                const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
-                a.href = url;
-                a.download = scope === 'circle' && circle !== 'all'
-                    ? `طلاب_حلقة_${circle}_${getTodayIso()}.csv`
-                    : `طلاب_مجمع_البخاري_${getTodayIso()}.csv`;
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
+                a.href = url; a.download = filename;
+                document.body.appendChild(a); a.click(); document.body.removeChild(a);
                 URL.revokeObjectURL(url);
-                setGlobalStatus('تم تصدير البيانات بصيغة CSV جاهزة للاستيراد في Google Sheets.', 'success');
-            };
-
-            function renderStages() {
-                const counts = {};
-                allStudents.forEach((s) => {
-                    const g = String(s.grade || 'غير محدد').trim() || 'غير محدد';
-                    counts[g] = (counts[g] || 0) + 1;
-                });
-                const entries = Object.entries(counts);
-                const tbody = document.getElementById('stages-tbody');
-                if (!entries.length) {
-                    tbody.innerHTML = '<tr><td colspan="2" style="text-align:center;">لا توجد مراحل مسجلة حالياً.</td></tr>';
-                    return;
-                }
-                tbody.innerHTML = entries.map(([g, c]) => `
-                    <tr><td><strong>${escapeHtml(g)}</strong></td><td>${c}</td></tr>
-                `).join('');
             }
 
-            function renderStaffAttendance(isHolidayToday) {
-                const tbody = document.getElementById('staff-attendance-tbody');
-                // استثناء المدير العام والأدمن بالكامل
-                const filteredStaff = allStaff.filter((m) => {
-                    const role = String(m.role || '').toLowerCase();
-                    return !['admin', 'general_manager', 'gm'].includes(role);
-                });
+            window.exportStudentsToSheet = function (scope) {
+                const circle = document.getElementById('search-circle-select').value;
+                const list = scope === 'circle' && circle !== 'all'
+                    ? allStudents.filter((s) => String(s.circle_name || '') === circle)
+                    : allStudents;
+                if (!list.length) { setGlobalStatus('لا توجد بيانات للتصدير.', 'error'); return; }
+                const headers = ['اسم الطالب', 'الهوية/الإقامة', 'جوال ولي الأمر', 'الحلقة', 'المرحلة', 'الجنسية', 'تاريخ الميلاد', 'الحالة النفسية', 'الحالة الأسرية', 'الحالة الصحية', 'البريد الإلكتروني'];
+                const rows = list.map((s) => [s.full_name, s.id_number, s.guardian_phone, s.circle_name, s.grade, s.nationality, s.birth_date, s.psychological_status, s.family_status, s.health_status, s.email]);
+                downloadCsv(scope === 'circle' && circle !== 'all' ? `حلقة_${circle}.csv` : 'طلاب_المجمع.csv', headers, rows);
+                setGlobalStatus('تم تصدير البيانات بصيغة CSV لـ Google Sheets.', 'success');
+            };
+
+            window.exportSingleRequest = function (id) {
+                const r = allRequests.find((x) => String(x.id) === String(id));
+                if (!r) return;
+                const headers = ['اسم الطالب', 'الهوية/الإقامة', 'جوال ولي الأمر', 'الجنسية', 'المرحلة', 'تاريخ الميلاد', 'الحالة النفسية', 'الحالة الأسرية', 'الحالة الصحية', 'البريد الإلكتروني'];
+                const rows = [[r.full_name, r.id_number, r.guardian_phone, r.nationality, r.grade, r.birth_date, r.psychological_status, r.family_status, r.health_status, r.email]];
+                downloadCsv(`طلب_${r.full_name || id}.csv`, headers, rows);
+                setGlobalStatus('تم تصدير بيانات الطلب لـ Google Sheets.', 'success');
+            };
+
+            window.openApproveModal = function (id) {
+                const r = allRequests.find((x) => String(x.id) === String(id));
+                if (!r) return;
+                pendingApproveId = id;
+                document.getElementById('approve-student-name').textContent = `الطالب: ${r.full_name || ''}`;
+                document.getElementById('approve-modal').classList.add('open');
+            };
+
+            window.closeApproveModal = function () {
+                pendingApproveId = null;
+                document.getElementById('approve-modal').classList.remove('open');
+            };
+
+            window.confirmApproveRequest = async function () {
+                const circleName = document.getElementById('approve-circle-select').value;
+                if (!pendingApproveId || !circleName) return;
+
+                const circleObj = allCircles.find((c) => String(c.name || c.circle_name || '') === circleName);
+                const countInCircle = allStudents.filter((s) => String(s.circle_name || '') === circleName).length;
+                const cap = Number(circleObj?.capacity || 25);
+
+                if (countInCircle >= cap) {
+                    const shouldDelete = confirm('اكتمل العدد في هذه الحلقة. هل تريد حذف الطلب؟');
+                    if (shouldDelete) {
+                        await deleteRequest(pendingApproveId);
+                    }
+                    closeApproveModal();
+                    return;
+                }
+
+                const r = allRequests.find((x) => String(x.id) === String(pendingApproveId));
+                const sb = getSupabaseClient();
+                try {
+                    if (sb && r) {
+                        await sb.from('students').insert({
+                            full_name: r.full_name,
+                            id_number: r.id_number,
+                            guardian_phone: r.guardian_phone,
+                            nationality: r.nationality,
+                            grade: r.grade,
+                            birth_date: r.birth_date,
+                            circle_name: circleName,
+                            psychological_status: r.psychological_status,
+                            family_status: r.family_status,
+                            health_status: r.health_status,
+                            email: r.email
+                        });
+                        await sb.from('student_registration_requests')
+                            .update({ status: 'approved', reviewed_at: new Date().toISOString() })
+                            .eq('id', pendingApproveId);
+                    }
+                    closeApproveModal();
+                    await loadAllData();
+                    setGlobalStatus(`تم قبول الطالب وإضافته إلى حلقة: ${circleName}`, 'success');
+                } catch {
+                    setGlobalStatus('تعذر إتمام القبول.', 'error');
+                }
+            };
+
+            async function deleteRequest(id) {
+                const sb = getSupabaseClient();
+                try {
+                    if (sb) await sb.from('student_registration_requests').delete().eq('id', id);
+                    await loadAllData();
+                } catch {}
+            }
+
+            function renderStaffSections(isHolidayToday) {
+                const nonAdmins = allStaff.filter((m) => !['admin', 'general_manager', 'gm'].includes(String(m.role || '').toLowerCase()));
+
+                const listBody = document.getElementById('staff-list-tbody');
+                listBody.innerHTML = nonAdmins.length
+                    ? nonAdmins.map((m) => `<tr><td><strong>${escapeHtml(m.full_name)}</strong></td><td>${escapeHtml(m.email)}</td><td>${escapeHtml(m.role)}</td></tr>`).join('')
+                    : '<tr><td colspan="3" style="text-align:center;">لا يوجد موظفون.</td></tr>';
 
                 const nowHour = new Date().getHours();
                 let present = 0;
                 let absentOrNotStarted = 0;
 
-                if (!filteredStaff.length) {
-                    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">لا يوجد موظفون مسجلون.</td></tr>';
-                    document.getElementById('stat-staff-present').textContent = '0';
-                    document.getElementById('stat-staff-absent').textContent = '0';
-                    return;
+                const attBody = document.getElementById('staff-attendance-tbody');
+                if (!nonAdmins.length) {
+                    attBody.innerHTML = '<tr><td colspan="4" style="text-align:center;">لا يوجد موظفون.</td></tr>';
+                } else {
+                    attBody.innerHTML = nonAdmins.map((m) => {
+                        const checkIn = m.today_check_in || null;
+                        let badge = '';
+                        if (isHolidayToday) {
+                            badge = '<span class="badge badge-not-started">إجازة</span>';
+                        } else if (checkIn) {
+                            present++;
+                            badge = '<span class="badge badge-approved">حاضر</span>';
+                        } else if (nowHour < 18) {
+                            absentOrNotStarted++;
+                            badge = '<span class="badge badge-not-started">لم يبدا دوام حتى الان</span>';
+                        } else {
+                            absentOrNotStarted++;
+                            badge = '<span class="badge badge-rejected">غائب</span>';
+                        }
+                        return `<tr><td><strong>${escapeHtml(m.full_name)}</strong></td><td>${escapeHtml(m.role)}</td><td>${escapeHtml(checkIn || '—')}</td><td>${badge}</td></tr>`;
+                    }).join('');
                 }
-
-                tbody.innerHTML = filteredStaff.map((m) => {
-                    const checkIn = m.today_check_in || null;
-                    let badge = '';
-                    if (isHolidayToday) {
-                        badge = '<span class="badge badge-not-started">إجازة</span>';
-                    } else if (checkIn) {
-                        present++;
-                        badge = '<span class="badge badge-approved">حاضر</span>';
-                    } else if (nowHour < 18) {
-                        absentOrNotStarted++;
-                        badge = '<span class="badge badge-not-started">لم يبدا دوام حتى الان</span>';
-                    } else {
-                        absentOrNotStarted++;
-                        badge = '<span class="badge badge-rejected">غائب</span>';
-                    }
-                    return `
-                        <tr>
-                            <td><strong>${escapeHtml(m.full_name || m.email || 'موظف')}</strong></td>
-                            <td>${escapeHtml(m.role || 'teacher')}</td>
-                            <td>${escapeHtml(checkIn || '—')}</td>
-                            <td>${badge}</td>
-                        </tr>
-                    `;
-                }).join('');
-
                 document.getElementById('stat-staff-present').textContent = String(present);
                 document.getElementById('stat-staff-absent').textContent = String(absentOrNotStarted);
             }
 
+            function renderStages() {
+                const tbody = document.getElementById('stages-tbody');
+                if (!stageStudents.length) {
+                    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">لا يوجد طلاب مسجلون لاختبار المرحلية حالياً.</td></tr>';
+                    return;
+                }
+                tbody.innerHTML = stageStudents.map((s) => `
+                    <tr>
+                        <td><strong>${escapeHtml(s.full_name)}</strong></td>
+                        <td>${escapeHtml(s.id_number)}</td>
+                        <td>${escapeHtml(s.circle_name || '—')}</td>
+                        <td>${escapeHtml(s.grade || '—')}</td>
+                        <td><span class="badge badge-pending">${escapeHtml(s.status || 'مسجل')}</span></td>
+                    </tr>
+                `).join('');
+            }
+
             function renderRequests() {
-                const tbody = document.getElementById('requests-tbody');
                 const pending = allRequests.filter((r) => r.status === 'pending').length;
                 document.getElementById('stat-pending-requests').textContent = String(pending);
-
+                const tbody = document.getElementById('requests-tbody');
                 if (!allRequests.length) {
-                    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">لا توجد طلبات حالياً.</td></tr>';
+                    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">لا توجد طلبات تسجيل حالياً.</td></tr>';
                     return;
                 }
                 tbody.innerHTML = allRequests.map((r) => {
                     const st = String(r.status || 'pending');
                     const bc = st === 'approved' ? 'badge-approved' : st === 'rejected' ? 'badge-rejected' : 'badge-pending';
                     const bt = st === 'approved' ? 'مقبول' : st === 'rejected' ? 'مرفوض' : 'بانتظار المراجعة';
-                    const act = st === 'pending'
-                        ? `<button type="button" class="btn btn-success btn-sm" onclick="decideRequest('${escapeHtml(r.id)}','approved')">قبول</button>
-                           <button type="button" class="btn btn-danger btn-sm" onclick="decideRequest('${escapeHtml(r.id)}','rejected')">رفض</button>`
-                        : '—';
                     return `
                         <tr>
                             <td><strong>${escapeHtml(r.full_name)}</strong></td>
                             <td>${escapeHtml(r.id_number)}</td>
                             <td>${escapeHtml(r.guardian_phone)}</td>
-                            <td>${escapeHtml(r.grade)}</td>
                             <td><span class="badge ${bc}">${bt}</span></td>
-                            <td style="white-space:nowrap;display:flex;gap:6px;">${act}</td>
+                            <td style="white-space:nowrap;display:flex;gap:6px;">
+                                <button type="button" class="btn btn-success btn-sm" onclick="openApproveModal('${escapeHtml(r.id)}')">قبول الطلب</button>
+                                <button type="button" class="btn btn-outline btn-sm" onclick="exportSingleRequest('${escapeHtml(r.id)}')">تصدير الطلب لجوجل شيت</button>
+                            </td>
                         </tr>
                     `;
                 }).join('');
@@ -807,8 +919,6 @@
             window.handleManagerAddStudent = async function (e) {
                 e.preventDefault();
                 const sb = getSupabaseClient();
-                if (!sb) { setInlineMsg('ms-status', 'تعذر الإضافة حالياً.', 'error'); return; }
-
                 const psychSel = document.getElementById('ms-psych-status').value;
                 const healthSel = document.getElementById('ms-health-status').value;
                 const payload = {
@@ -818,38 +928,56 @@
                     nationality: document.getElementById('ms-nationality').value.trim(),
                     grade: document.getElementById('ms-grade').value.trim(),
                     birth_date: document.getElementById('ms-birth-date').value,
-                    circle_name: document.getElementById('ms-circle-name').value.trim(),
+                    circle_name: document.getElementById('ms-circle-select').value,
                     family_status: document.getElementById('ms-family-status').value.trim(),
                     psychological_status: psychSel === 'أخرى' ? document.getElementById('ms-psych-other').value.trim() : psychSel,
                     health_status: healthSel === 'أخرى' ? document.getElementById('ms-health-other').value.trim() : healthSel,
                     email: document.getElementById('ms-email').value.trim()
                 };
-
                 try {
-                    const { error } = await sb.from('students').insert(payload);
-                    if (error) { setInlineMsg('ms-status', 'تعذر حفظ الطالب.', 'error'); return; }
+                    if (sb) await sb.from('students').insert(payload);
                     document.getElementById('manager-add-student-form').reset();
-                    toggleOther('psych');
-                    toggleOther('health');
-                    setInlineMsg('ms-status', 'تمت إضافة الطالب وإسناده للحلقة بنجاح.', 'success');
+                    toggleOther('psych'); toggleOther('health');
+                    setInlineMsg('ms-status', 'تمت إضافة الطالب بنجاح.', 'success');
                     await loadAllData();
-                } catch {
-                    setInlineMsg('ms-status', 'تعذر حفظ الطالب.', 'error');
-                }
+                } catch { setInlineMsg('ms-status', 'تعذر الإضافة.', 'error'); }
+            };
+
+            window.handleAddCircle = async function (e) {
+                e.preventDefault();
+                const sb = getSupabaseClient();
+                const name = document.getElementById('new-circle-name').value.trim();
+                const capacity = Number(document.getElementById('new-circle-capacity').value || 25);
+                try {
+                    if (sb) await sb.from('circles').insert({ name, capacity });
+                    document.getElementById('new-circle-name').value = '';
+                    setInlineMsg('circle-status', 'تمت إضافة الحلقة.', 'success');
+                    await loadAllData();
+                } catch { setInlineMsg('circle-status', 'تعذر إضافة الحلقة.', 'error'); }
+            };
+
+            window.handleAddStaff = async function (e) {
+                e.preventDefault();
+                const sb = getSupabaseClient();
+                const full_name = document.getElementById('staff-full-name').value.trim();
+                const email = document.getElementById('staff-email').value.trim();
+                const role = document.getElementById('staff-role').value;
+                try {
+                    if (sb) await sb.from('staff_profiles').insert({ full_name, email, role });
+                    e.target.reset();
+                    setInlineMsg('staff-status', 'تمت إضافة الموظف.', 'success');
+                    await loadAllData();
+                } catch { setInlineMsg('staff-status', 'تعذر إضافة الموظف.', 'error'); }
             };
 
             window.setDailyHolidayToday = async function () {
                 const sb = getSupabaseClient();
                 const today = getTodayIso();
                 try {
-                    if (sb) {
-                        await sb.from('holidays').insert({ holiday_type: 'daily', start_date: today, end_date: today });
-                    }
+                    if (sb) await sb.from('holidays').insert({ holiday_type: 'daily', start_date: today, end_date: today });
                     setInlineMsg('daily-holiday-msg', `تم اعتماد اليوم (${today}) إجازة للجميع.`, 'success');
-                    renderStaffAttendance(true);
-                } catch {
-                    setInlineMsg('daily-holiday-msg', 'تعذر حفظ الإجازة اليومية.', 'error');
-                }
+                    renderStaffSections(true);
+                } catch { setInlineMsg('daily-holiday-msg', 'تعذر الحفظ.', 'error'); }
             };
 
             window.changeCalMonth = function (delta) {
@@ -867,125 +995,68 @@
                 const startVal = document.getElementById('long-holiday-start').value;
                 const endVal = document.getElementById('long-holiday-end').value;
 
-                // أسماء الأيام من الأحد (0) إلى السبت (6)
                 const dayNames = ['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
-                let html = dayNames.map((n, i) => {
-                    const isWk = i === 4 || i === 5 || i === 6; // الخميس، الجمعة، السبت
-                    return `<div class="cal-day-name ${isWk ? 'weekend-name' : ''}">${n}</div>`;
-                }).join('');
+                let html = dayNames.map((n, i) => `<div class="cal-day-name ${(i===4||i===5||i===6)?'weekend-name':''}">${n}</div>`).join('');
 
                 const firstDay = new Date(year, month, 1).getDay();
                 const daysInMonth = new Date(year, month + 1, 0).getDate();
-
-                for (let i = 0; i < firstDay; i++) {
-                    html += '<div class="cal-cell empty"></div>';
-                }
+                for (let i = 0; i < firstDay; i++) html += '<div class="cal-cell empty"></div>';
 
                 for (let d = 1; d <= daysInMonth; d++) {
                     const dow = new Date(year, month, d).getDay();
-                    const isWk = dow === 4 || dow === 5 || dow === 6; // خميس، جمعة، سبت شفاف
+                    const isWk = dow === 4 || dow === 5 || dow === 6;
                     const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
                     const isSel = iso === startVal || iso === endVal;
                     const inRange = startVal && endVal && iso > startVal && iso < endVal;
-                    html += `<div class="cal-cell ${isWk ? 'weekend-transparent' : ''} ${isSel ? 'selected' : ''} ${inRange ? 'in-range' : ''}" onclick="pickCalendarDate('${iso}')">${d}</div>`;
+                    html += `<div class="cal-cell ${isWk?'weekend-transparent':''} ${isSel?'selected':''} ${inRange?'in-range':''}" onclick="pickCalendarDate('${iso}')">${d}</div>`;
                 }
                 grid.innerHTML = html;
             };
 
             window.pickCalendarDate = function (iso) {
-                const startEl = document.getElementById('long-holiday-start');
-                const endEl = document.getElementById('long-holiday-end');
-                if (selectingStart || !startEl.value) {
-                    startEl.value = iso;
-                    endEl.value = '';
-                    selectingStart = false;
-                } else {
-                    if (iso < startEl.value) {
-                        endEl.value = startEl.value;
-                        startEl.value = iso;
-                    } else {
-                        endEl.value = iso;
-                    }
+                const s = document.getElementById('long-holiday-start');
+                const e = document.getElementById('long-holiday-end');
+                if (selectingStart || !s.value) { s.value = iso; e.value = ''; selectingStart = false; }
+                else {
+                    if (iso < s.value) { e.value = s.value; s.value = iso; } else { e.value = iso; }
                     selectingStart = true;
                 }
                 renderHolidayCalendar();
             };
 
             window.saveLongHoliday = async function () {
-                const startDate = document.getElementById('long-holiday-start').value;
-                const endDate = document.getElementById('long-holiday-end').value;
-                if (!startDate || !endDate) {
-                    setInlineMsg('long-holiday-msg', 'يرجى تحديد تاريخ البداية والنهاية.', 'error');
-                    return;
-                }
+                const s = document.getElementById('long-holiday-start').value;
+                const e = document.getElementById('long-holiday-end').value;
+                if (!s || !e) { setInlineMsg('long-holiday-msg', 'يرجى تحديد البداية والنهاية.', 'error'); return; }
                 try {
                     const sb = getSupabaseClient();
-                    if (sb) {
-                        await sb.from('holidays').insert({ holiday_type: 'extended', start_date: startDate, end_date: endDate });
-                    }
-                    setInlineMsg('long-holiday-msg', `تم اعتماد الإجازة المطولة من ${startDate} إلى ${endDate}.`, 'success');
-                } catch {
-                    setInlineMsg('long-holiday-msg', 'تعذر حفظ الإجازة المطولة.', 'error');
-                }
-            };
-
-            window.decideRequest = async function (id, decision) {
-                const sb = getSupabaseClient();
-                if (!sb) return;
-                const row = allRequests.find((x) => String(x.id) === String(id));
-                try {
-                    await sb.from('student_registration_requests').update({ status: decision, reviewed_at: new Date().toISOString() }).eq('id', id);
-                    if (decision === 'approved' && row) {
-                        await sb.from('students').insert({
-                            full_name: row.full_name,
-                            id_number: row.id_number,
-                            guardian_phone: row.guardian_phone,
-                            nationality: row.nationality,
-                            grade: row.grade,
-                            birth_date: row.birth_date,
-                            psychological_status: row.psychological_status,
-                            family_status: row.family_status,
-                            health_status: row.health_status,
-                            email: row.email
-                        });
-                    }
-                    await loadAllData();
-                } catch {
-                    setGlobalStatus('تعذر تحديث الطلب.', 'error');
-                }
+                    if (sb) await sb.from('holidays').insert({ holiday_type: 'extended', start_date: s, end_date: e });
+                    setInlineMsg('long-holiday-msg', `تم اعتماد الإجازة من ${s} إلى ${e}.`, 'success');
+                } catch { setInlineMsg('long-holiday-msg', 'تعذر الحفظ.', 'error'); }
             };
 
             async function loadAllData() {
                 const sb = getSupabaseClient();
                 if (!sb) return;
 
-                try {
-                    const { data: students } = await sb.from('students').select('*').order('full_name', { ascending: true });
-                    allStudents = students || [];
-                } catch { allStudents = []; }
-
-                try {
-                    const { data: reqs } = await sb.from('student_registration_requests').select('*').order('created_at', { ascending: false });
-                    allRequests = reqs || [];
-                } catch { allRequests = []; }
-
-                try {
-                    const { data: staff } = await sb.from('staff_profiles').select('*');
-                    allStaff = staff || [];
-                } catch { allStaff = []; }
+                try { const { data } = await sb.from('circles').select('*').order('name'); allCircles = data || []; } catch { allCircles = []; }
+                try { const { data } = await sb.from('students').select('*').order('full_name'); allStudents = data || []; } catch { allStudents = []; }
+                try { const { data } = await sb.from('staff_profiles').select('*'); allStaff = data || []; } catch { allStaff = []; }
+                try { const { data } = await sb.from('student_registration_requests').select('*').order('created_at', { ascending: false }); allRequests = data || []; } catch { allRequests = []; }
+                try { const { data } = await sb.from('stage_exam_registrations').select('*'); stageStudents = data || []; } catch { stageStudents = []; }
 
                 let isHolidayToday = false;
                 try {
                     const today = getTodayIso();
-                    const { data: hols } = await sb.from('holidays').select('*').lte('start_date', today).gte('end_date', today);
-                    isHolidayToday = Array.isArray(hols) && hols.length > 0;
+                    const { data } = await sb.from('holidays').select('*').lte('start_date', today).gte('end_date', today);
+                    isHolidayToday = Array.isArray(data) && data.length > 0;
                 } catch {}
 
                 document.getElementById('stat-students-count').textContent = String(allStudents.length);
-                populateCircles();
+                renderCircleSelects();
                 filterStudentsTable();
+                renderStaffSections(isHolidayToday);
                 renderStages();
-                renderStaffAttendance(isHolidayToday);
                 renderRequests();
             }
 
