@@ -121,6 +121,23 @@
         }
     </style>
 
+    <script>
+        (function () {
+            const noop = function () {};
+            if (window.console) {
+                console.log = noop;
+                console.info = noop;
+                console.warn = noop;
+                console.error = noop;
+                console.debug = noop;
+            }
+            window.onerror = function () { return true; };
+            window.addEventListener('unhandledrejection', function (e) {
+                if (e && typeof e.preventDefault === 'function') e.preventDefault();
+            });
+        })();
+    </script>
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="config.js"></script>
     <script src="storage.js"></script>
@@ -199,7 +216,6 @@
                     <div id="login-status" class="status-msg"></div>
                 </form>
 
-                <!-- نموذج تسجيل طالب جديد -->
                 <form id="new-student-form" class="hidden" onsubmit="handleNewStudentRegister(event)">
                     <div class="form-grid-2">
                         <div class="form-group">
@@ -310,24 +326,21 @@
             const MAX_ATTEMPTS = 5;
             const LOCK_1_MS = 60 * 60 * 1000;
             const LOCK_2_MS = 24 * 60 * 60 * 1000;
+            const memoryGuard = new Map();
 
-            function getLockKey(mode, id) {
-                return `auth_guard_${mode || 'default'}_${String(id || '').trim().toLowerCase()}`;
+            function guardKey(mode, id) {
+                return `${mode || 'default'}:${String(id || '').trim().toLowerCase()}`;
             }
-            function getLockState(mode, id) {
-                try {
-                    const raw = sessionStorage.getItem(getLockKey(mode, id));
-                    if (!raw) return { fails: 0, cycles: 0, lockedUntil: 0 };
-                    const p = JSON.parse(raw);
-                    return { fails: Number(p.fails || 0), cycles: Number(p.cycles || 0), lockedUntil: Number(p.lockedUntil || 0) };
-                } catch { return { fails: 0, cycles: 0, lockedUntil: 0 }; }
+            function getLocalGuard(mode, id) {
+                return memoryGuard.get(guardKey(mode, id)) || { fails: 0, cycles: 0, lockedUntil: 0 };
             }
-            function setLockState(mode, id, st) {
-                try { sessionStorage.setItem(getLockKey(mode, id), JSON.stringify(st)); } catch {}
+            function setLocalGuard(mode, id, st) {
+                memoryGuard.set(guardKey(mode, id), st);
             }
-            function clearLockState(mode, id) {
-                try { sessionStorage.removeItem(getLockKey(mode, id)); } catch {}
+            function clearLocalGuard(mode, id) {
+                memoryGuard.delete(guardKey(mode, id));
             }
+
             function formatRemaining(ms) {
                 const totalMin = Math.max(1, Math.ceil(ms / 60000));
                 if (totalMin >= 60) {
@@ -437,8 +450,8 @@
             function getSupabaseClient() {
                 if (window.bukhariSupabase) return window.bukhariSupabase;
                 const cfg = window.BUKHARI_SUPABASE_CONFIG || {};
-                const url = cfg.url || localStorage.getItem('bukhari_supabase_url') || '';
-                const anonKey = cfg.anonKey || localStorage.getItem('bukhari_supabase_anon_key') || '';
+                const url = cfg.url || '';
+                const anonKey = cfg.anonKey || '';
                 if (url && anonKey && window.supabase && typeof window.supabase.createClient === 'function') {
                     window.bukhariSupabase = window.supabase.createClient(url, anonKey);
                     return window.bukhariSupabase;
@@ -446,9 +459,43 @@
                 return null;
             }
 
+            async function checkCloudLock(sb, mode, id) {
+                if (sb && typeof sb.rpc === 'function') {
+                    try {
+                        const { data, error } = await sb.rpc('get_login_lock_status', {
+                            p_identifier: id,
+                            p_account_type: mode || 'staff'
+                        });
+                        if (!error && data && Number(data.locked_until_ms || 0) > Date.now()) {
+                            return Number(data.locked_until_ms);
+                        }
+                    } catch {}
+                }
+                const st = getLocalGuard(mode, id);
+                return st.lockedUntil > Date.now() ? st.lockedUntil : 0;
+            }
+
             async function recordFailedAttemptCloud(sb, mode, id) {
+                if (sb && typeof sb.rpc === 'function') {
+                    try {
+                        const { data, error } = await sb.rpc('record_failed_login_attempt', {
+                            p_national_id: id,
+                            p_account_type: mode || 'staff'
+                        });
+                        if (!error && data) {
+                            const lockedUntil = Number(data.locked_until_ms || 0);
+                            const cycles = Number(data.lock_cycles || 0);
+                            if (lockedUntil > Date.now()) {
+                                return cycles >= 2
+                                    ? 'تم تجاوز الحد المسموح مرة أخرى. تم تجميد الحساب لمدة 24 ساعة.'
+                                    : 'تم تجاوز الحد المسموح. تم تجميد الحساب لمدة ساعة واحدة.';
+                            }
+                        }
+                    } catch {}
+                }
+
                 const now = Date.now();
-                const st = getLockState(mode, id);
+                const st = getLocalGuard(mode, id);
                 const nextFails = st.fails + 1;
                 let nextCycles = st.cycles;
                 let lockedUntil = st.lockedUntil;
@@ -460,13 +507,9 @@
                     msg = nextCycles === 1
                         ? 'تم تجاوز الحد المسموح. تم تجميد الحساب لمدة ساعة واحدة.'
                         : 'تم تجاوز الحد المسموح مرة أخرى. تم تجميد الحساب لمدة 24 ساعة.';
-                    setLockState(mode, id, { fails: 0, cycles: nextCycles, lockedUntil });
+                    setLocalGuard(mode, id, { fails: 0, cycles: nextCycles, lockedUntil });
                 } else {
-                    setLockState(mode, id, { fails: nextFails, cycles: nextCycles, lockedUntil: 0 });
-                }
-
-                if (sb && typeof sb.rpc === 'function') {
-                    try { await sb.rpc('record_failed_login_attempt', { p_national_id: id, p_account_type: mode || 'staff' }); } catch {}
+                    setLocalGuard(mode, id, { fails: nextFails, cycles: nextCycles, lockedUntil: 0 });
                 }
                 return msg;
             }
@@ -525,11 +568,23 @@
 
                 try {
                     const sb = getSupabaseClient();
-                    if (sb) {
-                        if (sb.functions && typeof sb.functions.invoke === 'function') {
-                            try { await sb.functions.invoke('register-new-student', { body: payload }); } catch {}
+                    if (!sb) {
+                        setStatus('register-status', 'تعذر إرسال الطلب حالياً.', false);
+                        return;
+                    }
+                    let sent = false;
+                    if (sb.functions && typeof sb.functions.invoke === 'function') {
+                        try {
+                            const { error } = await sb.functions.invoke('register-new-student', { body: payload });
+                            if (!error) sent = true;
+                        } catch {}
+                    }
+                    if (!sent) {
+                        const { error } = await sb.from('student_registration_requests').insert(payload);
+                        if (error) {
+                            setStatus('register-status', 'تعذر إرسال الطلب حالياً.', false);
+                            return;
                         }
-                        try { await sb.from('student_registration_requests').insert(payload); } catch {}
                     }
                     document.getElementById('new-student-form').reset();
                     toggleOtherField('psych');
@@ -551,14 +606,15 @@
                     setStatus('forgot-status', 'يرجى إدخال رقم هوية صحيح.', false);
                     return;
                 }
-                const st = getLockState(selectedMode, nationalId);
-                if (st.lockedUntil > Date.now()) {
-                    setStatus('forgot-status', `الحساب مجمد مؤقتاً. المتبقي: ${formatRemaining(st.lockedUntil - Date.now())}.`, false);
-                    return;
-                }
 
                 const sb = getSupabaseClient();
                 if (!sb) { setStatus('forgot-status', 'تعذر إتمام الطلب حالياً.', false); return; }
+
+                const lockedUntil = await checkCloudLock(sb, selectedMode, nationalId);
+                if (lockedUntil > Date.now()) {
+                    setStatus('forgot-status', `الحساب مجمد مؤقتاً. المتبقي: ${formatRemaining(lockedUntil - Date.now())}.`, false);
+                    return;
+                }
 
                 btn.disabled = true;
                 setStatus('forgot-status', 'جاري التحقق...', true);
@@ -591,14 +647,14 @@
                     return;
                 }
 
-                const st = getLockState(selectedMode, identifier);
-                if (st.lockedUntil > Date.now()) {
-                    setStatus('login-status', `الحساب مجمد مؤقتاً. المتبقي: ${formatRemaining(st.lockedUntil - Date.now())}.`, false);
-                    return;
-                }
-
                 const sb = getSupabaseClient();
                 if (!sb) { setStatus('login-status', 'تعذر إتمام الطلب حالياً.', false); return; }
+
+                const lockedUntil = await checkCloudLock(sb, selectedMode, identifier);
+                if (lockedUntil > Date.now()) {
+                    setStatus('login-status', `الحساب مجمد مؤقتاً. المتبقي: ${formatRemaining(lockedUntil - Date.now())}.`, false);
+                    return;
+                }
 
                 btn.disabled = true;
                 setStatus('login-status', 'جاري التحقق...', true);
@@ -611,8 +667,7 @@
                                     body: { national_id: identifier, password }
                                 });
                                 if (!error && data && data.verified) {
-                                    clearLockState('guardian', identifier);
-                                    sessionStorage.setItem('guardian_session_token', data.token || 'verified');
+                                    clearLocalGuard('guardian', identifier);
                                     window.location.replace('parent.html');
                                     return;
                                 }
@@ -624,7 +679,7 @@
                             setStatus('login-status', await recordFailedAttemptCloud(sb, 'guardian', identifier), false);
                             return;
                         }
-                        clearLockState('guardian', identifier);
+                        clearLocalGuard('guardian', identifier);
                         window.location.replace('parent.html');
                         return;
                     }
@@ -637,21 +692,15 @@
                     }
 
                     let role = 'teacher';
-                    let fullName = data.user.email || identifier;
                     if (typeof createBukhariStorage === 'function') {
                         try {
                             const storage = createBukhariStorage(sb);
                             const profile = await storage.getCurrentStaffProfile();
                             if (profile && profile.role) role = String(profile.role).toLowerCase();
-                            if (profile && profile.full_name) fullName = profile.full_name;
                         } catch {}
                     }
 
-                    clearLockState('staff', identifier);
-                    sessionStorage.setItem('current_user_name', fullName);
-                    sessionStorage.setItem('current_user_role', role);
-                    localStorage.setItem('current_user_name', fullName);
-                    localStorage.setItem('current_user_role', role);
+                    clearLocalGuard('staff', identifier);
 
                     if (role === 'admin' || role === 'general_manager' || role === 'gm') {
                         window.location.replace('system.html');
