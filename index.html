@@ -208,11 +208,11 @@
                         </div>
                         <div class="form-group">
                             <label for="student-id-number">رقم الهوية / الإقامة</label>
-                            <input type="text" id="student-id-number" class="form-control" inputmode="numeric" maxlength="10" placeholder="1xxxxxxxxx / 2xxxxxxxxx" required>
+                            <input type="text" id="student-id-number" class="form-control" inputmode="numeric" maxlength="10" required>
                         </div>
                         <div class="form-group">
                             <label for="guardian-phone">رقم ولي أمر الطالب</label>
-                            <input type="tel" id="guardian-phone" class="form-control" inputmode="tel" maxlength="15" placeholder="05xxxxxxxx" required>
+                            <input type="tel" id="guardian-phone" class="form-control" inputmode="tel" maxlength="15" required>
                         </div>
                         <div class="form-group">
                             <label for="student-nationality">الجنسية</label>
@@ -240,13 +240,13 @@
                             id="student-psych-other"
                             class="form-control hidden"
                             style="margin-top: 8px;"
-                            placeholder="اكتب تفاصيل الحالة النفسية..."
+                            required
                         >
                     </div>
 
                     <div class="form-group">
                         <label for="student-family-status">حالة الطالب الأسرية</label>
-                        <input type="text" id="student-family-status" class="form-control" placeholder="اكتب الحالة الأسرية..." required>
+                        <input type="text" id="student-family-status" class="form-control" required>
                     </div>
 
                     <div class="form-group">
@@ -261,13 +261,13 @@
                             id="student-health-other"
                             class="form-control hidden"
                             style="margin-top: 8px;"
-                            placeholder="اكتب ما يعاني منه الطالب صحياً..."
+                            required
                         >
                     </div>
 
                     <div class="form-group">
                         <label for="guardian-email">البريد الإلكتروني</label>
-                        <input type="email" id="guardian-email" class="form-control" placeholder="example@mail.com" required>
+                        <input type="email" id="guardian-email" class="form-control" required>
                     </div>
 
                     <button type="submit" id="register-student-btn" class="btn" style="width: 100%; justify-content: center;">
@@ -285,7 +285,6 @@
                             class="form-control"
                             inputmode="numeric"
                             maxlength="10"
-                            placeholder="1xxxxxxxxx"
                             required
                         >
                     </div>
@@ -373,8 +372,6 @@
                 document.getElementById('guardian-sub-tabs').classList.toggle('hidden', !isGuardian);
                 document.getElementById('login-id-label').textContent =
                     isGuardian ? 'رقم الهوية' : 'اسم المستخدم أو البريد الإلكتروني';
-                document.getElementById('login-identifier').placeholder =
-                    isGuardian ? '1xxxxxxxxx' : 'admin@example.com';
 
                 switchGuardianTab('login');
                 document.getElementById('login-identifier').focus();
