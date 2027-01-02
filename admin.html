@@ -284,6 +284,8 @@
                         <button type="button" id="admin-end-shift-btn" class="btn btn-danger" onclick="markAdminAttendance('end_shift')">
                             <i class="fa-solid fa-stop"></i> نهاية الدوام
                         </button>
+                        <!-- زر تشغيل طابور التنبيهات (إضافة جديدة) -->
+                        <button type="button" class="btn btn-info" onclick="adminRunNotifications(true)">معاينة طابور التنبيهات</button>
                         <span id="admin-attendance-status" style="font-weight:700;color:var(--primary);font-size:0.9rem;"></span>
                     </div>
                     <div class="stats-box" id="daily-attendance-stats-box">نسبة حضور الطلاب اليوم: 0% | نسبة غياب الطلاب اليوم: 0%</div>
@@ -1705,6 +1707,17 @@
         function deleteLocalAdminMessage(i) {
             const msgs = JSON.parse(localStorage.getItem('teachers_messages') || '[]');
             msgs.splice(i, 1); localStorage.setItem('teachers_messages', JSON.stringify(msgs)); loadAdminInboxMessages();
+        }
+
+        async function adminRunNotifications(dryRun = true) {
+            try {
+                const storage = window.bukhariStorage || initCloudStorage() || createBukhariStorage(getSupabaseClient());
+                const res = await storage.runNotificationsQueue({ dryRun, limit: 10 });
+                console.log('Notifications queue result:', res);
+                alert('تمت العملية بنجاح.');
+            } catch (err) {
+                alert('تعذر تنفيذ العملية: ' + (err.message || err));
+            }
         }
 
         function refreshAllTables() {
