@@ -250,6 +250,27 @@
             </div>
         </section>
 
+        <!-- قسم معالجة التنبيهات واستعادة كلمة المرور (إضافة جديدة) -->
+        <section id="auth-notify-panel" style="margin: 20px 0; padding: 16px; border: 1px solid #ddd; border-radius: 10px; background: #fff;">
+            <h3 style="margin-top: 0;">أدوات التنبيهات واستعادة كلمة المرور</h3>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px;">
+                <button type="button" onclick="handleRunNotifications(true)">معاينة طابور التنبيهات (تجريبي)</button>
+                <button type="button" onclick="handleRunNotifications(false)">تشغيل وإرسال طابور التنبيهات</button>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+                <input type="email" id="resetTargetEmail" placeholder="البريد الإلكتروني للمستهدف" style="padding: 8px; min-width: 240px;" />
+                <select id="resetTargetType" style="padding: 8px;">
+                    <option value="staff">موظف (staff)</option>
+                    <option value="guardian">ولي أمر (guardian)</option>
+                </select>
+                <button type="button" onclick="handleCreateResetRequest()">إنشاء طلب استعادة كلمة مرور</button>
+            </div>
+
+            <pre id="authNotifyResult" style="margin-top: 12px; padding: 10px; background: #f7f7f7; border-radius: 6px; overflow: auto; display: none;"></pre>
+        </section>
+
         <!-- 1) سجل البحث عن بيانات طالب + التصدير -->
         <section class="accordion-item" id="sec-search">
             <button type="button" class="accordion-header" onclick="toggleAccordion('sec-search')">
@@ -1763,6 +1784,42 @@
                 const sb = getSupabaseClient();
                 try { if (sb && sb.auth) await sb.auth.signOut(); } catch {}
                 window.location.replace('index.html');
+            };
+
+            window.handleRunNotifications = async function (dryRun) {
+                const out = document.getElementById('authNotifyResult');
+                if (out) { out.style.display = 'block'; out.textContent = 'جاري التنفيذ...'; }
+                try {
+                    const storage = window.bukhariStorage || initCloudStorage() || createBukhariStorage(getSupabaseClient());
+                    const res = await storage.runNotificationsQueue({ dryRun, limit: 10 });
+                    if (out) out.textContent = JSON.stringify(res, null, 2);
+                } catch (err) {
+                    if (out) out.textContent = 'خطأ: ' + (err.message || err);
+                }
+            };
+
+            window.handleCreateResetRequest = async function () {
+                const out = document.getElementById('authNotifyResult');
+                const emailEl = document.getElementById('resetTargetEmail');
+                const typeEl = document.getElementById('resetTargetType');
+                const targetEmail = (emailEl?.value || '').trim();
+                if (!targetEmail) {
+                    alert('الرجاء إدخال البريد الإلكتروني أولاً.');
+                    return;
+                }
+                if (out) { out.style.display = 'block'; out.textContent = 'جاري إنشاء الطلب...'; }
+                try {
+                    const storage = window.bukhariStorage || initCloudStorage() || createBukhariStorage(getSupabaseClient());
+                    const res = await storage.createPasswordResetRequest({
+                        targetType: typeEl?.value || 'staff',
+                        targetEmail,
+                        expiresMinutes: 60,
+                        enqueueNotification: true,
+                    });
+                    if (out) out.textContent = JSON.stringify(res, null, 2);
+                } catch (err) {
+                    if (out) out.textContent = 'خطأ: ' + (err.message || err);
+                }
             };
 
             window.addEventListener('DOMContentLoaded', async () => {
