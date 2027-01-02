@@ -87,7 +87,9 @@
         .data-table th { background-color: #f1f3f5; color: var(--primary); }
     </style>
 
-    <!-- ربط ملف التخزين المركزي السحابي -->
+    <!-- تهيئة عميل Supabase وملف التخزين المركزي السحابي -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
     <script src="storage.js"></script>
 </head>
 <body>
@@ -155,6 +157,53 @@
         let currentUiDay = getLocalDateStr();
         let isSavingSheet = false;
 
+        function resolveSupabaseClient() {
+            const existing = window.supabaseClient || window.bukhariSupabase || window.sb;
+            if (existing && typeof existing.from === 'function') {
+                window.supabaseClient = existing;
+                return existing;
+            }
+
+            const cfg = window.BUKHARI_CONFIG || window.SUPABASE_CONFIG || window.supabaseConfig || {};
+            const url = cfg.url || cfg.supabaseUrl || window.SUPABASE_URL;
+            const anonKey = cfg.anonKey || cfg.supabaseAnonKey || cfg.key || window.SUPABASE_ANON_KEY;
+
+            if (window.supabase && typeof window.supabase.createClient === 'function' && url && anonKey) {
+                const client = window.supabase.createClient(url, anonKey);
+                window.supabaseClient = client;
+                window.bukhariSupabase = client;
+                return client;
+            }
+
+            return null;
+        }
+
+        function ensureAttendanceCloud() {
+            const client = resolveSupabaseClient();
+
+            if (window.bukhariStorage && typeof window.bukhariStorage.saveHalaqaAttendanceBatch === 'function') {
+                return window.bukhariStorage;
+            }
+
+            if (typeof window.initCloudStorage === 'function') {
+                const initialized = window.initCloudStorage();
+                if (initialized) {
+                    window.bukhariStorage = initialized;
+                    return initialized;
+                }
+            }
+
+            if (typeof createBukhariStorage === 'function' && client) {
+                const storage = createBukhariStorage(client);
+                if (storage) {
+                    window.bukhariStorage = storage;
+                    return storage;
+                }
+            }
+
+            return window.bukhariStorage || null;
+        }
+
         // دالة التاريخ الخاصة بصفحة التحضير فقط (توقيت الرياض +03:00)
         function getLocalDateStr() {
             const parts = new Intl.DateTimeFormat('en-CA', {
@@ -204,6 +253,7 @@
             currentUiDay = getLocalDateStr();
             const savedName = localStorage.getItem('current_user_name') || 'التحضير';
             document.getElementById('header-user-name').innerText = savedName;
+            ensureAttendanceCloud();
             loadAttendanceRings();
             watchMidnightReset();
         };
@@ -234,11 +284,14 @@
                 return;
             }
 
+            ensureAttendanceCloud();
+            const client = resolveSupabaseClient();
+
             // قراءة سجلات اليوم الحالي فقط من السحابة إن وُجد عميل Supabase جاهز
             const todayMap = {};
-            if (window.supabaseClient && typeof window.supabaseClient.from === 'function') {
+            if (client && typeof client.from === 'function') {
                 try {
-                    const { data, error } = await window.supabaseClient
+                    const { data, error } = await client
                         .from('attendance')
                         .select('person_id, status')
                         .eq('person_type', 'student')
@@ -307,6 +360,11 @@
                     btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري الحفظ...';
                 }
 
+                const storage = ensureAttendanceCloud();
+                if (!storage || typeof storage.saveHalaqaAttendanceBatch !== 'function') {
+                    throw new Error('تعذر تهيئة التخزين السحابي (bukhariStorage). تحقق من config.js وstorage.js.');
+                }
+
                 const today = getLocalDateStr();
                 currentUiDay = today;
                 const logs = JSON.parse(localStorage.getItem('mamma_student_attendance') || '[]');
@@ -358,13 +416,11 @@
                 localStorage.setItem('mamma_rings', JSON.stringify(rings));
                 localStorage.setItem('mamma_student_attendance', JSON.stringify(logs.slice(0, 1000)));
 
-                if (window.bukhariStorage && typeof window.bukhariStorage.saveHalaqaAttendanceBatch === 'function') {
-                    await window.bukhariStorage.saveHalaqaAttendanceBatch({
-                        halaqaId: ring.id || null,
-                        records: batchRecords,
-                        recordDate: today,
-                    });
-                }
+                await storage.saveHalaqaAttendanceBatch({
+                    halaqaId: ring.id || null,
+                    records: batchRecords,
+                    recordDate: today,
+                });
 
                 if (typeof syncToCloud === 'function') {
                     const actor = localStorage.getItem('current_user_name') || 'التحضير';
