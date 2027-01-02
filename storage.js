@@ -787,6 +787,39 @@ function createBukhariStorage(supabaseClient) {
     return data || [];
   }
 
+  async function runNotificationsQueue({ dryRun = true, limit = 10 } = {}) {
+    await requireRole(['admin', 'supervisor']);
+    const { data, error } = await supabaseClient.functions.invoke('auth_and_notify', {
+      body: {
+        action: 'process_notifications',
+        dry_run: Boolean(dryRun),
+        limit: Number(limit) || 10,
+      },
+    });
+    if (error) throw error;
+    return data;
+  }
+
+  async function createPasswordResetRequest({
+    targetType = 'staff',
+    targetEmail,
+    expiresMinutes = 60,
+    enqueueNotification = false,
+  }) {
+    await requireRole(['admin', 'supervisor']);
+    const { data, error } = await supabaseClient.functions.invoke('auth_and_notify', {
+      body: {
+        action: 'create_reset_request',
+        target_type: targetType,
+        target_email: String(targetEmail || '').trim().toLowerCase(),
+        expires_minutes: Number(expiresMinutes) || 60,
+        enqueue_notification: Boolean(enqueueNotification),
+      },
+    });
+    if (error) throw error;
+    return data;
+  }
+
   return {
     loginWithStaffId,
     logout,
@@ -824,6 +857,8 @@ function createBukhariStorage(supabaseClient) {
     recordOwnStaffAttendance,
     sendMessageToAdministration,
     listMySentMessages,
+    runNotificationsQueue,
+    createPasswordResetRequest,
   };
 }
 
